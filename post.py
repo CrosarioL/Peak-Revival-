@@ -136,7 +136,7 @@ def main():
         print('META_TOKEN secret is missing')
         sys.exit(1)
     if not IG or not PAGE:
-        pages = get('me/accounts?fields=name,id,instagram_business_account{id,username}')
+        pages = curl(['-g', '-G', f'{G}/me/accounts', '--data-urlencode', 'fields=name,id,instagram_business_account{id,username}', '--data-urlencode', f'access_token={TOKEN}'])
         print('SETUP NEEDED: copy the right IDs into brand.json (fb_page_id and ig_user_id):')
         for pg in pages.get('data', []):
             ig = pg.get('instagram_business_account') or {}
