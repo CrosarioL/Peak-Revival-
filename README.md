@@ -1,6 +1,6 @@
 # Peak Revival auto-poster (Instagram + Facebook)
 
-Posts one video 3 times a day (11:47, 16:47, 20:47 UK winter time). Each video goes out as an Instagram reel (CTA comment added ~15 min later), an Instagram trial reel (non-followers only, different caption) and one Facebook Page post.
+Posts one video 3 times a day (8:47am, 1:47pm, 7:47pm US Eastern). Each video goes out as an Instagram reel (CTA comment added ~15 min later), an Instagram trial reel (non-followers only, different caption) and one Facebook Page post.
 
 **Setup**
 1. Instagram must be a professional account (Creator or Business) linked to the brand's Facebook Page.
