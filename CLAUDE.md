@@ -10,7 +10,7 @@ Brand settings live in `brand.json`. The Meta token is the `META_TOKEN` reposito
 ## Queuing videos from Google Drive (easiest)
 Write `batch.txt` (blocks separated by a line `---`): Drive link on the first line, then the caption, then optionally `COMMENT: ...`.
 Run `python3 queue_from_drive.py batch.txt`, then `git add videos queue.json && git commit -m "Queue <idea>" && git push`.
-Facebook posts automatically get `fb_link_line` from `brand.json` added to the caption (product link).
+Facebook posts automatically get `fb_link_line` from `brand.json` as the FIRST line of the caption (product link). A queue entry may also have its own `fb_caption` (used on Facebook instead of `caption`).
 
 ## Queuing a new batch (one idea, 3 versions)
 1. Write `batch.json`: `[{"file": "/abs/path/v1.mp4", "caption": "...", "comment": "..."}, ...]`
@@ -23,3 +23,8 @@ Facebook posts automatically get `fb_link_line` from `brand.json` added to the c
 - Do not change the trial logic in `post.py` (trials use the public video link; the repo must stay public for that).
 - Videos must be under 95 MB.
 - Health supplement content: no claims that the product cures, treats or prevents any disease, and no medical or before/after promises. Describe ingredients and how people use it; keep any benefit wording general and truthful.
+
+## Captions (Stack Science)
+- Instagram caption: hook line, 1-3 short lines of value, then the comment CTA (keyword YES), then 3-5 hashtags. No links (not clickable). The Instagram link https://linktwin.co/qeyjrt belongs in the Instagram bio and in the DM reply.
+- Facebook: the product link is added automatically as the first line (`fb_link_line`); write the rest like the Instagram caption but with "tap the link above" instead of the comment CTA, via `fb_caption` if it should differ.
+- TikTok link (for TikTok posts made by hand): https://linktwin.co/pozxct
