@@ -19,6 +19,21 @@
    },
    "ig_comment": {
     "id": "18163029928501793"
+   },
+   "trial": {
+    "error": {
+     "error": {
+      "message": "Application does not have permission for this action",
+      "code": 10,
+      "type": "OAuthException",
+      "error_subcode": 2207081,
+      "is_transient": false,
+      "error_user_msg": "The Instagram account does not meet the trial reel follower requirement to create trial reels.",
+      "error_user_title": "Trial reel not enough followers",
+      "fbtrace_id": "A77Yi9RDvVNwGy1dQv-i2u1"
+     }
+    },
+    "tries": 1
    }
   },
   "posted_at": "2026-11-29T21:10:45Z",
@@ -28,11 +43,25 @@
   "file": "v2_1T3KyOQV.mp4",
   "caption": "One of these 70 year olds lifted weights for decades. Guess A or B before the reveal 👀🥩\n\nBoth are 70. One thigh is lean, dense muscle. The other has fat marbled right through it, the same way it looks in a Wagyu steak.\n\nMuscle is what catches you when you trip, carries you up the stairs and soaks up sugar from your meals. Lift heavy, eat more protein, go easy on sugar, my darling. 💪\n\nWant the 3 plant ingredients from this video in one stack? Comment YES and I'll send the link straight to your DMs. 💌\n\nFollow Stack Science for more science you can actually use.\n\nStudies mentioned: Wroblewski et al. 2011 (The Physician and Sportsmedicine) · Volpi et al. 2004 (Curr Opin Clin Nutr Metab Care) · DeFronzo et al. 1981 (Diabetes) · Talbott et al. 2013 (J Int Soc Sports Nutr) · Gorelick-Feldman et al. 2008 (J Agric Food Chem, cell study) · Yakubu et al. 2005 (Asian J Androl, rat study). Scan and photo visuals are AI illustrations.\n\n*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.\n\n#musclehealth #longevity #healthyaging #strengthtraining #legday #over40fitness #wagyu #mri #guessinggame #tongkatali #turkesterone #fadogiaagrestis #supplements #stackscience",
   "comment": "Comment YES 👇 and I'll DM you the 3-ingredient stack.",
-  "status": "pending",
+  "status": "posted",
   "priority": 1,
   "sha256": "a23e9411fb30bacaa7da3d1f0595ed6e18d36031e282bde21ff278ac6d1dc33b",
   "trial_file": "trial_v2_1T3KyOQV.mp4",
-  "fb_caption": "One of these 70 year olds lifted weights for decades. Guess A or B before the reveal 👀🥩\n\nBoth are 70. One thigh is lean, dense muscle. The other has fat marbled right through it, the same way it looks in a Wagyu steak.\n\nMuscle is what catches you when you trip, carries you up the stairs and soaks up sugar from your meals. Lift heavy, eat more protein, go easy on sugar, my darling. 💪\n\nWant the 3 plant ingredients from this video in one stack? Tap the link above 👆\n\nFollow Stack Science for more science you can actually use.\n\nStudies mentioned: Wroblewski et al. 2011 (The Physician and Sportsmedicine) · Volpi et al. 2004 (Curr Opin Clin Nutr Metab Care) · DeFronzo et al. 1981 (Diabetes) · Talbott et al. 2013 (J Int Soc Sports Nutr) · Gorelick-Feldman et al. 2008 (J Agric Food Chem, cell study) · Yakubu et al. 2005 (Asian J Androl, rat study). Scan and photo visuals are AI illustrations.\n\n*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.\n\n#musclehealth #longevity #healthyaging #strengthtraining #legday #over40fitness #wagyu #mri #guessinggame #tongkatali #turkesterone #fadogiaagrestis #supplements #stackscience"
+  "fb_caption": "One of these 70 year olds lifted weights for decades. Guess A or B before the reveal 👀🥩\n\nBoth are 70. One thigh is lean, dense muscle. The other has fat marbled right through it, the same way it looks in a Wagyu steak.\n\nMuscle is what catches you when you trip, carries you up the stairs and soaks up sugar from your meals. Lift heavy, eat more protein, go easy on sugar, my darling. 💪\n\nWant the 3 plant ingredients from this video in one stack? Tap the link above 👆\n\nFollow Stack Science for more science you can actually use.\n\nStudies mentioned: Wroblewski et al. 2011 (The Physician and Sportsmedicine) · Volpi et al. 2004 (Curr Opin Clin Nutr Metab Care) · DeFronzo et al. 1981 (Diabetes) · Talbott et al. 2013 (J Int Soc Sports Nutr) · Gorelick-Feldman et al. 2008 (J Agric Food Chem, cell study) · Yakubu et al. 2005 (Asian J Androl, rat study). Scan and photo visuals are AI illustrations.\n\n*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.\n\n#musclehealth #longevity #healthyaging #strengthtraining #legday #over40fitness #wagyu #mri #guessinggame #tongkatali #turkesterone #fadogiaagrestis #supplements #stackscience",
+  "results": {
+   "fb": {
+    "id": "1470083624470173",
+    "permalink": "https://www.facebook.com/reel/1470083624470173/"
+   },
+   "ig": {
+    "id": "18399083284165034",
+    "permalink": "https://www.instagram.com/reel/DgV92b1Tmzv/"
+   },
+   "ig_comment": {
+    "id": "17968393647219659"
+   }
+  },
+  "posted_at": "2026-11-29T23:19:52Z"
  },
  {
   "file": "v3_1ZWqTraj.mp4",
