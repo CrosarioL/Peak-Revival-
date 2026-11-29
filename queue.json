@@ -17,7 +17,8 @@
     "error": "instagram upload did not finish after 3 tries"
    }
   },
-  "posted_at": "2026-11-29T19:25:58Z"
+  "posted_at": "2026-11-29T20:31:28Z",
+  "retries": 1
  },
  {
   "file": "v2_1T3KyOQV.mp4",
