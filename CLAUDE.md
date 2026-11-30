@@ -6,6 +6,8 @@ This repo posts videos automatically: GitHub Actions runs `post.py` at 8:47am, 1
 3. ONE Facebook Page post (never two)
 4. TikTok (optional, `tiktok.py`): runs only when `brand.json` has `"tiktok"` and the `TIKTOK_*` secrets exist; a TikTok failure never blocks Instagram/Facebook.
 
+Scheduling: GitHub often runs scheduled workflows late or skips them, so `post.yml` wakes every 20 minutes and `slot.py` lets only the first run after each posting time post (`last_slot.txt` records the last handled time). Manual runs always post.
+
 Brand settings live in `brand.json`. The Meta token is the `META_TOKEN` repository secret; never put a token in any file or commit.
 
 ## Queuing videos from Google Drive (easiest)
