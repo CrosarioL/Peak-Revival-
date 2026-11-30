@@ -4,6 +4,7 @@ This repo posts videos automatically: GitHub Actions runs `post.py` at 8:47am, 1
 1. Instagram reel (the CTA comment is added about 15 minutes later)
 2. Instagram trial reel of the PREVIOUS video, a few hours after its main reel, using its own altered copy `videos/trial_<name>.mp4` (3% zoom, slight colour shift, near-silent noise, fresh encode; made automatically by `make_trial.py` when videos are queued). Posting the identical file minutes after the main reel got flagged as "similar content" with 0 views, so never post the same file as both.
 3. ONE Facebook Page post (never two)
+4. TikTok (optional, `tiktok.py`): runs only when `brand.json` has `"tiktok"` and the `TIKTOK_*` secrets exist; a TikTok failure never blocks Instagram/Facebook.
 
 Brand settings live in `brand.json`. The Meta token is the `META_TOKEN` repository secret; never put a token in any file or commit.
 
@@ -28,3 +29,8 @@ Facebook posts automatically get `fb_link_line` from `brand.json` as the FIRST l
 - Instagram caption: hook line, 1-3 short lines of value, then the comment CTA (keyword YES), then 3-5 hashtags. No links (not clickable). The Instagram link https://linktwin.co/qeyjrt belongs in the Instagram bio and in the DM reply.
 - Facebook: the product link is added automatically as the first line (`fb_link_line`); write the rest like the Instagram caption but with "tap the link above" instead of the comment CTA, via `fb_caption` if it should differ.
 - TikTok link (for TikTok posts made by hand): https://linktwin.co/pozxct
+
+## TikTok
+- Uses TikTok's official Content Posting API. Secrets: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN`, saved by running `python3 tiktok_auth.py` in your own Terminal (lasts 365 days; run again to renew). Never put these in a file or chat.
+- `brand.json` `tiktok.mode`: `direct` posts with the caption; `draft` sends to the TikTok inbox to finish in the app. `tiktok.privacy` must stay `SELF_ONLY` until TikTok approves the app, then change it to `PUBLIC_TO_EVERYONE`.
+- TikTok has no comment-to-DM, so the "Comment YES ..." part of the caption is swapped for `tiktok.cta` (link in bio: https://linktwin.co/pozxct). A queue entry may set its own `tiktok_caption`.

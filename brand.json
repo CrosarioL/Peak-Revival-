@@ -9,5 +9,10 @@
   "instagram": "https://linktwin.co/qeyjrt",
   "facebook": "https://linktwin.co/upjquz",
   "tiktok": "https://linktwin.co/pozxct"
+ },
+ "tiktok": {
+  "mode": "direct",
+  "privacy": "SELF_ONLY",
+  "cta": "Tap the link in our bio 🔗"
  }
 }
