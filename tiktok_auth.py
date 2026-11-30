@@ -11,7 +11,7 @@ Run it again once a year (the sign-in lasts 365 days) or if TikTok posting start
 import getpass, json, secrets, subprocess, sys, urllib.error, urllib.parse, urllib.request, webbrowser
 
 REPO = 'CrosarioL/Peak-Revival-'
-REDIRECT = 'https://github.com/CrosarioL/Peak-Revival-'   # must match the Redirect URI in your TikTok app
+REDIRECT = 'https://crosariol.github.io/Peak-Revival-/callback.html'   # must match the Redirect URI in your TikTok app
 SCOPES = 'user.info.basic,video.publish,video.upload'
 
 key = getpass.getpass('TikTok Client key (hidden): ').strip()

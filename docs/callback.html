@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TikTok sign-in</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>TikTok sign-in received</h1>
+<p>Copy this whole address and paste it into the sign-in script:</p>
+<p><code id="u"></code></p>
+<p><button id="c">Copy address</button> <span id="ok"></span></p>
+<script>
+var u=location.href;document.getElementById('u').textContent=u;
+document.getElementById('c').onclick=function(){navigator.clipboard.writeText(u).then(function(){document.getElementById('ok').textContent='Copied';});};
+</script>
+</body></html>
