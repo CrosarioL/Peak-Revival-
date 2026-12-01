@@ -1,0 +1,182 @@
+{
+ "brand": "Stack Science",
+ "updated": "2026-12-01T11:49:33Z",
+ "slots_utc": [
+  "00:47",
+  "13:47",
+  "18:47"
+ ],
+ "last_slot": "2026-12-01T00:47",
+ "queue": {
+  "pending": 0,
+  "posted": 6,
+  "partial": 0,
+  "next_up": []
+ },
+ "platforms": {
+  "instagram": true,
+  "trials": false,
+  "facebook": true,
+  "tiktok": "SELF_ONLY"
+ },
+ "followers": {
+  "instagram": {
+   "username": "stackscience_",
+   "followers": 12
+  },
+  "facebook": {
+   "name": "Stack Science",
+   "followers": 0
+  }
+ },
+ "posts": [
+  {
+   "file": "electrolyte_v3.mp4",
+   "posted_at": "2026-12-01T01:12:34Z",
+   "status": "posted",
+   "hook": "White lines on your gym shirt? That's salt you sweated out. Save this for tomorrow. 🧂",
+   "instagram": {
+    "ok": true,
+    "link": "https://www.instagram.com/reel/DgYvkSXP8QD/",
+    "views": 2777,
+    "reach": 2499,
+    "likes": 71,
+    "comments": 1,
+    "shares": 32,
+    "saved": 59
+   },
+   "facebook": {
+    "ok": true,
+    "link": "https://www.facebook.com/reel/1145889751548155/",
+    "error": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
+   },
+   "tiktok": {
+    "ok": false
+   }
+  },
+  {
+   "file": "electrolyte_v2.mp4",
+   "posted_at": "2026-11-30T22:28:07Z",
+   "status": "posted",
+   "hook": "Quick quiz: just water or this bottle on a long, sweaty workout? Save this for tomorrow. 💧",
+   "instagram": {
+    "ok": true,
+    "link": "https://www.instagram.com/reel/DgYcteKBrQc/",
+    "views": 885,
+    "reach": 823,
+    "likes": 19,
+    "comments": 1,
+    "shares": 8,
+    "saved": 12
+   },
+   "facebook": {
+    "ok": true,
+    "link": "https://www.facebook.com/reel/1153424697620237/",
+    "error": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
+   },
+   "tiktok": {
+    "ok": false
+   }
+  },
+  {
+   "file": "electrolyte_v1.mp4",
+   "posted_at": "2026-11-30T09:19:42Z",
+   "status": "posted",
+   "hook": "Only drinking water on long, sweaty workouts? Save this for tomorrow. 💧",
+   "instagram": {
+    "ok": true,
+    "link": "https://www.instagram.com/reel/DgXCeICsnoJ/",
+    "views": 1554,
+    "reach": 1430,
+    "likes": 54,
+    "comments": 1,
+    "shares": 9,
+    "saved": 21
+   },
+   "facebook": {
+    "ok": true,
+    "link": "https://www.facebook.com/reel/2056259774996330/",
+    "error": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
+   },
+   "tiktok": {
+    "ok": false
+   }
+  },
+  {
+   "file": "v3_1ZWqTraj.mp4",
+   "posted_at": "2026-11-30T01:59:56Z",
+   "status": "posted",
+   "hook": "This isn't Wagyu, my love. It's a 70 year old's thigh. 🥩😳",
+   "instagram": {
+    "ok": true,
+    "link": "https://www.instagram.com/reel/DgWQKRvhLvW/",
+    "views": 754,
+    "reach": 685,
+    "likes": 11,
+    "comments": 2,
+    "shares": 1,
+    "saved": 2
+   },
+   "facebook": {
+    "ok": true,
+    "link": "https://www.facebook.com/reel/2247299259463007/",
+    "error": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
+   },
+   "tiktok": {
+    "ok": false
+   }
+  },
+  {
+   "file": "v2_1T3KyOQV.mp4",
+   "posted_at": "2026-11-29T23:19:52Z",
+   "status": "posted",
+   "hook": "One of these 70 year olds lifted weights for decades. Guess A or B before the reveal 👀🥩",
+   "instagram": {
+    "ok": true,
+    "link": "https://www.instagram.com/reel/DgV92b1Tmzv/",
+    "views": 141,
+    "reach": 129,
+    "likes": 2,
+    "comments": 1,
+    "shares": 0,
+    "saved": 0
+   },
+   "facebook": {
+    "ok": true,
+    "link": "https://www.facebook.com/reel/1470083624470173/",
+    "error": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
+   },
+   "tiktok": {
+    "ok": false
+   }
+  },
+  {
+   "file": "v1_1n-jpMZk.mp4",
+   "posted_at": "2026-11-29T21:10:45Z",
+   "status": "posted",
+   "hook": "Your legs at 70 could look like this... and it has nothing to do with looks. 🥩",
+   "instagram": {
+    "ok": true,
+    "link": "https://www.instagram.com/reel/DgVvCIEMv0g/",
+    "views": 134,
+    "reach": 124,
+    "likes": 2,
+    "comments": 2,
+    "shares": 0,
+    "saved": 0
+   },
+   "trial": {
+    "ok": false,
+    "error": "{'error': {'message': 'Application does not have permission for this action', 'code': 10, 'type': 'OAuthException', 'error_subcode': 2207081, 'is_transient': Fa"
+   },
+   "facebook": {
+    "ok": true,
+    "link": "https://www.facebook.com/reel/4523799931220210/",
+    "error": "(#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)"
+   },
+   "tiktok": {
+    "ok": false
+   }
+  }
+ ]
+}
