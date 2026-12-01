@@ -1,6 +1,6 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-01T11:50:49Z",
+ "updated": "2026-12-01T12:03:06Z",
  "slots_utc": [
   "00:47",
   "13:47",
@@ -11,7 +11,8 @@
   "pending": 0,
   "posted": 6,
   "partial": 0,
-  "next_up": []
+  "next_up": [],
+  "pending_formats": []
  },
  "platforms": {
   "instagram": true,
@@ -24,6 +25,7 @@
    "username": "stackscience_",
    "followers": 12
   },
+  "avatar": null,
   "facebook": {
    "name": "Stack Science",
    "followers": 0
@@ -35,12 +37,15 @@
    "posted_at": "2026-12-01T01:12:34Z",
    "status": "posted",
    "hook": "White lines on your gym shirt? That's salt you sweated out. Save this for tomorrow. 🧂",
+   "idea": "Electrolytes vs water",
+   "format": "Tip / save for later",
+   "thumb": null,
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgYvkSXP8QD/",
-    "views": 2777,
-    "reach": 2499,
-    "likes": 71,
+    "views": 2802,
+    "reach": 2515,
+    "likes": 72,
     "comments": 1,
     "shares": 27,
     "saved": 59
@@ -58,11 +63,14 @@
    "posted_at": "2026-11-30T22:28:07Z",
    "status": "posted",
    "hook": "Quick quiz: just water or this bottle on a long, sweaty workout? Save this for tomorrow. 💧",
+   "idea": "Electrolytes vs water",
+   "format": "Quiz / question",
+   "thumb": null,
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgYcteKBrQc/",
-    "views": 886,
-    "reach": 823,
+    "views": 897,
+    "reach": 834,
     "likes": 19,
     "comments": 1,
     "shares": 8,
@@ -81,6 +89,9 @@
    "posted_at": "2026-11-30T09:19:42Z",
    "status": "posted",
    "hook": "Only drinking water on long, sweaty workouts? Save this for tomorrow. 💧",
+   "idea": "Electrolytes vs water",
+   "format": "Tip / save for later",
+   "thumb": null,
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgXCeICsnoJ/",
@@ -104,6 +115,9 @@
    "posted_at": "2026-11-30T01:59:56Z",
    "status": "posted",
    "hook": "This isn't Wagyu, my love. It's a 70 year old's thigh. 🥩😳",
+   "idea": "Wagyu thigh MRI",
+   "format": "Shock comparison",
+   "thumb": null,
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgWQKRvhLvW/",
@@ -127,6 +141,9 @@
    "posted_at": "2026-11-29T23:19:52Z",
    "status": "posted",
    "hook": "One of these 70 year olds lifted weights for decades. Guess A or B before the reveal 👀🥩",
+   "idea": "Wagyu thigh MRI",
+   "format": "Shock comparison",
+   "thumb": null,
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgV92b1Tmzv/",
@@ -150,6 +167,9 @@
    "posted_at": "2026-11-29T21:10:45Z",
    "status": "posted",
    "hook": "Your legs at 70 could look like this... and it has nothing to do with looks. 🥩",
+   "idea": "Wagyu thigh MRI",
+   "format": "Shock comparison",
+   "thumb": null,
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgVvCIEMv0g/",
