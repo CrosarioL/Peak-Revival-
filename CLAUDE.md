@@ -33,6 +33,7 @@ Facebook posts automatically get `fb_link_line` from `brand.json` as the FIRST l
 - TikTok link (for TikTok posts made by hand): https://linktwin.co/pozxct
 
 ## TikTok
+- Until TikTok approves the app, `tiktok.mode` is `draft`: each video lands in the TikTok inbox (notification) and you finish the post in the app, where it can go public. Direct posting from an unaudited app only works for private accounts (error `unaudited_client_can_only_post_to_private_accounts`).
 - Uses TikTok's official Content Posting API. Secrets: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN`, saved by running `python3 tiktok_auth.py` in your own Terminal (lasts 365 days; run again to renew). Never put these in a file or chat.
 - `brand.json` `tiktok.mode`: `direct` posts with the caption; `draft` sends to the TikTok inbox to finish in the app. `tiktok.privacy` must stay `SELF_ONLY` until TikTok approves the app, then change it to `PUBLIC_TO_EVERYONE`.
 - TikTok has no comment-to-DM, so the "Comment YES ..." part of the caption is swapped for `tiktok.cta` (link in bio: https://linktwin.co/pozxct). A queue entry may set its own `tiktok_caption`.
