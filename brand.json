@@ -1,18 +1,18 @@
 {
- "name": "Stack Science",
- "ig_user_id": "17841442065945514",
- "fb_page_id": "1513051978550666",
- "trials": false,
- "facebook": true,
- "fb_link_line": "🛒 Get Peak Revival here 👉 https://linktwin.co/upjquz",
- "links": {
-  "instagram": "https://linktwin.co/qeyjrt",
-  "facebook": "https://linktwin.co/upjquz",
-  "tiktok": "https://linktwin.co/pozxct"
- },
- "tiktok": {
-  "mode": "draft",
-  "privacy": "SELF_ONLY",
-  "cta": "Tap the link in our bio 🔗"
- }
+  "name": "Stack Science",
+  "ig_user_id": "17841442065945514",
+  "fb_page_id": "1513051978550666",
+  "trials": false,
+  "facebook": true,
+  "fb_link_line": "🛒 Get Peak Revival here 👉 https://linktwin.co/upjquz",
+  "links": {
+    "instagram": "https://linktwin.co/qeyjrt",
+    "facebook": "https://linktwin.co/upjquz",
+    "tiktok": "https://linktwin.co/pozxct"
+  },
+  "tiktok": {
+    "mode": "studio",
+    "privacy": "SELF_ONLY",
+    "cta": "Tap the link in our bio 🔗"
+  }
 }

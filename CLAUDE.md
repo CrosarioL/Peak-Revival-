@@ -32,11 +32,11 @@ Facebook posts automatically get `fb_link_line` from `brand.json` as the FIRST l
 - Facebook: the product link is added automatically as the first line (`fb_link_line`); write the rest like the Instagram caption but with "tap the link above" instead of the comment CTA, via `fb_caption` if it should differ.
 - TikTok link (for TikTok posts made by hand): https://linktwin.co/pozxct
 
-## TikTok
-- Until TikTok approves the app, `tiktok.mode` is `draft`: each video lands in the TikTok inbox (notification) and you finish the post in the app, where it can go public. Direct posting from an unaudited app only works for private accounts (error `unaudited_client_can_only_post_to_private_accounts`).
-- Uses TikTok's official Content Posting API. Secrets: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN`, saved by running `python3 tiktok_auth.py` in your own Terminal (lasts 365 days; run again to renew). Never put these in a file or chat.
-- `brand.json` `tiktok.mode`: `direct` posts with the caption; `draft` sends to the TikTok inbox to finish in the app. `tiktok.privacy` must stay `SELF_ONLY` until TikTok approves the app, then change it to `PUBLIC_TO_EVERYONE`.
-- TikTok has no comment-to-DM, so the "Comment YES ..." part of the caption is swapped for `tiktok.cta` (link in bio: https://linktwin.co/pozxct). A queue entry may set its own `tiktok_caption`.
+## TikTok (scheduled in TikTok Studio, not by the scripts)
+- TikTok's API only posts publicly from an app TikTok has approved, and its rules exclude tools for your own accounts ("Apps must not be for private or personal use"). So `brand.json` `tiktok.mode` is `studio`: `post.py` skips TikTok entirely.
+- Whenever videos are queued, also schedule each one in TikTok Studio (https://www.tiktok.com/tiktokstudio/upload) with Claude in Chrome, in the Chrome profile that has the US proxy and both TikTok logins saved (switch accounts from the profile menu). Upload the file from `videos/`, caption = the TikTok version (swap the "Comment YES ..." part for `tiktok.cta`, or the entry's `tiktok_caption`), "When to post" = Schedule, at the same slot time the video gets on Instagram (posting order: partial first, then highest `priority`, then queue order; Studio allows 15 min to 10 days ahead).
+- After scheduling, record it on the queue entry: `"tiktok_studio": {"scheduled_for": "<ISO UTC>", "account": "<username>"}` (add `"link"` once it is live), commit and push. Posting HQ counts these.
+- The old API code (`tiktok.py`, modes `draft`/`direct`) still works if the app is ever approved; the `TIKTOK_*` secrets stay.
 
 ## Posting HQ (dashboard)
 - `stats.yml` runs `stats.py` (read-only) after every post and every 6 hours and commits `stats.json`: Instagram/trial/Facebook numbers, thumbnails, queue, idea + format per video.
