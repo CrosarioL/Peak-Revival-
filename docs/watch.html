@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Queued video</title><meta name="robots" content="noindex">
+<style>
+html,body{margin:0;height:100%;background:#060608;color:#eee;font:14px system-ui,sans-serif}
+main{min-height:100%;display:grid;place-items:center;gap:12px;padding:16px;box-sizing:border-box}
+video{max-height:82vh;max-width:100%;border-radius:18px;background:#111}
+p{margin:0;color:#999;text-align:center;word-break:break-all}
+</style></head><body><main><video id="v" controls playsinline autoplay muted></video><p id="n"></p></main>
+<script>
+// Plays a queued video straight from the public repo: watch.html#<Repo>/<file>.mp4
+const m = decodeURIComponent(location.hash.slice(1)).match(/^(Meta-Scheduling-|Peak-Revival-)\/([\w.-]+\.mp4)$/);
+const v = document.getElementById('v'), n = document.getElementById('n');
+if (m) { v.src = `https://raw.githubusercontent.com/CrosarioL/${m[1]}/main/videos/${m[2]}`; n.textContent = m[2]; }
+else { v.remove(); n.textContent = 'No video chosen.'; }
+</script></body></html>
