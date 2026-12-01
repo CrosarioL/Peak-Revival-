@@ -1,6 +1,6 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-01T12:05:24Z",
+ "updated": "2026-12-01T12:10:38Z",
  "slots_utc": [
   "00:47",
   "13:47",
@@ -18,7 +18,7 @@
   "instagram": true,
   "trials": false,
   "facebook": true,
-  "tiktok": "SELF_ONLY"
+  "tiktok": "DRAFT"
  },
  "followers": {
   "instagram": {
@@ -43,7 +43,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgYvkSXP8QD/",
-    "views": 2804,
+    "views": 2820,
     "reach": 2515,
     "likes": 72,
     "comments": 1,
@@ -69,7 +69,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgYcteKBrQc/",
-    "views": 897,
+    "views": 905,
     "reach": 834,
     "likes": 19,
     "comments": 1,
