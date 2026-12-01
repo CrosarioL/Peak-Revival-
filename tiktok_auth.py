@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """One-time TikTok sign-in for the auto-poster. Run it in your own Terminal (not in a chat):
 
-    python3 tiktok_auth.py
+    python3 tiktok_auth.py                              (Stack Science)
+    python3 tiktok_auth.py CrosarioL/Meta-Scheduling-   (HayatTime)
 
 It asks for your TikTok app's Client key and Client secret (typing is hidden), opens TikTok's
 sign-in page, you approve with the TikTok account to post to, then paste the address your browser
@@ -10,7 +11,7 @@ the GitHub repository secrets with `gh`. Nothing is printed, written to a file o
 Run it again once a year (the sign-in lasts 365 days) or if TikTok posting starts failing."""
 import getpass, json, secrets, subprocess, sys, urllib.error, urllib.parse, urllib.request, webbrowser
 
-REPO = 'CrosarioL/Peak-Revival-'
+REPO = sys.argv[1] if len(sys.argv) > 1 else 'CrosarioL/Peak-Revival-'   # which brand's repo gets the sign-in
 REDIRECT = 'https://crosariol.github.io/Peak-Revival-/callback.html'   # must match the Redirect URI in your TikTok app
 SCOPES = 'user.info.basic,video.publish,video.upload'
 
