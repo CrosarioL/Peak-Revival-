@@ -55,14 +55,14 @@ def access_token(log):
 
 
 def caption_for_tiktok(caption, cta):
-    """No comment-to-DM on TikTok: swap the 'Comment YES ...' part of that paragraph for the link-in-bio CTA."""
-    paras = caption.split('\n\n')
-    for n, p in enumerate(paras):
-        m = re.search(r'Comment\s+["“]?YES', p)
+    """No comment-to-DM on TikTok: swap the 'Comment YES/APP ...' part of that line for the link-in-bio CTA."""
+    lines = caption.split('\n')
+    for n, line in enumerate(lines):
+        m = re.search(r'Comment\s+["“]?[A-Z]{2,}\b', line)
         if m:
-            paras[n] = (p[:m.start()] + cta).strip()
+            lines[n] = (line[:m.start()] + cta).strip()
             break
-    return '\n\n'.join(paras)[:2200]
+    return '\n'.join(lines)[:2200]
 
 
 def post_video(path, caption, settings, log):
