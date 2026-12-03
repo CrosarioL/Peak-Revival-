@@ -1,0 +1,784 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"></head><body><title>Posting HQ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one dark rounded "console" with a pill nav. Routes: Overview, Brands (menu), Content, Guide.
+   Each view is a grid of rounded panels: hero number, lists with thumbnails, smooth charts, a gauge.
+   Deliberately dark-only, like the reference the user chose. */
+:root{
+  color-scheme:dark;
+  --ground:#060608; --frame:#0d0d11; --panel:#141419; --panel2:#1b1b22; --line:#25252e; --line2:#30303b;
+  --ink:#f3f3f6; --muted:#8c8c99; --faint:#5d5d69;
+  --orange:#ff5b2e; --yellow:#ffc928; --mint:#16cf9f; --violet:#8f66ff; --sky:#4ab3ff; --pink:#ff4f9a;
+  --up:#2fd27f; --down:#ff4d3d;
+  --display:'Outfit',ui-sans-serif,system-ui,sans-serif;
+  --body:'Manrope',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --r:28px;
+}
+*{box-sizing:border-box}
+html,body{background:var(--ground)}
+body{color:var(--ink);font-family:var(--body);font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.console{max-width:1280px;margin:0 auto;background:var(--frame);border:1px solid var(--line);border-radius:34px;padding:22px clamp(14px,2.2vw,30px) 30px}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:1.45rem}
+h3{font-size:1.1rem;font-weight:500}
+.muted{color:var(--muted)}
+.num{font-family:var(--display);font-variant-numeric:tabular-nums}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.logo{font-family:var(--display);font-weight:600;font-size:1.35rem;letter-spacing:.01em;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.logo i{width:26px;height:26px;border-radius:9px;background:conic-gradient(from 200deg,var(--orange),var(--yellow),var(--mint),var(--violet),var(--orange));display:inline-block}
+nav.pills{margin:0 auto;display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px;position:relative}
+.pill-btn{border:0;background:none;border-radius:99px;padding:9px 18px;cursor:pointer;color:var(--ink);font-size:14.5px;white-space:nowrap;display:flex;align-items:center;gap:6px;text-decoration:none}
+.pill-btn:hover{background:var(--panel2)}
+.pill-btn.on{background:var(--orange);color:#fff}
+.pill-btn svg{width:12px;height:12px;transition:transform .2s}
+.pill-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.menu{position:absolute;top:calc(100% + 8px);left:0;min-width:240px;background:var(--panel2);border:1px solid var(--line2);border-radius:20px;padding:8px;z-index:20;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.menu a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:13px;text-decoration:none}
+.menu a:hover,.menu a:focus-visible{background:var(--line)}
+.menu .sep{height:1px;background:var(--line2);margin:6px 4px}
+.menu small{display:block;color:var(--muted);font-size:12px}
+.tools{display:flex;gap:10px;align-items:center}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#111;border:0;text-decoration:none}
+.round.dark{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.round svg{width:19px;height:19px}
+.status-dot{width:9px;height:9px;border-radius:50%;background:var(--faint);display:inline-block}
+.status-dot.ok{background:var(--up);box-shadow:0 0 0 4px color-mix(in srgb,var(--up) 22%,transparent)}
+.status-dot.warn{background:var(--yellow)} .status-dot.bad{background:var(--down)}
+
+/* grid + panels */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;min-width:0;position:relative;overflow:hidden}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-3{grid-column:span 3}
+@media (max-width:980px){.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.span-3{grid-column:span 6}}
+@media (max-width:560px){.span-3{grid-column:span 12}.panel{padding:20px 18px}nav.pills{order:3;width:100%;justify-content:space-between}.pill-btn{padding:9px 12px}.tools{margin-left:auto}}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;text-decoration:none;flex:none;background:none;cursor:pointer}
+.arrow:hover{background:var(--panel2)}
+.arrow svg{width:14px;height:14px}
+
+/* hero */
+.hero{min-height:270px;display:flex;flex-direction:column;justify-content:space-between;background:var(--panel) url(hero.jpg) right center/auto 128% no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--panel) 38%,color-mix(in srgb,var(--panel) 55%,transparent) 60%,transparent 80%);pointer-events:none}
+.hero > *{position:relative}
+.big{font-family:var(--display);font-weight:300;font-size:clamp(3.2rem,7vw,5.6rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big sup{font-size:.36em;vertical-align:.95em;margin-right:4px;font-weight:400;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--panel2) 85%,transparent);border:1px solid var(--line2);font-size:13px;white-space:nowrap}
+.chip b{font-weight:600}
+.chip .up{color:var(--up)} .chip .down{color:var(--down)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.tag.ok{background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--up)}
+.tag.warn{background:color-mix(in srgb,var(--yellow) 16%,transparent);color:var(--yellow)}
+.tag.bad{background:color-mix(in srgb,var(--down) 16%,transparent);color:var(--down)}
+.tag.plain{background:var(--panel2);color:var(--muted)}
+
+/* lists */
+.group{background:var(--panel2);border-radius:20px;padding:6px 14px 4px;display:grid}
+.group + .group{margin-top:12px}
+.group-h{font-size:12.5px;color:var(--muted);padding:8px 0 4px}
+.row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.group-h + .row{border-top:0}
+.row .t{min-width:0}
+.row .t b{display:block;font-weight:500;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t small{color:var(--muted);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .v{text-align:right;font-family:var(--display);font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .v small{display:block;font-family:var(--body);font-size:12px;color:var(--muted)}
+.av{width:46px;height:46px;border-radius:14px;object-fit:cover;background:var(--line);position:relative;flex:none;display:block}
+.avwrap{position:relative;width:46px;height:46px}
+.avwrap .badge{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;border:2px solid var(--panel2)}
+.avwrap .badge svg{width:10px;height:10px;color:#fff}
+.thumb{width:46px;height:64px;border-radius:12px;object-fit:cover;background:linear-gradient(160deg,var(--line2),var(--line));display:block}
+.ini{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:var(--display);font-weight:600;color:#111}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{fill:var(--muted);font-size:11px;font-family:var(--body)}
+.chart .grid-l{stroke:var(--line2);stroke-dasharray:3 5}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.charts2{display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
+@media (max-width:760px){.charts2{grid-template-columns:1fr}}
+
+/* platform cards */
+.plat{display:grid;gap:14px;align-content:start}
+.plat-h{display:flex;align-items:center;gap:12px}
+.logo-sq{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none}
+.logo-sq svg{width:22px;height:22px;color:#fff}
+.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.fb{background:#1877f2}
+.tt{background:#000;border:1px solid var(--line2)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kp div{background:var(--panel2);border-radius:16px;padding:10px 12px;min-width:0}
+.kp b{display:block;font-family:var(--display);font-weight:400;font-size:1.45rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.kp small{color:var(--muted);font-size:12px}
+.subpanel{background:var(--panel2);border-radius:20px;padding:14px 16px;display:grid;gap:10px}
+.subpanel h4{margin:0;font-family:var(--body);font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.note{font-size:13px;color:var(--muted);margin:0}
+.bars{display:flex;align-items:flex-end;gap:5px;height:56px}
+.bars i{flex:1;max-width:18px;border-radius:5px 5px 2px 2px;background:var(--c);opacity:.35;min-height:4px}
+.bars i.hi{opacity:1}
+
+/* leaderboard */
+.lb{display:grid;gap:12px}
+.lb-row{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center}
+.lb-row .rank{font-family:var(--display);color:var(--muted);font-size:1.05rem}
+.lb-row .name b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-row .name small{color:var(--muted);font-size:12px}
+.meter{height:8px;border-radius:5px;background:var(--panel2);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:5px;background:var(--c,var(--orange))}
+.lb-row .v{font-family:var(--display);font-size:1.1rem;font-variant-numeric:tabular-nums;text-align:right}
+
+/* posts grid */
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.post{background:var(--panel2);border-radius:20px;overflow:hidden;display:grid;text-decoration:none;border:1px solid transparent}
+.post:hover{border-color:var(--line2)}
+.post .img{aspect-ratio:9/12;background:linear-gradient(160deg,var(--line2),var(--line));position:relative;max-width:100%}
+.post .img img{width:100%;height:100%;object-fit:cover;display:block}
+.post .img .vw{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);border-radius:99px;padding:3px 9px;font-family:var(--display);font-size:13px;color:#fff}
+.post .img .crown{position:absolute;right:8px;top:8px;background:var(--yellow);color:#111;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700}
+.post .cap{padding:10px 12px 12px;display:grid;gap:4px}
+.post .cap b{font-weight:500;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post .cap small{color:var(--muted);font-size:11.5px}
+.post .img .when{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);border-radius:99px;padding:3px 9px;font-size:11.5px;color:#fff}
+.post .img .play{position:absolute;inset:auto 8px 8px auto;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center;color:#fff;font-size:12px}
+#tip{position:fixed;z-index:60;left:0;top:0;width:max-content;max-width:min(290px,calc(100vw - 24px));background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:10px 12px 10px 10px;box-shadow:0 14px 40px rgba(0,0,0,.55);pointer-events:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:center;font-size:12.5px;line-height:1.35}
+#tip.notimg{grid-template-columns:minmax(0,1fr)}
+#tip img,#tip .ph0{width:46px;height:82px;border-radius:10px;object-fit:cover;background:var(--panel);display:block}
+#tip b{display:block;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+#tip small{display:block;color:var(--muted);margin-top:3px}
+#tip .go{display:block;color:var(--orange);margin-top:5px;font-size:11.5px}
+[data-tip]{cursor:pointer}
+.rail .slot{cursor:pointer;text-decoration:none}
+.rail .slot::before{content:"";position:absolute;inset:-9px}
+.rail .slot:hover,.rail .slot:focus-visible{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 30%,transparent);outline:none}
+.bars a{flex:1;max-width:18px;display:flex;align-items:flex-end;height:100%}
+.bars a i{max-width:none;width:100%}
+.bars a:hover i{opacity:.8}
+a.lb-row{color:inherit;text-decoration:none}
+a.lb-row:hover .name b{color:var(--orange)}
+.chart a circle.hit{fill:transparent;stroke:none}
+.chart a:hover circle.dot{r:5}
+@media (max-width:560px){.rail{margin-top:22px}.rail .slot.alt span{top:-22px}.rail .now::after{content:none}}
+.plats{display:flex;gap:5px}
+.plats i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.plats i.on{background:var(--c)}
+
+/* brand header */
+.bhead{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.bhead .av{width:76px;height:76px;border-radius:22px}
+@media (max-width:640px){.bhead{grid-template-columns:auto 1fr}.bhead .side{grid-column:1/-1}}
+.rail{position:relative;height:46px;margin-top:6px}
+.rail .track{position:absolute;left:0;right:0;top:20px;height:6px;border-radius:3px;background:linear-gradient(90deg,#1c2135,#2a2140 30%,#3a2a20 50%,#2a2140 75%,#1c2135)}
+.rail .slot{position:absolute;top:13px;width:20px;height:20px;border-radius:50%;background:var(--panel);border:3px solid var(--acc);transform:translateX(-10px)}
+.rail .slot.done{background:var(--acc)}
+.rail .slot span{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.rail .now{position:absolute;top:8px;width:2px;height:30px;background:var(--ink);transform:translateX(-1px)}
+.rail .now::after{content:"now";position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--ink)}
+
+/* guide */
+.steps{counter-reset:s;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:11px;background:var(--panel2);display:grid;place-items:center;font-family:var(--display);color:var(--orange)}
+.steps b{font-weight:600}
+.chatcard{display:grid;gap:10px;align-content:start}
+.chatcard .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:20px}
+pre{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;color:#d7d7e0}
+.copy{justify-self:start;border:1px solid var(--line2);background:var(--panel2);border-radius:99px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:13px}
+.copy:hover{background:var(--line)}
+.empty{padding:34px 10px;text-align:center;color:var(--muted)}
+
+/* gauge */
+.gauge{display:grid;justify-items:center;gap:4px}
+.gauge svg{width:100%;max-width:300px;height:auto}
+.view{display:none}
+.view.on{display:block}
+@media (prefers-reduced-motion:no-preference){.view.on .panel{animation:up .4s cubic-bezier(.2,.7,.2,1) both}.view.on .panel:nth-child(2){animation-delay:.04s}.view.on .panel:nth-child(3){animation-delay:.08s}.view.on .panel:nth-child(4){animation-delay:.12s}@keyframes up{from{transform:translateY(8px)}to{transform:none}}}
+</style>
+
+<div class="page"><div class="console">
+  <div class="top">
+    <div class="logo"><i></i>Posting HQ</div>
+    <nav class="pills" aria-label="Sections">
+      <a class="pill-btn" href="#overview" data-route="overview">Overview</a>
+      <button class="pill-btn" type="button" id="brandsBtn" aria-expanded="false" aria-haspopup="true" data-route="brand">Brands
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <a class="pill-btn" href="#content" data-route="content">Content</a>
+      <a class="pill-btn" href="#guide" data-route="guide">Guide</a>
+      <div class="menu" id="brandsMenu" hidden></div>
+    </nav>
+    <div class="tools">
+      <span class="round dark" id="syncBadge" title="Data status"><span class="status-dot"></span></span>
+      <a class="round" href="#guide" title="Guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></a>
+    </div>
+  </div>
+
+  <section class="view" id="v-overview"></section>
+  <section class="view" id="v-brand"></section>
+  <section class="view" id="v-new-brand"></section>
+  <section class="view" id="v-content"></section>
+  <section class="view" id="v-guide"></section>
+</div></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const https = u => (typeof u === 'string' && u.startsWith('https://')) ? u : null;
+const dataImg = u => (typeof u === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u)) ? u : null;
+const fmt = n => (n == null || isNaN(n)) ? '—' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + 'k' : Math.round(n).toLocaleString();
+const full = n => (n == null || isNaN(n)) ? '—' : Math.round(n).toLocaleString();
+const ARROW = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10 10 4M5 4h5v5"/></svg>';
+const LOGO = {
+  ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg>',
+  tt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v2.9c-1.4.1-2.6-.3-3.9-1v6.2c0 4.2-4.6 6.8-8.1 4.6-2.3-1.4-3.2-4.4-2-6.9 1.1-2.2 3.5-3.4 6-3v3.1c-.3-.1-.6-.1-.9-.1-1.5 0-2.6 1.4-2.2 2.9.3 1.2 1.5 2 2.8 1.8 1.2-.2 2-1.3 2-2.5V3h2.4z"/></svg>'
+};
+const PCOL = {instagram: 'var(--pink)', trial: 'var(--violet)', facebook: 'var(--sky)', tiktok: 'var(--mint)'};
+const FCOL = ['var(--orange)', 'var(--yellow)', 'var(--mint)', 'var(--violet)', 'var(--sky)', 'var(--pink)', '#ff8a5c', '#9be15d'];
+const ACC = {gold: 'var(--yellow)', green: 'var(--mint)', blue: 'var(--sky)'};
+const STATIC_AVATAR = {hayattime: 'hayat.jpg'};
+let BRANDS = [], route = 'overview', brandKey = null;
+
+const localTime = d => d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+const dayLabel = d => { const t = new Date(); const tm = new Date(); tm.setDate(t.getDate() + 1);
+  return d.toDateString() === t.toDateString() ? 'Today' : d.toDateString() === tm.toDateString() ? 'Tomorrow' : d.toLocaleDateString([], {weekday: 'long', day: 'numeric', month: 'short'}); };
+function until(d) { const m = Math.max(0, Math.round((d - Date.now()) / 6e4)); return m < 60 ? `in ${m} min` : `in ${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`; }
+function ago(iso) { if (!iso) return 'never'; const m = Math.round((Date.now() - new Date(iso)) / 6e4);
+  return m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; }
+function upcoming(slots, count) {
+  const out = [], now = new Date();
+  for (let day = 0; day < 3 && out.length < count * 3; day++) for (const s of slots || []) {
+    const [h, m] = s.split(':').map(Number);
+    const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + day, h, m));
+    if (t > now) out.push(t);
+  }
+  return out.sort((a, b) => a - b).slice(0, count);
+}
+const views = (p, lane = 'instagram') => p[lane] && p[lane].views != null ? Number(p[lane].views) : null;
+const totalViews = p => (views(p) || 0) + (views(p, 'trial') || 0) + (views(p, 'facebook') || 0);
+const within = (p, days) => p.posted_at && (Date.now() - new Date(p.posted_at)) <= days * 864e5;
+function avatar(b, size = '') {
+  const src = dataImg(b.followers?.avatar) || STATIC_AVATAR[b.key];
+  return src ? `<img class="av" ${size} src="${esc(src)}" alt="">` : `<span class="ini" style="background:${ACC[b.accent] || 'var(--orange)'}">${esc((b.brand || '?')[0])}</span>`;
+}
+function thumb(p, cls = 'thumb') {
+  const src = dataImg(p.thumb);
+  return src ? `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy">` : `<span class="${cls}"></span>`;
+}
+
+let TIPS = [];
+function tip(o) { TIPS.push(o); return `data-tip="${TIPS.length - 1}"`; }
+const bestLink = p => https(p?.instagram?.link) || https(p?.facebook?.link) || https(p?.trial?.link) || null;
+const linkAttrs = url => url ? `href="${esc(url)}" target="_blank" rel="noopener"` : '';
+const fmtWhen = d => `${dayLabel(d)}, ${localTime(d)}`;
+function postTip(p, extra) {
+  const v = views(p), lines = [p.posted_at ? `Posted ${fmtWhen(new Date(p.posted_at))}` : ''];
+  if (v != null) lines.push(`${full(v)} Instagram views${views(p, 'trial') != null ? ` · ${full(views(p, 'trial'))} trial` : ''}`);
+  if (p.format && p.format !== 'Untagged') lines.push(p.format);
+  if (extra) lines.unshift(extra);
+  return tip({img: p.thumb, title: p.hook, lines: lines.filter(Boolean), go: bestLink(p) ? 'Click to open the post ↗' : ''});
+}
+const watchUrl = (b, f) => /^[\w.-]+\/[\w.-]+$/.test(b.repo || '') && /^[\w.-]+\.mp4$/.test(f || '') ? `https://crosariol.github.io/Peak-Revival-/watch.html#${b.repo.split('/')[1]}/${f}` : null;
+/* upcoming queue items paired with their posting times */
+function nextPosts(b, count = 6) {
+  const list = (b.queue?.upcoming || []).slice(0, count);
+  const times = upcoming(b.slots_utc, list.length);
+  return list.map((u, i) => ({...u, t: times[i], watch: watchUrl(b, u.file)}));
+}
+function upTip(u, brand) {
+  return tip({img: u.thumb, title: u.hook, lines: [u.t ? `Posts ${fmtWhen(u.t)} (${until(u.t)})` : 'Queued', brand ? brand : '', u.format && u.format !== 'Untagged' ? u.format : ''].filter(Boolean), go: u.watch ? 'Click to watch ↗' : ''});
+}
+
+/* ---------- aggregation ---------- */
+function groupBy(posts, key) {
+  const m = new Map();
+  for (const p of posts) {
+    const v = views(p); if (v == null) continue;
+    const k = p[key] || 'Untagged';
+    if (!m.has(k)) m.set(k, {name: k, posts: [], sum: 0, brand: p._brand});
+    const g = m.get(k); g.posts.push(p); g.sum += v;
+  }
+  return [...m.values()].map(g => ({...g, avg: g.sum / g.posts.length, best: g.posts.reduce((a, b) => views(b) > views(a) ? b : a)}))
+    .sort((a, b) => b.avg - a.avg);
+}
+const allPosts = () => BRANDS.flatMap(b => (b.posts || []).map(p => ({...p, _brand: b.brand, _key: b.key, _acc: ACC[b.accent]})));
+
+/* ---------- charts (hand-drawn SVG) ---------- */
+function smooth(pts) {
+  if (pts.length < 2) return '';
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+function niceMax(v) { if (v <= 0) return 10; const p = 10 ** Math.floor(Math.log10(v)); return Math.ceil(v / p * (v / p < 3 ? 2 : 1)) / (v / p < 3 ? 2 : 1) * p; }
+/* series: [{name, color, points:[{x:Date, y:number, label}]}] */
+function lineChart(series, h = 230) {
+  const W = 560, H = h, L = 44, R = 12, T = 18, B = 28;
+  const all = series.flatMap(s => s.points);
+  if (all.length < 2) return '<p class="empty">Not enough posts with numbers yet.</p>';
+  const xs = all.map(p => +p.x), x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1;
+  const ymax = niceMax(Math.max(...all.map(p => p.y)));
+  const X = x => L + (x1 === x0 ? 0.5 : (x - x0) / (x1 - x0)) * (W - L - R), Y = y => T + (1 - y / ymax) * (H - T - B);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = ymax * i / 4, y = Y(v); g += `<line class="grid-l" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text x="${L - 8}" y="${y + 4}" text-anchor="end">${fmt(v)}</text>`; }
+  const days = 4, span = (x1 - x0) || 864e5;
+  for (let i = 0; i <= days; i++) { const t = x0 + span * i / days; g += `<text x="${X(t)}" y="${H - 6}" text-anchor="middle">${new Date(t).toLocaleDateString([], {day: 'numeric', month: 'short'})}</text>`; }
+  let lines = '', id = Math.random().toString(36).slice(2, 7);
+  series.forEach((s, si) => {
+    const pts = s.points.slice().sort((a, b) => a.x - b.x).map(p => [X(+p.x), Y(p.y), p]);
+    if (pts.length < 1) return;
+    const d = smooth(pts);
+    lines += `<defs><linearGradient id="g${id}${si}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.color}" stop-opacity=".28"/><stop offset="1" stop-color="${s.color}" stop-opacity="0"/></linearGradient></defs>`;
+    if (pts.length > 1) lines += `<path d="${d} L${pts.at(-1)[0]},${H - B} L${pts[0][0]},${H - B} Z" fill="url(#g${id}${si})"/><path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linecap="round"/>`;
+    const top = pts.reduce((a, b) => b[1] < a[1] ? b : a);
+    pts.forEach(p => { const q = p[2], url = bestLink(q.post);
+      lines += `<a ${linkAttrs(url)} ${q.post ? postTip(q.post, s.name + (q.post._brand && s.name !== q.post._brand ? '' : '')) : tip({title: q.label, lines: [full(q.y) + ' views']})}><circle class="hit" cx="${p[0]}" cy="${p[1]}" r="11"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--panel)" stroke="${s.color}" stroke-width="2"/></a>`; });
+    const tx = Math.min(Math.max(top[0], L + 40), W - R - 40);
+    lines += `<g><rect x="${tx - 36}" y="${top[1] - 30}" width="72" height="22" rx="11" fill="var(--panel2)" stroke="var(--line2)"/><text x="${tx}" y="${top[1] - 15}" text-anchor="middle" style="fill:var(--ink);font-size:11.5px">${fmt(top[2].y)} ▲</text></g>`;
+  });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Views per post over time">${g}${lines}</svg>`;
+}
+function barChart(items, h = 230) {
+  const W = 420, H = h, L = 40, R = 6, T = 26, B = 40;
+  if (!items.length) return '<p class="empty">No tagged posts yet.</p>';
+  const list = items.slice(0, 7), ymax = niceMax(Math.max(...list.map(i => i.v)));
+  const bw = Math.min(46, (W - L - R) / list.length - 12), step = (W - L - R) / list.length;
+  const Y = v => T + (1 - v / ymax) * (H - T - B);
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = ymax * i / 4, y = Y(v); g += `<line class="grid-l" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text x="${L - 8}" y="${y + 4}" text-anchor="end">${fmt(v)}</text>`; }
+  list.forEach((it, i) => {
+    const x = L + step * i + (step - bw) / 2, y = Y(it.v), hh = H - B - y;
+    g += `<rect x="${x}" y="${T}" width="${bw}" height="${H - B - T}" rx="${bw / 4}" fill="var(--panel2)"/>`;
+    g += `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(hh, 3)}" rx="${bw / 4}" fill="${it.c}"><title>${esc(it.name)}: ${full(it.v)} avg views</title></rect>`;
+    if (i === 0) g += `<rect x="${x + bw / 2 - 30}" y="${y - 26}" width="60" height="20" rx="10" fill="var(--panel2)" stroke="var(--line2)"/><text x="${x + bw / 2}" y="${y - 12}" text-anchor="middle" style="fill:var(--ink);font-size:11px">${fmt(it.v)}</text>`;
+    const short = it.name.length > 11 ? it.name.slice(0, 10) + '…' : it.name;
+    g += `<text x="${x + bw / 2}" y="${H - 22}" text-anchor="middle">${esc(short)}</text>`;
+  });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Average views by group">${g}</svg>`;
+}
+function gauge(daysLeft, maxDays = 7) {
+  const cx = 150, cy = 150, r = 112, w = 34, segs = [['var(--down)'], ['var(--orange)'], ['var(--yellow)'], ['var(--mint)'], ['var(--violet)']];
+  const a0 = Math.PI, gap = 0.05, per = (Math.PI - gap * (segs.length - 1)) / segs.length;
+  const frac = Math.max(0, Math.min(1, daysLeft / maxDays));
+  const pt = (a, rr) => [cx + rr * Math.cos(a), cy - rr * Math.sin(a)];
+  let s = '';
+  segs.forEach((c, i) => {
+    const s0 = a0 - i * (per + gap), s1 = s0 - per;
+    const lit = frac * segs.length > i;
+    const [x1, y1] = pt(s0, r), [x2, y2] = pt(s1, r), [x3, y3] = pt(s1, r - w), [x4, y4] = pt(s0, r - w);
+    s += `<path d="M${x1},${y1} A${r},${r} 0 0 1 ${x2},${y2} L${x3},${y3} A${r - w},${r - w} 0 0 0 ${x4},${y4} Z" fill="${lit ? c[0] : 'var(--panel2)'}"/>`;
+  });
+  const na = Math.PI - frac * Math.PI, [nx, ny] = pt(na, r - w - 14);
+  s += `<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="11" fill="var(--panel2)" stroke="var(--line2)"/>`;
+  return `<svg viewBox="0 0 300 168" role="img" aria-label="Days of posts left">${s}</svg>`;
+}
+
+/* ---------- views ---------- */
+function viewOverview() {
+  const posts = allPosts();
+  const v7 = posts.filter(p => within(p, 7)).reduce((a, p) => a + totalViews(p), 0);
+  const prev = posts.filter(p => within(p, 14) && !within(p, 7)).reduce((a, p) => a + totalViews(p), 0);
+  const delta = prev ? Math.round((v7 - prev) / prev * 100) : null;
+  const ups = BRANDS.flatMap(b => b.queue?.upcoming ? nextPosts(b, 3).map(u => ({...u, b})) : b.queue?.pending ? upcoming(b.slots_utc, 3).map((t, i) => ({t, b, hook: (b.queue.next_up || [])[i]})) : [])
+    .filter(u => u.t).sort((a, c) => a.t - c.t).slice(0, 5);
+  const byDay = new Map(); ups.forEach(u => { const k = dayLabel(u.t); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(u); });
+  const series = BRANDS.map(b => ({name: b.brand, color: ACC[b.accent] || 'var(--orange)',
+    points: (b.posts || []).filter(p => views(p) != null && within(p, 21)).map(p => ({x: new Date(p.posted_at), y: views(p), label: p.hook, post: {...p, _brand: b.brand}}))}));
+  const formats = groupBy(posts, 'format').map((f, i) => ({name: f.name, v: f.avg, c: FCOL[i % FCOL.length]}));
+  const top = posts.filter(p => views(p) != null).sort((a, b) => views(b) - views(a)).slice(0, 6);
+  const brandRank = BRANDS.map(b => { const ps = (b.posts || []).filter(p => views(p) != null); return {b, avg: ps.length ? ps.reduce((a, p) => a + views(p), 0) / ps.length : 0, n: ps.length}; }).sort((a, c) => c.avg - a.avg);
+  const days = BRANDS.reduce((a, b) => a + (b.queue?.pending || 0) / Math.max(1, (b.slots_utc || []).length), 0) / Math.max(1, BRANDS.length);
+  const lowest = BRANDS.slice().sort((a, b) => (a.queue?.pending || 0) - (b.queue?.pending || 0))[0];
+  return `<div class="grid">
+    <div class="panel hero span-8">
+      <h2>Views in the last 7 days</h2>
+      <div class="big num"><sup>▶</sup>${full(v7)}</div>
+      <div class="chips">
+        ${delta != null ? `<span class="chip"><b class="${delta >= 0 ? 'up' : 'down'}">${delta >= 0 ? '+' : ''}${delta}%</b> vs the week before</span>` : ''}
+        ${BRANDS.map(b => `<span class="chip"><span class="status-dot" style="background:${ACC[b.accent]}"></span>${esc(b.brand)} <b>${fmt((b.posts || []).filter(p => within(p, 7)).reduce((a, p) => a + totalViews(p), 0))}</b></span>`).join('')}
+      </div>
+    </div>
+    <div class="panel span-4">
+      <div class="ph"><h2>Coming up</h2><a class="arrow" href="#content" title="Content">${ARROW}</a></div>
+      ${ups.length ? [...byDay].map(([d, list]) => `<div class="group"><div class="group-h">${esc(d)}</div>${list.map(u => `
+        <${u.watch ? 'a' : 'div'} class="row" style="color:inherit;text-decoration:none" ${linkAttrs(u.watch)} ${upTip(u, u.b.brand)}><div class="avwrap">${avatar(u.b)}</div>
+          <div class="t"><b>${esc(u.hook || u.b.brand)}</b><small>${esc(u.b.brand)}</small></div>
+          <div class="v">${esc(localTime(u.t))}<small>${esc(until(u.t))}</small></div></${u.watch ? 'a' : 'div'}>`).join('')}</div>`).join('')
+        : '<p class="empty">Nothing queued. Send new videos to the posting chat.</p>'}
+    </div>
+    <div class="panel span-8">
+      <div class="ph"><h2>Performance</h2><div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}<span><i style="background:var(--orange)"></i>Formats</span></div></div>
+      <div class="charts2"><div><div class="muted" style="font-size:12.5px;margin-bottom:6px">Instagram views per reel, last 3 weeks</div>${lineChart(series)}</div>
+        <div><div class="muted" style="font-size:12.5px;margin-bottom:6px">Average views by content format</div>${barChart(formats)}</div></div>
+    </div>
+    <div class="panel span-4">
+      <div class="ph"><h2>Queue health</h2><span class="tag ${days >= 3 ? 'ok' : days >= 1 ? 'warn' : 'bad'}">${days.toFixed(1)} days avg</span></div>
+      <div class="gauge">${gauge(days)}
+        <div class="num" style="font-size:2.2rem;font-weight:300">${BRANDS.reduce((a, b) => a + (b.queue?.pending || 0), 0)} <span class="muted" style="font-size:1rem">videos queued</span></div>
+        <p class="note" style="text-align:center">${BRANDS.map(b => `${esc(b.brand)}: ${b.queue?.pending || 0}`).join(' · ')}${lowest && !lowest.queue?.pending ? `<br><b style="color:var(--down)">${esc(lowest.brand)} has nothing left to post.</b>` : ''}</p></div>
+    </div>
+    <div class="panel span-8">
+      <div class="ph"><h2>Top videos</h2><a class="arrow" href="#content" title="All content">${ARROW}</a></div>
+      ${postGrid(top, true)}
+    </div>
+    <div class="panel span-4">
+      <div class="ph"><h2>Brand ranking</h2></div>
+      <div class="lb">${brandRank.map((r, i) => `<div class="lb-row" style="--c:${ACC[r.b.accent]}"><span class="rank">${i + 1}</span>
+        <a class="name" href="#${esc(r.b.key)}" style="text-decoration:none"><b>${esc(r.b.brand)}</b><small>${r.n} reels · ${fmt(r.b.followers?.instagram?.followers)} followers</small>
+        <div class="meter"><i style="width:${brandRank[0].avg ? r.avg / brandRank[0].avg * 100 : 0}%"></i></div></a>
+        <span class="v">${fmt(r.avg)}<br><small class="muted" style="font-size:11.5px;font-family:var(--body)">avg views</small></span></div>`).join('')}</div>
+    </div>
+  </div>`;
+}
+
+function postGrid(posts, showBrand) {
+  if (!posts.length) return '<p class="empty">No posts with numbers yet.</p>';
+  const top = Math.max(...posts.map(p => views(p) || 0));
+  return `<div class="posts">${posts.map(p => {
+    const link = bestLink(p);
+    const tag = link ? 'a' : 'div';
+    return `<${tag} class="post" ${linkAttrs(link)}>
+      <div class="img">${thumb(p, '')}${views(p) != null ? `<span class="vw">▶ ${fmt(views(p))}</span>` : ''}${views(p) === top && top ? '<span class="crown">TOP</span>' : ''}</div>
+      <div class="cap"><b>${esc(p.hook)}</b><small>${showBrand ? esc(p._brand) + ' · ' : ''}${esc(p.format || '')}</small>
+        <span class="plats">${['instagram', 'trial', 'facebook', 'tiktok'].map(k => p[k] ? `<i class="${p[k].ok ? 'on' : ''}" style="--c:${PCOL[k]}" title="${k}${p[k].ok ? '' : ': not posted'}"></i>` : '').join('')}</span></div>
+    </${tag}>`; }).join('')}</div>`;
+}
+
+function platformCard(kind, b) {
+  const posts = b.posts || [];
+  if (kind === 'instagram') {
+    const ps = posts.filter(p => views(p) != null), avg = ps.length ? ps.reduce((a, p) => a + views(p), 0) / ps.length : null;
+    const saves = ps.reduce((a, p) => a + (Number(p.instagram.saved) || 0), 0), shares = ps.reduce((a, p) => a + (Number(p.instagram.shares) || 0), 0);
+    const last = posts.filter(p => views(p) != null).slice(0, 12).reverse(), mx = Math.max(1, ...last.map(p => views(p)));
+    let trial = '';
+    if (b.platforms?.trials) {
+      const t = posts.filter(p => p.trial), ok = t.filter(p => p.trial.ok), tv = ok.reduce((a, p) => a + (views(p, 'trial') || 0), 0);
+      const tl = ok.slice(0, 12).reverse(), tmx = Math.max(1, ...tl.map(p => views(p, 'trial') || 0));
+      trial = `<div class="subpanel"><h4>Trial reels <span class="tag ${ok.length ? 'ok' : 'warn'}">${ok.length} live</span></h4>
+        <div class="kp" style="grid-template-columns:1fr 1fr"><div><b>${fmt(tv)}</b><small>trial views</small></div><div><b>${ok.length ? fmt(tv / ok.length) : '—'}</b><small>avg per trial</small></div></div>
+        ${tl.length > 1 ? `<div class="bars" style="--c:var(--violet)">${tl.map((p, i) => `<a ${linkAttrs(https(p.trial?.link) || bestLink(p))} ${tip({img: p.thumb, title: p.hook, lines: [`${full(views(p, 'trial'))} trial views`, p.posted_at ? `Posted ${fmtWhen(new Date(p.posted_at))}` : ''].filter(Boolean), go: 'Click to open ↗'})}><i class="${i === tl.length - 1 ? 'hi' : ''}" style="height:${Math.max(6, (views(p, 'trial') || 0) / tmx * 100)}%"></i></a>`).join('')}</div>` : ''}
+        <p class="note">Non-followers only. The previous video, altered, a few hours after its main reel.</p></div>`;
+    }
+    return `<div class="panel span-4 plat"><div class="plat-h"><span class="logo-sq ig">${LOGO.ig}</span><div><h3>Instagram</h3><small class="muted">@${esc(b.followers?.instagram?.username || '')}</small></div><span class="tag ok" style="margin-left:auto">Posting</span></div>
+      <div class="kp"><div><b>${fmt(b.followers?.instagram?.followers)}</b><small>followers</small></div><div><b>${fmt(avg)}</b><small>avg views</small></div><div><b>${fmt(saves)}</b><small>saves</small></div></div>
+      ${last.length > 1 ? `<div class="bars" style="--c:var(--pink)">${last.map((p, i) => `<a ${linkAttrs(bestLink(p))} ${postTip(p)}><i class="${i === last.length - 1 ? 'hi' : ''}" style="height:${Math.max(6, views(p) / mx * 100)}%"></i></a>`).join('')}</div>` : ''}
+      <p class="note">${fmt(shares)} shares across ${ps.length} reels.</p>${trial}</div>`;
+  }
+  if (kind === 'facebook') {
+    const ok = posts.filter(p => p.facebook?.ok).length, hasV = posts.some(p => views(p, 'facebook') != null);
+    const likes = posts.reduce((a, p) => a + (Number(p.facebook?.likes) || 0), 0);
+    return `<div class="panel span-4 plat"><div class="plat-h"><span class="logo-sq fb">${LOGO.fb}</span><div><h3>Facebook</h3><small class="muted">${esc(b.followers?.facebook?.name || '')}</small></div><span class="tag ${b.platforms?.facebook ? 'ok' : 'plain'}" style="margin-left:auto">${b.platforms?.facebook ? 'Posting' : 'Off'}</span></div>
+      <div class="kp"><div><b>${fmt(b.followers?.facebook?.followers)}</b><small>followers</small></div><div><b>${ok}</b><small>reels posted</small></div><div><b>${hasV ? fmt(posts.reduce((a, p) => a + (views(p, 'facebook') || 0), 0)) : fmt(likes)}</b><small>${hasV ? 'views' : 'likes'}</small></div></div>
+      <p class="note">One post per video, product link as the first line.${hasV ? '' : ' View counts need the read_insights permission on the Meta token.'}</p></div>`;
+  }
+  const mode = b.platforms?.tiktok, tried = posts.filter(p => p.tiktok), ok = tried.filter(p => p.tiktok.ok).length, sched = b.platforms?.tiktok_scheduled || 0;
+  const err = tried.find(p => !p.tiktok.ok && p.tiktok.error)?.tiktok.error;
+  return `<div class="panel span-4 plat"><div class="plat-h"><span class="logo-sq tt">${LOGO.tt}</span><div><h3>TikTok</h3><small class="muted">Content Posting API</small></div>
+      <span class="tag ${!mode ? 'plain' : mode === 'DRAFT' || mode === 'SELF_ONLY' ? 'warn' : 'ok'}" style="margin-left:auto">${!mode ? 'Not connected' : mode === 'STUDIO' ? 'TikTok Studio' : mode === 'DRAFT' ? 'Drafts to inbox' : mode === 'SELF_ONLY' ? 'Only me' : 'Public'}</span></div>
+    ${mode === 'STUDIO' ? `<div class="kp" style="grid-template-columns:1fr 1fr"><div><b>${sched}</b><small>scheduled</small></div><div><b>${ok}</b><small>gone out</small></div></div>` : `<div class="kp" style="grid-template-columns:1fr 1fr"><div><b>${ok}</b><small>videos sent</small></div><div><b>${tried.length - ok}</b><small>failed</small></div></div>`}
+    <p class="note">${mode === 'STUDIO' ? 'Scheduled in TikTok Studio when videos are queued, at the same times as Instagram. Public, no tap needed.' : mode === 'DRAFT' ? 'Each video lands in your TikTok inbox. Open the notification, paste the caption and post it publicly. This changes to automatic posting once TikTok approves the app.' : mode === 'SELF_ONLY' ? 'Arrives as “Only me” until TikTok approves the app.' : mode ? 'Posts go out public.' : 'Not set up yet.'}${err && !/unaudited_client/.test(err) ? ` Last problem: ${esc(err)}` : ''}</p>
+    <div class="subpanel"><h4>Slideshows <span class="tag plain">Planned</span></h4><p class="note">Photo slideshows for TikTok only, since they get more push than carousels. Starts once the app is approved.</p></div></div>`;
+}
+
+function railSlots(b, posts, slots, nowPos) {
+  const now = new Date(), nexts = nextPosts(b, 9);
+  return slots.map((s, i) => {
+    const [h, m] = s.split(':').map(Number), p = (h * 60 + m) / 14.4, alt = i % 2 ? ' alt' : '';
+    const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), h, m));
+    const label = `<span>${esc(localTime(t))}</span>`;
+    if (t <= now) {
+      const post = posts.find(x => x.posted_at && new Date(x.posted_at) >= t && new Date(x.posted_at) - t < 3 * 36e5);
+      if (post) { const url = bestLink(post); return `<${url ? 'a' : 'div'} tabindex="0" class="slot done${alt}" style="left:${p}%" ${linkAttrs(url)} ${postTip(post, 'Posted at this time')}>${label}</${url ? 'a' : 'div'}>`; }
+      return `<div tabindex="0" class="slot done${alt}" style="left:${p}%;opacity:.55" ${tip({title: 'Nothing posted at this time', lines: [localTime(t)]})}>${label}</div>`;
+    }
+    const u = nexts.find(x => x.t && +x.t === +t);
+    if (u) return `<${u.watch ? 'a' : 'div'} tabindex="0" class="slot${alt}" style="left:${p}%" ${linkAttrs(u.watch)} ${upTip(u)}>${label}</${u.watch ? 'a' : 'div'}>`;
+    return `<div tabindex="0" class="slot${alt}" style="left:${p}%" ${tip({title: b.queue?.pending ? 'Next video in the queue' : 'Nothing queued for this time', lines: [localTime(t)]})}>${label}</div>`;
+  }).join('');
+}
+function upNextGrid(b) {
+  const list = nextPosts(b, 6);
+  if (!list.length) return '<p class="empty">Nothing queued. Send new videos to the posting chat.</p>';
+  return `<div class="posts">${list.map(u => `<${u.watch ? 'a' : 'div'} class="post" ${linkAttrs(u.watch)} ${upTip(u)}>
+      <div class="img">${dataImg(u.thumb) ? `<img src="${esc(dataImg(u.thumb))}" alt="" loading="lazy">` : ''}${u.t ? `<span class="when">${esc(dayLabel(u.t))} ${esc(localTime(u.t))}</span>` : ''}${u.watch ? '<span class="play">▶</span>' : ''}</div>
+      <div class="cap"><b>${esc(u.hook)}</b><small>${esc(u.format && u.format !== 'Untagged' ? u.format : u.idea || '')}</small></div></${u.watch ? 'a' : 'div'}>`).join('')}</div>`;
+}
+function viewBrand(b) {
+  if (!b) return '<div class="panel"><p class="empty">Pick a brand from the Brands menu.</p></div>';
+  const posts = (b.posts || []).map(p => ({...p, _brand: b.brand}));
+  const q = b.queue || {}, slots = b.slots_utc || [], ups = upcoming(slots, 6);
+  const daysLeft = q.pending ? q.pending / Math.max(1, slots.length) : 0;
+  const status = !q.pending ? ['bad', 'Queue empty'] : q.pending < 4 ? ['warn', `${q.pending} left`] : ['ok', 'On schedule'];
+  const now = new Date(), nowPos = (now.getUTCHours() * 60 + now.getUTCMinutes()) / 14.4;
+  const ideas = groupBy(posts, 'idea'), formats = groupBy(posts, 'format');
+  const series = [{name: 'Main reels', color: 'var(--pink)', points: posts.filter(p => views(p) != null).map(p => ({x: new Date(p.posted_at), y: views(p), label: p.hook, post: p}))},
+    ...(b.platforms?.trials ? [{name: 'Trial reels', color: 'var(--violet)', points: posts.filter(p => views(p, 'trial') != null).map(p => ({x: new Date(p.posted_at), y: views(p, 'trial'), label: p.hook, post: p}))}] : [])];
+  const repo = /^[\w.-]+\/[\w.-]+$/.test(b.repo || '') ? b.repo : null;
+  const qp = {}; (q.pending_formats || []).forEach(f => qp[f] = (qp[f] || 0) + 1);
+  return `<div class="grid" style="--acc:${ACC[b.accent] || 'var(--orange)'}">
+    <div class="panel span-8">
+      <div class="bhead">${avatar(b)}
+        <div style="min-width:0"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h1 style="font-size:2rem">${esc(b.brand)}</h1><span class="tag ${status[0]}">${esc(status[1])}</span></div>
+          <div class="muted" style="font-size:13.5px">Last post ${esc(ago(posts[0]?.posted_at))} · ${q.posted || 0} posted so far</div></div>
+        <div class="side" style="text-align:right"><div class="muted" style="font-size:12.5px">Next post</div><div class="num" style="font-size:2rem;font-weight:300">${ups[0] && q.pending ? esc(localTime(ups[0])) : '—'}</div><div class="muted" style="font-size:12.5px">${ups[0] && q.pending ? esc(until(ups[0])) : 'nothing queued'}</div></div>
+      </div>
+      <div style="margin-top:22px"><div class="muted" style="font-size:12.5px">Posting times today (your time)</div>
+        <div class="rail"><div class="track"></div>${railSlots(b, posts, slots, nowPos)}<div class="now" style="left:${nowPos}%"></div></div></div>
+      ${repo ? `<div class="chips" style="margin-top:20px"><a class="chip" href="https://github.com/${esc(repo)}/actions" target="_blank" rel="noopener" style="text-decoration:none">Runs ↗</a><a class="chip" href="https://github.com/${esc(repo)}/blob/main/queue.json" target="_blank" rel="noopener" style="text-decoration:none">Queue file ↗</a></div>` : ''}
+    </div>
+    <div class="panel span-4">
+      <div class="ph"><h2>Queue</h2><span class="tag ${daysLeft >= 3 ? 'ok' : daysLeft >= 1 ? 'warn' : 'bad'}">${daysLeft.toFixed(1)} days left</span></div>
+      <div class="gauge">${gauge(daysLeft)}<div class="num" style="font-size:2rem;font-weight:300">${q.pending || 0} <span class="muted" style="font-size:1rem">queued</span></div></div>
+      ${nextPosts(b, 3).length ? `<div class="group" style="margin-top:10px"><div class="group-h">Up next</div>${nextPosts(b, 3).map((u, i) => `<${u.watch ? 'a' : 'div'} class="row" style="grid-template-columns:auto 1fr;color:inherit;text-decoration:none" ${linkAttrs(u.watch)} ${upTip(u)}><span class="num muted">${i + 1}</span><div class="t"><b style="font-size:13.5px">${esc(u.hook)}</b></div></${u.watch ? 'a' : 'div'}>`).join('')}</div>` : '<p class="note" style="text-align:center">Send new videos to the posting chat to fill it.</p>'}
+    </div>
+    ${platformCard('instagram', b)}${platformCard('facebook', b)}${platformCard('tiktok', b)}
+    <div class="panel span-7">
+      <div class="ph"><h2>Views per post</h2><div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div></div>
+      ${lineChart(series, 250)}
+    </div>
+    <div class="panel span-5">
+      <div class="ph"><h2>Best ideas</h2><span class="muted" style="font-size:12.5px">avg across versions</span></div>
+      ${leaderboard(ideas.slice(0, 6), g => `${g.posts.length} version${g.posts.length > 1 ? 's' : ''} · ${esc(g.best.format || '')}`)}
+    </div>
+    <div class="panel span-5">
+      <div class="ph"><h2>Formats</h2></div>
+      ${barChart(formats.map((f, i) => ({name: f.name, v: f.avg, c: FCOL[i % FCOL.length]})), 220)}
+      ${Object.keys(qp).length ? `<p class="note" style="margin-top:10px">Queued next: ${Object.entries(qp).map(([f, n]) => `${esc(f)} ${n}`).join(' · ')}</p>` : ''}
+    </div>
+    <div class="panel span-7">
+      <div class="ph"><h2>Recent posts</h2></div>
+      ${postGrid(posts.slice(0, 8), false)}
+    </div>
+    <div class="panel span-12">
+      <div class="ph"><h2>Up next</h2><span class="muted" style="font-size:12.5px">${q.pending || 0} queued · click one to watch it</span></div>
+      ${upNextGrid(b)}
+    </div>
+  </div>`;
+}
+
+function leaderboard(groups, sub) {
+  if (!groups.length) return '<p class="empty">No posts with numbers yet.</p>';
+  const mx = groups[0].avg || 1;
+  return `<div class="lb">${groups.map((g, i) => { const url = bestLink(g.best), t = url ? 'a' : 'div';
+    return `<${t} class="lb-row" style="--c:${FCOL[i % FCOL.length]}" ${linkAttrs(url)} ${postTip(g.best, `Best version of “${g.name}”`)}><span class="rank">${i + 1}</span>
+    <div class="name"><b>${esc(g.name)}</b><small>${sub(g)}</small><div class="meter"><i style="width:${g.avg / mx * 100}%"></i></div></div>
+    <span class="v">${fmt(g.avg)}</span></${t}>`; }).join('')}</div>`;
+}
+
+function viewContent() {
+  const posts = allPosts();
+  const formats = groupBy(posts, 'format'), ideas = groupBy(posts, 'idea');
+  const best = posts.filter(p => views(p) != null).sort((a, b) => views(b) - views(a));
+  const champ = best[0];
+  const saveRate = p => views(p) ? (Number(p.instagram.saved) || 0) / views(p) : 0;
+  const keepers = best.filter(p => views(p) > 300).sort((a, b) => saveRate(b) - saveRate(a)).slice(0, 5);
+  return `<div class="grid">
+    <div class="panel span-5">
+      <div class="ph"><h2>Best video</h2><span class="tag ok">All brands</span></div>
+      ${champ ? `<div style="display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center">${thumb(champ, 'thumb" style="width:120px;height:170px;border-radius:18px')}
+        <div style="display:grid;gap:8px;min-width:0"><div class="big" style="font-size:3.2rem">${fmt(views(champ))}</div><div class="muted">Instagram views</div>
+        <b style="font-weight:500">${esc(champ.hook)}</b><small class="muted">${esc(champ._brand)} · ${esc(champ.format)} · ${fmt(champ.instagram.saved)} saves · ${fmt(champ.instagram.shares)} shares</small>
+        ${bestLink(champ) ? `<a class="chip" style="justify-self:start;text-decoration:none" ${linkAttrs(bestLink(champ))}>Open reel ↗</a>` : ''}</div></div>` : '<p class="empty">No numbers yet.</p>'}
+    </div>
+    <div class="panel span-7">
+      <div class="ph"><h2>Formats that work</h2><span class="muted" style="font-size:12.5px">avg Instagram views per reel</span></div>
+      ${leaderboard(formats, g => `${g.posts.length} reel${g.posts.length > 1 ? 's' : ''} · best: ${esc(g.best.hook.slice(0, 48))}`)}
+    </div>
+    <div class="panel span-7">
+      <div class="ph"><h2>Ideas ranked</h2><span class="muted" style="font-size:12.5px">average across all versions</span></div>
+      ${leaderboard(ideas.slice(0, 10), g => `${esc(g.brand)} · ${g.posts.length} version${g.posts.length > 1 ? 's' : ''} · ${esc(g.best.format)}`)}
+    </div>
+    <div class="panel span-5">
+      <div class="ph"><h2>Most saved</h2><span class="muted" style="font-size:12.5px">saves per 100 views</span></div>
+      <div class="group">${keepers.map(p => `<a class="row" style="color:inherit;text-decoration:none" ${linkAttrs(bestLink(p))} ${postTip(p)}>${thumb(p)}<div class="t"><b>${esc(p.hook)}</b><small>${esc(p._brand)} · ${fmt(views(p))} views</small></div>
+        <div class="v">${(saveRate(p) * 100).toFixed(1)}<small>per 100</small></div></a>`).join('') || '<p class="empty">No numbers yet.</p>'}</div>
+      <p class="note" style="margin-top:12px">Saves mean people want to come back to it, which is the strongest signal to make more like it.</p>
+    </div>
+    <div class="panel span-12">
+      <div class="ph"><h2>Every posted video</h2><span class="muted" style="font-size:12.5px">${best.length} with numbers</span></div>
+      ${postGrid(best, true)}
+    </div>
+  </div>`;
+}
+
+function viewNewBrand() {
+  return `<div class="grid">
+    <div class="panel span-7"><div class="ph"><h2>Create a brand</h2><span class="tag plain">About 20 minutes</span></div>
+      <ol class="steps">
+        <li><div><b>Make the accounts with a real email.</b> Instagram (professional), a Facebook Page linked to it from your own Facebook login, and TikTok. Never a temporary SMS number; TikTok bans those.</div></li>
+        <li><div><b>Tell the posting chat:</b> "New brand: [name], Instagram @…, Facebook Page …, posting times …". It copies the posting system into a new public repo and fills in the settings.</div></li>
+        <li><div><b>Add the Meta token yourself</b> as the new repo's META_TOKEN secret (Settings → Secrets → Actions). Never paste it in a chat.</div></li>
+        <li><div><b>Connect TikTok:</b> add the account as a Sandbox target user in the TikTok developer app, open the sign-in link the chat gives you in the right Chrome profile, and send back the address you land on.</div></li>
+        <li><div><b>Queue the first idea</b> (3 versions). The brand shows up here after its first stats run, with its own dashboard under Brands.</div></li>
+      </ol></div>
+    <div class="panel span-5 chatcard"><h2>Message to send</h2>
+      <pre id="pNew">New brand for the posting system:
+Name: …
+Instagram: @…
+Facebook Page: …
+TikTok: @…
+Posting times (UTC): …, …, …
+What it sells / links: …
+Caption rules: …
+
+Copy the Stack Science repo setup into a new public repo, add it to Posting HQ, and tell me what to do for the Meta token and TikTok sign-in.</pre>
+      <button class="copy" type="button" data-for="pNew">Copy message</button></div>
+  </div>`;
+}
+
+function viewGuide() {
+  return `<div class="grid">
+    <div class="panel span-12" style="background:var(--panel) url(hero.jpg) right center/auto 140% no-repeat">
+      <div style="position:relative;max-width:560px;display:grid;gap:10px"><h2 style="font-size:2rem">How your chats fit together</h2>
+      <p class="muted" style="margin:0">One chat per job. Rules live in each repo's CLAUDE.md and the live numbers live here, so any chat can be compacted or restarted without losing the work.</p></div>
+    </div>
+    <div class="panel span-4 chatcard"><span class="ico" style="background:color-mix(in srgb,var(--orange) 20%,transparent);color:var(--orange)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></span><h3>Posting chat</h3>
+      <p class="note">Queueing videos, captions and comments, schedule fixes, stats reviews, new brands. This is the one that runs the system.</p></div>
+    <div class="panel span-4 chatcard"><span class="ico" style="background:color-mix(in srgb,var(--mint) 20%,transparent);color:var(--mint)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><h3>Auto-DM chat</h3>
+      <p class="note">Comment keyword replies. HayatTime: APP · Stack Science: YES. Tell it when a caption uses a new keyword.</p></div>
+    <div class="panel span-4 chatcard"><span class="ico" style="background:color-mix(in srgb,var(--violet) 20%,transparent);color:var(--violet)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></span><h3>Creative chats</h3>
+      <p class="note">One per brand or format: ideas, scripts, animation, the 3 versions of each video. Bring finished Drive links to the posting chat.</p></div>
+    <div class="panel span-6 chatcard"><h2>Start a new creative chat</h2>
+      <ol class="steps">
+        <li><div><b>Open a new chat</b> and name it after the brand and format, e.g. "HayatTime · story videos".</div></li>
+        <li><div><b>Paste the starter below</b> and add the viral original you want to copy (link or transcript).</div></li>
+        <li><div><b>Check Content</b> on this page first: start from the formats and ideas that are winning.</div></li>
+        <li><div><b>Make 3 real variations</b> (different hook, visuals or CTA), upload to Drive as "Anyone with the link", then send the links to the posting chat.</div></li>
+      </ol></div>
+    <div class="panel span-6 chatcard"><h2>Creative chat starter</h2>
+      <pre id="pCre">You're my content creator for [HayatTime / Stack Science].
+Format: [story / fact & number / quiz / listicle / …]
+Viral original to adapt: [link or transcript]
+
+Rules: keep 80% of what made the original work, change 20%. Make 3 real variations (different hook, visuals or CTA). HayatTime: accurate, sourced facts, never depict prophets, angels or Allah. Stack Science: no health claims.
+Give me the script, on-screen text and a caption idea for each version.</pre>
+      <button class="copy" type="button" data-for="pCre">Copy starter</button></div>
+    <div class="panel span-6 chatcard"><h2>Restart the posting chat</h2>
+      <pre id="pPost">You're my social media manager. Read CLAUDE.md in each posting repo first (CrosarioL/Meta-Scheduling- = HayatTime, CrosarioL/Peak-Revival- = Stack Science).
+
+Each video posts to Instagram (plus a trial reel where enabled), one Facebook post and TikTok. clock.yml wakes the poster at each posting time; never post by hand through the API, never add a second Facebook post, and don't touch the trial logic.
+
+Jobs: queue videos from Drive links with captions + comments (3 versions per idea, never the same file twice; tag each in content_map.json with idea + format), review stats (stats.json), keep Posting HQ in sync, brainstorm hooks. Never ask me to paste tokens in chat.</pre>
+      <button class="copy" type="button" data-for="pPost">Copy prompt</button></div>
+    <div class="panel span-6 chatcard"><h2>Queue message</h2>
+      <pre id="pQ">Queue these for [HayatTime / Stack Science]:
+Idea: … · Format: …
+
+https://drive.google.com/file/d/.../view
+Caption for video 1
+COMMENT: comment under the Instagram reel
+---
+https://drive.google.com/file/d/.../view
+Caption for video 2
+COMMENT: ...
+---
+https://drive.google.com/file/d/.../view
+Caption for video 3
+COMMENT: ...</pre>
+      <button class="copy" type="button" data-for="pQ">Copy template</button></div>
+    <div class="panel span-12"><div class="ph"><h2>Keep it running</h2></div>
+      <div class="grid" style="gap:12px">
+        <div class="subpanel span-4"><h4>Meta token</h4><p class="note">Expires about 28 Jan 2027; runs warn 10 days before. Make a new one in Graph API Explorer and paste it into META_TOKEN in each repo's secrets yourself.</p></div>
+        <div class="subpanel span-4"><h4>TikTok</h4><p class="note">Sign-in lasts 365 days. Posts stay “Only me” until the app passes TikTok's review.</p></div>
+        <div class="subpanel span-4"><h4>These numbers</h4><p class="note">Each repo saves fresh stats after every post and every 6 hours; this page is synced from them. Ask the posting chat to "sync Posting HQ" any time.</p></div>
+      </div></div>
+  </div>`;
+}
+
+/* ---------- routing + menu ---------- */
+function buildMenu() {
+  $('#brandsMenu').innerHTML = BRANDS.map(b => `<a href="#${esc(b.key)}" role="menuitem">${avatar(b, 'style="width:34px;height:34px;border-radius:11px"')}<span><b style="font-weight:600">${esc(b.brand)}</b><small>${b.queue?.pending || 0} queued · ${fmt(b.followers?.instagram?.followers)} followers</small></span></a>`).join('')
+    + `<div class="sep"></div><a href="#new-brand" role="menuitem"><span class="ini" style="width:34px;height:34px;border-radius:11px;background:var(--panel);color:var(--orange);border:1px dashed var(--line2)">+</span><span><b style="font-weight:600">Create a brand</b><small>Add a new account</small></span></a>`;
+}
+function setMenu(open) { $('#brandsMenu').hidden = !open; $('#brandsBtn').setAttribute('aria-expanded', open); }
+$('#brandsBtn').addEventListener('click', e => { e.stopPropagation(); setMenu($('#brandsMenu').hidden); });
+document.addEventListener('click', e => { if (!e.target.closest('#brandsMenu')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+$('#brandsMenu').addEventListener('click', () => setMenu(false));
+
+function render() {
+  const h = (location.hash || '#overview').slice(1);
+  const brand = BRANDS.find(b => b.key === h);
+  route = brand ? 'brand' : ['overview', 'content', 'guide', 'new-brand'].includes(h) ? h : 'overview';
+  document.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('on', b.dataset.route === (route === 'new-brand' ? 'brand' : route)));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  const el = $('#v-' + route); el.classList.add('on');
+  const needData = route === 'overview' || route === 'content' || route === 'brand';
+  if (needData && !BRANDS.length) { el.innerHTML = `<div class="panel"><p class="empty" id="loadingMsg">${esc(LOAD_MSG)}</p></div>`; return; }
+  TIPS = []; hideTip();
+  el.innerHTML = route === 'overview' ? viewOverview() : route === 'brand' ? viewBrand(brand) : route === 'content' ? viewContent() : route === 'new-brand' ? viewNewBrand() : viewGuide();
+  wireCopy(el);
+}
+let LOAD_MSG = 'Loading your accounts…';
+function wireCopy(root) {
+  root.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+    const el = document.getElementById(b.dataset.for), t = el.textContent;
+    const done = () => { const o = b.textContent; b.textContent = 'Copied'; setTimeout(() => b.textContent = o, 1500); };
+    const sel = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: press ⌘C'; };
+    try { navigator.clipboard.writeText(t).then(done, sel); } catch (e) { sel(); }
+  }));
+}
+const tipEl = document.createElement('div'); tipEl.id = 'tip'; tipEl.hidden = true; tipEl.setAttribute('role', 'tooltip'); document.body.appendChild(tipEl);
+let tipFor = null;
+function hideTip() { tipEl.hidden = true; tipFor = null; }
+function showTip(target) {
+  const o = TIPS[+target.getAttribute('data-tip')]; if (!o) return hideTip();
+  tipFor = target;
+  const img = dataImg(o.img);
+  tipEl.className = img ? '' : 'notimg';
+  tipEl.innerHTML = (img ? `<img src="${esc(img)}" alt="">` : '') + `<div><b>${esc(o.title || '')}</b>${(o.lines || []).map(l => `<small>${esc(l)}</small>`).join('')}${o.go ? `<span class="go">${esc(o.go)}</span>` : ''}</div>`;
+  tipEl.hidden = false;
+  const r = target.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight, pad = 10;
+  let x = r.left + r.width / 2 - w / 2, y = r.top - h - 10;
+  if (y < pad) y = r.bottom + 10;
+  if (y + h > innerHeight - pad) y = Math.max(pad, innerHeight - h - pad);
+  x = Math.max(pad, Math.min(x, innerWidth - w - pad));
+  tipEl.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+}
+document.addEventListener('mouseover', e => { const t = e.target.closest?.('[data-tip]'); if (t) { if (t !== tipFor) showTip(t); } else if (tipFor) hideTip(); });
+document.addEventListener('focusin', e => { const t = e.target.closest?.('[data-tip]'); t ? showTip(t) : hideTip(); });
+document.addEventListener('focusout', hideTip);
+document.addEventListener('scroll', hideTip, {passive: true, capture: true});
+addEventListener('resize', hideTip);
+function setSync(state, text) { $('#syncBadge').innerHTML = `<span class="status-dot ${state}"></span>`; $('#syncBadge').title = text; }
+window.addEventListener('hashchange', () => { render(); window.scrollTo({top: 0}); });
+buildMenu(); render();
+
+(async () => {
+  // Reads each brand's stats.json straight from GitHub on every open: no Claude needed.
+  const ACCOUNTS = [
+    {key: 'hayattime', repo: 'CrosarioL/Meta-Scheduling-', accent: 'gold', order: 1},
+    {key: 'stackscience', repo: 'CrosarioL/Peak-Revival-', accent: 'green', order: 2},
+  ];
+  const load = async a => {
+    const r = await fetch(`https://raw.githubusercontent.com/${a.repo}/main/stats.json?t=${Date.now()}`, {cache: 'no-store'});
+    if (!r.ok) throw new Error(a.key + ' ' + r.status);
+    return {...(await r.json()), key: a.key, repo: a.repo, accent: a.accent, order: a.order};
+  };
+  const refresh = async () => {
+    try {
+      BRANDS = (await Promise.all(ACCOUNTS.map(load))).sort((a, b) => a.order - b.order);
+      const newest = BRANDS.map(b => b.updated).filter(Boolean).sort().pop();
+      const stale = newest && Date.now() - new Date(newest) > 12 * 36e5;
+      setSync(stale ? 'warn' : 'ok', newest ? `Numbers updated ${ago(newest)}` : 'No data yet');
+    } catch (e) { LOAD_MSG = 'Could not load numbers from GitHub.'; setSync('bad', LOAD_MSG); }
+    buildMenu(); render();
+  };
+  await refresh();
+  setInterval(refresh, 10 * 60 * 1000);
+  setInterval(() => { if (BRANDS.length && route !== 'guide' && route !== 'new-brand') render(); }, 60000);
+})();
+</script>
+</body></html>
