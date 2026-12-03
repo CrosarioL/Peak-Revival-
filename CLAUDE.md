@@ -28,9 +28,10 @@ Facebook posts automatically get `fb_link_line` from `brand.json` as the FIRST l
 - Health supplement content: no claims that the product cures, treats or prevents any disease, and no medical or before/after promises. Describe ingredients and how people use it; keep any benefit wording general and truthful.
 
 ## Captions (Stack Science)
-- Instagram caption: hook line, 1-3 short lines of value, then the comment CTA (keyword YES), then 3-5 hashtags. No links (not clickable). The Instagram link https://linktwin.co/qeyjrt belongs in the Instagram bio and in the DM reply.
-- Facebook: the product link is added automatically as the first line (`fb_link_line`); write the rest like the Instagram caption but with "tap the link above" instead of the comment CTA, via `fb_caption` if it should differ.
-- TikTok link (for TikTok posts made by hand): https://linktwin.co/pozxct
+Every caption: hook line, 1-3 short lines of value (sources/disclaimer allowed), then a real CALL TO ACTION to get Peak Revival's Muscle Stack, tied to the pain point or emotion of that video (e.g. muscle as your reserve -> "don't wait until you need it"). Never "link in bio" anywhere (the TikTok account has no bio link until 1,000 followers, and it can't be clicked), never a raw link in Instagram or TikTok captions, never a "🔗 ..." CTA line at the top. Keep it short. No health claims in the CTA: describe the product and how people use it, not cures or guaranteed results.
+- Instagram: the CTA ends with the comment keyword, e.g. "...Comment YES and I'll send you the Muscle Stack 👇" (the DM automation replies to every comment). Then 3-5 hashtags.
+- Facebook: the product link is added automatically as the first line (`fb_link_line`); CTA = "...tap the link above 👆" (via `fb_caption`).
+- TikTok (`tiktok_caption`): same caption, CTA without links or "link in bio": e.g. "...Comment YES and we'll tell you what's in the Muscle Stack" or "Search Peak Revival Muscle Stack". Every queued video must have its own `tiktok_caption`.
 
 ## TikTok (scheduled in TikTok Studio, not by the scripts)
 - TikTok's API only posts publicly from an app TikTok has approved, and its rules exclude tools for your own accounts ("Apps must not be for private or personal use"). So `brand.json` `tiktok.mode` is `studio`: `post.py` skips TikTok entirely.
