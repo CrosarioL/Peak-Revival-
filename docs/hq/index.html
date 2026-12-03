@@ -215,6 +215,7 @@ pre{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius
       <div class="menu" id="brandsMenu" hidden></div>
     </nav>
     <div class="tools">
+      <button class="pill-btn" id="refreshBtn" type="button" title="Collect fresh Instagram and Facebook numbers now" style="border:1px solid var(--line2);background:var(--panel2);color:var(--ink);cursor:pointer">↻ Refresh</button>
       <span class="round dark" id="syncBadge" title="Data status"><span class="status-dot"></span></span>
       <a class="round" href="#guide" title="Guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></a>
     </div>
@@ -763,10 +764,14 @@ buildMenu(); render();
     {key: 'stackscience', repo: 'CrosarioL/Peak-Revival-', accent: 'green', order: 2},
   ];
   const load = async a => {
-    const r = await fetch(`https://raw.githubusercontent.com/${a.repo}/main/stats.json?t=${Date.now()}`, {cache: 'no-store'});
+    let tok = ''; try { tok = localStorage.getItem('ghActionsToken') || ''; } catch (e) {}
+    const r = tok
+      ? await fetch(`https://api.github.com/repos/${a.repo}/contents/stats.json`, {cache: 'no-store', headers: {'Accept': 'application/vnd.github.raw+json', 'Authorization': 'Bearer ' + tok}})
+      : await fetch(`https://raw.githubusercontent.com/${a.repo}/main/stats.json?t=${Date.now()}`, {cache: 'no-store'});
     if (!r.ok) throw new Error(a.key + ' ' + r.status);
     return {...(await r.json()), key: a.key, repo: a.repo, accent: a.accent, order: a.order};
   };
+  let fresh = false;
   const refresh = async () => {
     try {
       BRANDS = (await Promise.all(ACCOUNTS.map(load))).sort((a, b) => a.order - b.order);
@@ -776,6 +781,49 @@ buildMenu(); render();
     } catch (e) { LOAD_MSG = 'Could not load numbers from GitHub.'; setSync('bad', LOAD_MSG); }
     buildMenu(); render();
   };
+  // Refresh button: starts the Stats job in both repos on GitHub, waits for it, then reloads the numbers.
+  // Needs a GitHub fine-grained token (Actions: read and write, on the two repos) stored only in this browser.
+  const btn = document.getElementById('refreshBtn');
+  const token = () => { try { return localStorage.getItem('ghActionsToken') || ''; } catch (e) { return ''; } };
+  const gh = (path, opts = {}) => fetch('https://api.github.com/repos/' + path, {...opts,
+    headers: {'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token(), ...(opts.headers || {})}});
+  btn.addEventListener('click', async () => {
+    if (!token()) {
+      const t = prompt('Paste a GitHub token that can run Actions on Meta-Scheduling- and Peak-Revival- (it stays in this browser only):');
+      if (!t) return;
+      try { localStorage.setItem('ghActionsToken', t.trim()); } catch (e) {}
+    }
+    btn.disabled = true;
+    const label = t => { btn.textContent = t; };
+    try {
+      const start = new Date(Date.now() - 5000).toISOString();
+      for (const a of ACCOUNTS) {
+        const r = await gh(a.repo + '/actions/workflows/stats.yml/dispatches', {method: 'POST', body: JSON.stringify({ref: 'main'})});
+        if (r.status === 401 || r.status === 403 || r.status === 404) {
+          try { localStorage.removeItem('ghActionsToken'); } catch (e) {}
+          throw new Error('token was refused (' + r.status + '); click Refresh to enter a new one');
+        }
+      }
+      label('Collecting…');
+      const done = new Set();
+      for (let i = 0; i < 40 && done.size < ACCOUNTS.length; i++) {
+        await new Promise(r => setTimeout(r, 8000));
+        for (const a of ACCOUNTS) {
+          if (done.has(a.key)) continue;
+          const j = await (await gh(a.repo + '/actions/workflows/stats.yml/runs?per_page=1')).json();
+          const run = (j.workflow_runs || [])[0];
+          if (run && run.created_at >= start && run.status === 'completed') done.add(a.key);
+        }
+        label(`Collecting… ${done.size}/${ACCOUNTS.length}`);
+      }
+      label('Loading…');
+      await new Promise(r => setTimeout(r, 4000));
+      fresh = true; await refresh();
+      label('✓ Updated');
+    } catch (e) { label('↻ Refresh'); alert('Refresh failed: ' + e.message); }
+    setTimeout(() => { btn.textContent = '↻ Refresh'; btn.disabled = false; }, 3000);
+  });
+
   await refresh();
   setInterval(refresh, 10 * 60 * 1000);
   setInterval(() => { if (BRANDS.length && route !== 'guide' && route !== 'new-brand') render(); }, 60000);
