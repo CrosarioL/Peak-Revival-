@@ -1,29 +1,21 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-04T23:52:29Z",
+ "updated": "2026-12-05T01:06:25Z",
  "slots_utc": [
   "00:47",
   "13:47",
   "18:47"
  ],
- "last_slot": "2026-12-04T18:47",
+ "last_slot": "2026-12-05T00:47",
  "queue": {
-  "pending": 3,
-  "posted": 13,
+  "pending": 2,
+  "posted": 14,
   "partial": 0,
   "next_up": [
-   "Getting up off the couch shouldn't be the hardest part of your day.",
    "Same age. Same body. One of them needs help off the couch at 70.",
    "Your legs at 70 are being decided in your 30s. 🦵"
   ],
   "upcoming": [
-   {
-    "file": "legscan_older_slices.mp4",
-    "hook": "Getting up off the couch shouldn't be the hardest part of your day.",
-    "idea": "Leg scan at 70",
-    "format": "Shock comparison",
-    "thumb": "data:image/jpeg;base64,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"
-   },
    {
     "file": "legscan_men30s_magnifier.mp4",
     "hook": "Same age. Same body. One of them needs help off the couch at 70.",
@@ -41,7 +33,6 @@
   ],
   "pending_formats": [
    "Shock comparison",
-   "Shock comparison",
    "Shock comparison"
   ]
  },
@@ -55,7 +46,7 @@
  "followers": {
   "instagram": {
    "username": "stackscience_",
-   "followers": 41
+   "followers": 42
   },
   "avatar": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCABgAGADASIAAhEBAxEB/8QAHAAAAwADAQEBAAAAAAAAAAAAAAECBQYHAwQI/8QALRAAAQMDAwIGAQUBAQAAAAAAAQACAwQFEQYhQRIxBxMyUWFxFBUiI0LRUoH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAf/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwDi6EJqgTQnhAsJ4TwjCBYRhNPGwONj2PugjCSohJAkimkUDTCQVBAYVJBNAYR2Ca9KZ4ZVQuJxh4OfZB0LS2mqS2WoXG9xRGeUdbWTAHy28DB/sf8AF8lxlZcHPFVC10LvTF28scY9j8rT7lWS1L3GeeSaXq3c9xJXvQXqSHEdVmWPhw9Tf9UE3a1mhxJG/wAyBxwCdnNPsf8AVjMLNXmobPCCD/GB+z5+VhkElIqlJVAFQUhUEDTW0eGdusd01XDTakmZHSGNzmNfJ0Nlk2w0u45+8YXUdV6UpYbbX/jaCoKiBkTzS1Nvq/5AcbOc3AJ9yAT/AOqUcHymyJ88jIomOfI9wa1rRuSewXbtJt0LqHT11ukekYom2uLqlY92TJhhdtg7dl8WjaPTdxqbprQ2V1DZKKBsMFL6iZf7vAHc4IA+0o1uo03b7Tp0MugaZ53CSadozJsD+xh7Bue55wVzwPAJ32zsfhd2vehP1rxFp6SaWRtgmo/ymtjcRkNLWmMHjJc0/RWtXvUfhxE+vtLdHuayASRRVcbul5kbkA9+oDI7kn6UHNZJzLHGzhgx9rzX6BPhjYbjT2CuFJFTUkNKJq1kId11LixpA+vUTjfjlca1hc7XcrxI6xWqK3UEWWRMa0h79/U/PPxwqMEVJVlSVQgqCkKgg2DRmoKTTlzlqa6z090hliMTopj6Qe5GQRnjcLdYvFOy2Whqo9J6ZdQ1FS3BdLPmNh4Ibv2z2GFy6CKSeZkMLS+SRwa1o5JW/CxWy025n5dNDUyhuHF4z1uPt7BQfHovVn6DpbUFA+gkqTc/4RK2VrRG5zHNGQe/fKztH4i1NosNu0/pm3GjmpniCSWZzJPNkPc9sDLsnP0tft9sswq3VFRSSSNEbummbJ0gvx+3c8Z4WvX2Vr6wwshbEGerDcZPx8IOlR+LF0ks9DPNbWyXWnqjEKkSMbHJk7scwbgFuN/cA8Lxuuu9OTU9bcG6Gpv1GYuglmkkYW9bmnJ2GTzvgH5XK8BGEg6dP4u1EcthfbKKWFlvi8mqiklBbUsw0Y2GxHTkHhajre82q/3l1ytNtlt7pt6iNz2ua5//AEMDbPK19CQIqCrKgqgCYUphB9tqqZaStZNA/okaD0uwDjb5WQnvtVPUtNbIZmN7YABHzssGoLnNPwoNtimbMwPieC339vtYi81Iq52yctHQ08lo91j4qgx5LXkB2zgD3CHP8xxPHCBoSyjKoEijKRKAKkplSUCTUp5QVlPupyjKCukeyfZTlGUFZRlTlGUDJSSyhA0illBKD//Z",
   "facebook": {
@@ -64,6 +55,38 @@
   }
  },
  "posts": [
+  {
+   "file": "legscan_older_slices.mp4",
+   "posted_at": "2026-12-05T01:05:07Z",
+   "status": "posted",
+   "hook": "Getting up off the couch shouldn't be the hardest part of your day.",
+   "idea": "Leg scan at 70",
+   "format": "Shock comparison",
+   "thumb": "data:image/jpeg;base64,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",
+   "instagram": {
+    "ok": true,
+    "link": "https://www.instagram.com/reel/DgjB3DzCHQ8/",
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saved": 0
+   },
+   "facebook": {
+    "ok": true,
+    "link": "https://www.facebook.com/reel/1554155240094741/",
+    "views": 0,
+    "likes": 0
+   },
+   "tiktok": {
+    "ok": true,
+    "scheduled_for": "2026-12-05T00:50:00Z",
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   }
+  },
   {
    "file": "legscan_older_magnifier.mp4",
    "posted_at": "2026-12-04T19:05:02Z",
@@ -75,9 +98,9 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgiYqAeBYJf/",
-    "views": 1934,
-    "reach": 1770,
-    "likes": 44,
+    "views": 1993,
+    "reach": 1811,
+    "likes": 46,
     "comments": 1,
     "shares": 29,
     "saved": 3
@@ -107,11 +130,11 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dgh2VGnN1T5/",
-    "views": 2423,
-    "reach": 2230,
+    "views": 2471,
+    "reach": 2272,
     "likes": 40,
     "comments": 1,
-    "shares": 36,
+    "shares": 37,
     "saved": 8
    },
    "facebook": {
@@ -139,12 +162,12 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DggmZs7h6QZ/",
-    "views": 20586,
-    "reach": 17703,
-    "likes": 434,
+    "views": 25282,
+    "reach": 22432,
+    "likes": 517,
     "comments": 4,
     "shares": 209,
-    "saved": 53
+    "saved": 57
    },
    "facebook": {
     "ok": true,
@@ -232,7 +255,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dgcsy43KDY5/",
-    "views": 1564,
+    "views": 1565,
     "reach": 1447,
     "likes": 35,
     "comments": 2,
@@ -264,7 +287,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgbTfY_hAmY/",
-    "views": 1381,
+    "views": 1382,
     "reach": 1269,
     "likes": 47,
     "comments": 2,
@@ -289,12 +312,12 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgYvkSXP8QD/",
-    "views": 10934,
-    "reach": 9825,
-    "likes": 528,
+    "views": 10999,
+    "reach": 9882,
+    "likes": 532,
     "comments": 5,
     "shares": 223,
-    "saved": 344
+    "saved": 347
    },
    "facebook": {
     "ok": true,
@@ -314,7 +337,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgYcteKBrQc/",
-    "views": 1140,
+    "views": 1141,
     "reach": 1065,
     "likes": 27,
     "comments": 1,
@@ -339,7 +362,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgXCeICsnoJ/",
-    "views": 1573,
+    "views": 1574,
     "reach": 1446,
     "likes": 54,
     "comments": 1,
@@ -364,7 +387,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgWQKRvhLvW/",
-    "views": 771,
+    "views": 772,
     "reach": 693,
     "likes": 11,
     "comments": 2,
