@@ -208,7 +208,7 @@ def main():
     if not BRAND.get('facebook', True):
         res['fb'] = {'id': 'off'}
     if todo('fb'):
-        res['fb'] = fb_video(path, ((BRAND['fb_link_line'] + '\n\n') if BRAND.get('fb_link_line') else '') + q.get('fb_caption', q['caption']))
+        res['fb'] = fb_video(path, ((BRAND['fb_link_line'] + '\n\n') if BRAND.get('fb_link_line') and not q.get('no_fb_link') else '') + q.get('fb_caption', q['caption']))
     if todo('ig'):
         res['ig'] = ig_reel(path, q['caption'])
         ig_live_at = time.time()
