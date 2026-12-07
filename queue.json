@@ -194,7 +194,11 @@
    }
   },
   "posted_at": "2026-12-02T01:05:12Z",
-  "tiktok_backfill": 2
+  "tiktok_backfill": 2,
+  "tiktok_studio": {
+   "scheduled_for": "2026-12-09T00:50:00Z",
+   "account": "stackscience"
+  }
  },
  {
   "file": "muscle_v3_lightning.mp4",
