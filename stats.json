@@ -1,6 +1,6 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-07T13:50:04Z",
+ "updated": "2026-12-07T15:32:11Z",
  "slots_utc": [
   "00:47",
   "13:47",
@@ -8,19 +8,49 @@
  ],
  "last_slot": "2026-12-07T13:47",
  "queue": {
-  "pending": 0,
+  "pending": 3,
   "posted": 16,
   "partial": 0,
-  "next_up": [],
-  "upcoming": [],
-  "pending_formats": []
+  "next_up": [
+   "This is the thigh of a 30-year-old who lifts. Now look at the one who doesn't.",
+   "Four men. Four thighs. Guess which ones still lift.",
+   "Watch what lifting does to a man's thigh."
+  ],
+  "upcoming": [
+   {
+    "file": "legv4_men_a_main.mp4",
+    "hook": "This is the thigh of a 30-year-old who lifts. Now look at the one who doesn't.",
+    "idea": "Leg scan at 70",
+    "format": "Shock comparison",
+    "thumb": "data:image/jpeg;base64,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"
+   },
+   {
+    "file": "legv4_men_b_fourmen.mp4",
+    "hook": "Four men. Four thighs. Guess which ones still lift.",
+    "idea": "Leg scan at 70",
+    "format": "Shock comparison",
+    "thumb": "data:image/jpeg;base64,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"
+   },
+   {
+    "file": "legv4_men_c_watch.mp4",
+    "hook": "Watch what lifting does to a man's thigh.",
+    "idea": "Leg scan at 70",
+    "format": "Shock comparison",
+    "thumb": "data:image/jpeg;base64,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"
+   }
+  ],
+  "pending_formats": [
+   "Shock comparison",
+   "Shock comparison",
+   "Shock comparison"
+  ]
  },
  "platforms": {
   "instagram": true,
   "trials": false,
   "facebook": true,
   "tiktok": "STUDIO",
-  "tiktok_scheduled": 9
+  "tiktok_scheduled": 18
  },
  "followers": {
   "instagram": {
@@ -45,8 +75,8 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dgk9c_8uQ7Z/",
-    "views": 1677,
-    "reach": 1554,
+    "views": 1678,
+    "reach": 1555,
     "likes": 32,
     "comments": 1,
     "shares": 18,
@@ -60,7 +90,10 @@
    },
    "tiktok": {
     "ok": true,
-    "scheduled_for": "2026-12-05T18:50:00Z"
+    "scheduled_for": "2026-12-05T18:50:00Z",
+    "views": 485,
+    "likes": 34,
+    "comments": 0
    }
   },
   {
@@ -74,7 +107,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgkbIo3h5P9/",
-    "views": 1997,
+    "views": 1998,
     "reach": 1806,
     "likes": 37,
     "comments": 1,
@@ -90,8 +123,8 @@
    "tiktok": {
     "ok": true,
     "scheduled_for": "2026-12-05T13:50:00Z",
-    "views": 0,
-    "likes": 0,
+    "views": 500,
+    "likes": 59,
     "comments": 0
    }
   },
@@ -106,8 +139,8 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgjB3DzCHQ8/",
-    "views": 2518,
-    "reach": 2294,
+    "views": 2519,
+    "reach": 2295,
     "likes": 50,
     "comments": 1,
     "shares": 18,
@@ -122,8 +155,8 @@
    "tiktok": {
     "ok": true,
     "scheduled_for": "2026-12-05T00:50:00Z",
-    "views": 0,
-    "likes": 0,
+    "views": 369,
+    "likes": 18,
     "comments": 0
    }
   },
@@ -138,8 +171,8 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgiYqAeBYJf/",
-    "views": 2910,
-    "reach": 2667,
+    "views": 2919,
+    "reach": 2670,
     "likes": 60,
     "comments": 1,
     "shares": 50,
@@ -154,8 +187,8 @@
    "tiktok": {
     "ok": true,
     "scheduled_for": "2026-12-04T18:50:00Z",
-    "views": 0,
-    "likes": 0,
+    "views": 1650,
+    "likes": 56,
     "comments": 0
    }
   },
@@ -170,8 +203,8 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dgh2VGnN1T5/",
-    "views": 3478,
-    "reach": 3244,
+    "views": 3479,
+    "reach": 3245,
     "likes": 53,
     "comments": 1,
     "shares": 42,
@@ -186,8 +219,8 @@
    "tiktok": {
     "ok": true,
     "scheduled_for": "2026-12-04T13:50:00Z",
-    "views": 0,
-    "likes": 0,
+    "views": 553,
+    "likes": 22,
     "comments": 0
    }
   },
@@ -202,12 +235,12 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DggmZs7h6QZ/",
-    "views": 74897,
-    "reach": 70483,
-    "likes": 1106,
+    "views": 75096,
+    "reach": 70647,
+    "likes": 1111,
     "comments": 11,
-    "shares": 668,
-    "saved": 178
+    "shares": 677,
+    "saved": 180
    },
    "facebook": {
     "ok": true,
@@ -247,8 +280,8 @@
    "tiktok": {
     "ok": true,
     "scheduled_for": "2026-12-03T00:50:00Z",
-    "views": 315,
-    "likes": 10,
+    "views": 470,
+    "likes": 13,
     "comments": 0
    }
   },
@@ -279,7 +312,7 @@
    "tiktok": {
     "ok": true,
     "scheduled_for": "2026-12-02T18:50:00Z",
-    "views": 529,
+    "views": 547,
     "likes": 25,
     "comments": 0
    }
@@ -311,8 +344,8 @@
    "tiktok": {
     "ok": true,
     "scheduled_for": "2026-12-02T13:50:00Z",
-    "views": 200,
-    "likes": 6,
+    "views": 402,
+    "likes": 40,
     "comments": 0
    }
   },
@@ -339,6 +372,10 @@
     "link": "https://www.facebook.com/reel/29596878916606728/",
     "views": 1,
     "likes": 0
+   },
+   "tiktok": {
+    "ok": true,
+    "scheduled_for": "2026-12-09T00:50:00Z"
    }
   },
   {
@@ -352,18 +389,22 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgYvkSXP8QD/",
-    "views": 14978,
-    "reach": 13317,
-    "likes": 731,
+    "views": 15206,
+    "reach": 13472,
+    "likes": 740,
     "comments": 6,
-    "shares": 314,
-    "saved": 474
+    "shares": 317,
+    "saved": 480
    },
    "facebook": {
     "ok": true,
     "link": "https://www.facebook.com/reel/1145889751548155/",
     "views": 0,
     "likes": 0
+   },
+   "tiktok": {
+    "ok": true,
+    "scheduled_for": "2026-12-08T18:50:00Z"
    }
   },
   {
@@ -414,6 +455,10 @@
     "link": "https://www.facebook.com/reel/2056259774996330/",
     "views": 0,
     "likes": 0
+   },
+   "tiktok": {
+    "ok": true,
+    "scheduled_for": "2026-12-09T18:50:00Z"
    }
   },
   {
@@ -439,6 +484,10 @@
     "link": "https://www.facebook.com/reel/2247299259463007/",
     "views": 0,
     "likes": 0
+   },
+   "tiktok": {
+    "ok": true,
+    "scheduled_for": "2026-12-09T13:50:00Z"
    }
   },
   {
@@ -464,6 +513,10 @@
     "link": "https://www.facebook.com/reel/1470083624470173/",
     "views": 0,
     "likes": 0
+   },
+   "tiktok": {
+    "ok": true,
+    "scheduled_for": "2026-12-10T13:50:00Z"
    }
   },
   {
@@ -485,6 +538,10 @@
    "facebook": {
     "ok": true,
     "link": "https://www.facebook.com/reel/4523799931220210/"
+   },
+   "tiktok": {
+    "ok": true,
+    "scheduled_for": "2026-12-10T00:50:00Z"
    }
   }
  ]
