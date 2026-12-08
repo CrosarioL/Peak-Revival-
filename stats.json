@@ -1,6 +1,6 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-08T01:11:46Z",
+ "updated": "2026-12-08T02:34:47Z",
  "slots_utc": [
   "00:47",
   "13:47",
@@ -63,7 +63,7 @@
  "followers": {
   "instagram": {
    "username": "stackscience_",
-   "followers": 64
+   "followers": 66
   },
   "avatar": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCABgAGADASIAAhEBAxEB/8QAHAAAAwADAQEBAAAAAAAAAAAAAAECBQYHAwQI/8QALRAAAQMDAwIGAQUBAQAAAAAAAQACAwQFEQYhQRIxBxMyUWFxFBUiI0LRUoH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAf/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwDi6EJqgTQnhAsJ4TwjCBYRhNPGwONj2PugjCSohJAkimkUDTCQVBAYVJBNAYR2Ca9KZ4ZVQuJxh4OfZB0LS2mqS2WoXG9xRGeUdbWTAHy28DB/sf8AF8lxlZcHPFVC10LvTF28scY9j8rT7lWS1L3GeeSaXq3c9xJXvQXqSHEdVmWPhw9Tf9UE3a1mhxJG/wAyBxwCdnNPsf8AVjMLNXmobPCCD/GB+z5+VhkElIqlJVAFQUhUEDTW0eGdusd01XDTakmZHSGNzmNfJ0Nlk2w0u45+8YXUdV6UpYbbX/jaCoKiBkTzS1Nvq/5AcbOc3AJ9yAT/AOqUcHymyJ88jIomOfI9wa1rRuSewXbtJt0LqHT11ukekYom2uLqlY92TJhhdtg7dl8WjaPTdxqbprQ2V1DZKKBsMFL6iZf7vAHc4IA+0o1uo03b7Tp0MugaZ53CSadozJsD+xh7Bue55wVzwPAJ32zsfhd2vehP1rxFp6SaWRtgmo/ymtjcRkNLWmMHjJc0/RWtXvUfhxE+vtLdHuayASRRVcbul5kbkA9+oDI7kn6UHNZJzLHGzhgx9rzX6BPhjYbjT2CuFJFTUkNKJq1kId11LixpA+vUTjfjlca1hc7XcrxI6xWqK3UEWWRMa0h79/U/PPxwqMEVJVlSVQgqCkKgg2DRmoKTTlzlqa6z090hliMTopj6Qe5GQRnjcLdYvFOy2Whqo9J6ZdQ1FS3BdLPmNh4Ibv2z2GFy6CKSeZkMLS+SRwa1o5JW/CxWy025n5dNDUyhuHF4z1uPt7BQfHovVn6DpbUFA+gkqTc/4RK2VrRG5zHNGQe/fKztH4i1NosNu0/pm3GjmpniCSWZzJPNkPc9sDLsnP0tft9sswq3VFRSSSNEbummbJ0gvx+3c8Z4WvX2Vr6wwshbEGerDcZPx8IOlR+LF0ks9DPNbWyXWnqjEKkSMbHJk7scwbgFuN/cA8Lxuuu9OTU9bcG6Gpv1GYuglmkkYW9bmnJ2GTzvgH5XK8BGEg6dP4u1EcthfbKKWFlvi8mqiklBbUsw0Y2GxHTkHhajre82q/3l1ytNtlt7pt6iNz2ua5//AEMDbPK19CQIqCrKgqgCYUphB9tqqZaStZNA/okaD0uwDjb5WQnvtVPUtNbIZmN7YABHzssGoLnNPwoNtimbMwPieC339vtYi81Iq52yctHQ08lo91j4qgx5LXkB2zgD3CHP8xxPHCBoSyjKoEijKRKAKkplSUCTUp5QVlPupyjKCukeyfZTlGUFZRlTlGUDJSSyhA0illBKD//Z",
   "facebook": {
@@ -83,12 +83,12 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgqwoGRK_E0/",
-    "views": 10,
-    "reach": 2,
-    "likes": 0,
+    "views": 1420,
+    "reach": 1284,
+    "likes": 20,
     "comments": 1,
     "shares": 0,
-    "saved": 0
+    "saved": 8
    },
    "facebook": {
     "ok": true,
@@ -115,9 +115,9 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgqHUM6huWE/",
-    "views": 2236,
-    "reach": 2061,
-    "likes": 27,
+    "views": 2398,
+    "reach": 2198,
+    "likes": 28,
     "comments": 2,
     "shares": 2,
     "saved": 7
@@ -148,7 +148,7 @@
     "ok": true,
     "link": "https://www.instagram.com/reel/Dgk9c_8uQ7Z/",
     "views": 1680,
-    "reach": 1557,
+    "reach": 1558,
     "likes": 32,
     "comments": 1,
     "shares": 18,
@@ -243,7 +243,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgiYqAeBYJf/",
-    "views": 2955,
+    "views": 2957,
     "reach": 2696,
     "likes": 60,
     "comments": 1,
@@ -275,7 +275,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dgh2VGnN1T5/",
-    "views": 3491,
+    "views": 3492,
     "reach": 3256,
     "likes": 53,
     "comments": 1,
@@ -307,9 +307,9 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DggmZs7h6QZ/",
-    "views": 75961,
-    "reach": 71475,
-    "likes": 1125,
+    "views": 76029,
+    "reach": 71533,
+    "likes": 1129,
     "comments": 11,
     "shares": 685,
     "saved": 185
@@ -401,7 +401,7 @@
     "ok": true,
     "link": "https://www.instagram.com/reel/Dgcsy43KDY5/",
     "views": 1575,
-    "reach": 1454,
+    "reach": 1455,
     "likes": 35,
     "comments": 2,
     "shares": 18,
@@ -461,12 +461,12 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgYvkSXP8QD/",
-    "views": 16717,
-    "reach": 14871,
-    "likes": 816,
+    "views": 17014,
+    "reach": 15168,
+    "likes": 833,
     "comments": 6,
-    "shares": 350,
-    "saved": 520
+    "shares": 355,
+    "saved": 525
    },
    "facebook": {
     "ok": true,
@@ -490,7 +490,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgYcteKBrQc/",
-    "views": 1146,
+    "views": 1147,
     "reach": 1068,
     "likes": 27,
     "comments": 1,
