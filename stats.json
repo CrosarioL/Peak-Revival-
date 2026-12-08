@@ -1,6 +1,6 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-08T14:11:22Z",
+ "updated": "2026-12-08T14:24:35Z",
  "slots_utc": [
   "00:47",
   "13:47",
@@ -75,12 +75,12 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgsJxRDuos2/",
-    "views": 4,
+    "views": 85,
     "reach": 0,
-    "likes": 0,
+    "likes": 3,
     "comments": 1,
     "shares": 0,
-    "saved": 0
+    "saved": 1
    },
    "facebook": {
     "ok": true,
@@ -107,8 +107,8 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgqwoGRK_E0/",
-    "views": 1642,
-    "reach": 1503,
+    "views": 1645,
+    "reach": 1505,
     "likes": 22,
     "comments": 1,
     "shares": 5,
@@ -139,8 +139,8 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgqHUM6huWE/",
-    "views": 4011,
-    "reach": 3653,
+    "views": 4053,
+    "reach": 3744,
     "likes": 55,
     "comments": 2,
     "shares": 3,
@@ -267,8 +267,8 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgiYqAeBYJf/",
-    "views": 3005,
-    "reach": 2741,
+    "views": 3009,
+    "reach": 2745,
     "likes": 62,
     "comments": 1,
     "shares": 50,
@@ -331,11 +331,11 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DggmZs7h6QZ/",
-    "views": 76643,
-    "reach": 72084,
+    "views": 76652,
+    "reach": 72103,
     "likes": 1138,
     "comments": 11,
-    "shares": 692,
+    "shares": 693,
     "saved": 187
    },
    "facebook": {
@@ -485,12 +485,12 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgYvkSXP8QD/",
-    "views": 22520,
-    "reach": 19847,
-    "likes": 1113,
+    "views": 22782,
+    "reach": 20192,
+    "likes": 1129,
     "comments": 8,
-    "shares": 421,
-    "saved": 678
+    "shares": 438,
+    "saved": 690
    },
    "facebook": {
     "ok": true,
