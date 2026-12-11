@@ -1,6 +1,6 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-11T04:35:31Z",
+ "updated": "2026-12-11T04:38:15Z",
  "slots_utc": [
   "00:47",
   "13:47",
@@ -153,59 +153,59 @@
   "facebook_metric": "page_media_view",
   "instagram_follows": [
    {
-    "date": "2026-11-26",
-    "follows": 0
-   },
-   {
     "date": "2026-11-27",
     "follows": 0
    },
    {
     "date": "2026-11-28",
-    "follows": 3
+    "follows": 0
    },
    {
     "date": "2026-11-29",
-    "follows": 5
+    "follows": 3
    },
    {
     "date": "2026-11-30",
-    "follows": 14
+    "follows": 5
    },
    {
     "date": "2026-12-01",
-    "follows": 7
+    "follows": 14
    },
    {
     "date": "2026-12-02",
-    "follows": 6
-   },
-   {
-    "date": "2026-12-03",
-    "follows": 12
-   },
-   {
-    "date": "2026-12-04",
-    "follows": 2
-   },
-   {
-    "date": "2026-12-05",
     "follows": 7
    },
    {
+    "date": "2026-12-03",
+    "follows": 6
+   },
+   {
+    "date": "2026-12-04",
+    "follows": 12
+   },
+   {
+    "date": "2026-12-05",
+    "follows": 2
+   },
+   {
     "date": "2026-12-06",
-    "follows": 15
+    "follows": 7
    },
    {
     "date": "2026-12-07",
-    "follows": 18
+    "follows": 15
    },
    {
     "date": "2026-12-08",
-    "follows": 27
+    "follows": 18
    },
    {
     "date": "2026-12-09",
+    "follows": 27
+   },
+   {
+    "date": "2026-12-10",
     "follows": 0
    }
   ],
@@ -281,7 +281,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dgx1qmwtkeh/",
-    "views": 312,
+    "views": 313,
     "reach": 296,
     "likes": 7,
     "comments": 1,
