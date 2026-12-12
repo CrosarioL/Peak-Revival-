@@ -1,12 +1,12 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-12T18:01:13Z",
+ "updated": "2026-12-12T18:52:13Z",
  "slots_utc": [
   "00:47",
   "13:47",
   "18:47"
  ],
- "last_slot": "2026-12-12T13:47",
+ "last_slot": "2026-12-12T18:47",
  "queue": {
   "pending": 0,
   "posted": 26,
@@ -532,7 +532,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgqHUM6huWE/",
-    "views": 9336,
+    "views": 9337,
     "reach": 8598,
     "likes": 133,
     "comments": 2,
