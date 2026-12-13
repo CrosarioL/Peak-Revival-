@@ -53,6 +53,12 @@ nav.pills{margin:0 auto;display:flex;gap:4px;background:var(--panel);border:1px 
 .wt-reel{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;min-width:200px;max-width:300px}
 .wt-reel img,.wt-reel .thumb{width:30px;height:42px;border-radius:7px;object-fit:cover;flex:none}
 .wt-reel span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:12.5px}
+.ret-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ret-card{display:grid;gap:8px;align-content:start;padding:14px;border-radius:16px;background:var(--panel2);border:1px solid var(--line2);color:inherit;text-decoration:none;min-width:0}
+.ret-card b{font-weight:500;font-size:13px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ret-card small{color:var(--muted);font-size:11.5px}
+.ret-card.off{opacity:.6}
+.ret-card.off p{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .aud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .aud small{color:var(--muted);font-size:11.5px}
 .aud ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px;font-size:12.5px}
@@ -598,6 +604,7 @@ function viewBrand(b) {
       ${postGrid(posts.slice(0, 8), false)}
     </div>
     ${watchPanel(posts)}
+    ${retentionPanel(posts)}
     ${audiencePanel(b)}
     <div class="panel span-12">
       <div class="ph"><h2>Up next</h2><span class="muted" style="font-size:12.5px">${q.pending || 0} queued · click one to watch it</span></div>
@@ -609,8 +616,10 @@ function viewBrand(b) {
 /* ---------- reel analytics (stats.py: skip rate, watch time, Facebook retention, audience) ---------- */
 function pctOf(a, b) { return a != null && b ? Math.round(a / b * 100) : null; }
 function skipTag(s) { if (s == null) return '<span class="muted">—</span>'; const c = s < 40 ? 'ok' : s < 60 ? 'warn' : 'bad'; return `<span class="tag ${c}">${s.toFixed(0)}%</span>`; }
-function retSpark(r) {
+const RET_MIN = 20;   /* fewer Facebook views than this: no retention graph (too few viewers to mean anything) */
+function retSpark(r, n) {
   if (!Array.isArray(r) || r.length < 3 || !r.some(v => v)) return '<span class="muted">—</span>';
+  if ((n || 0) < RET_MIN) return '<span class="muted" style="font-size:11.5px">Under 20 views</span>';
   const W = 110, H = 26, pts = r.map((v, i) => `${(i / (r.length - 1) * W).toFixed(1)},${(H - 2 - (Math.max(0, Math.min(100, v)) / 100) * (H - 4)).toFixed(1)}`).join(' ');
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Facebook retention"><polyline points="${pts}" fill="none" stroke="var(--acc,var(--orange))" stroke-width="2" stroke-linejoin="round"/></svg>`;
 }
@@ -637,9 +646,35 @@ function watchPanel(posts) {
         <td class="num">${fmt(ig.shares)}</td><td class="num">${fmt(ig.saved)}</td>
         <td class="num">${fb.views != null ? fmt(fb.views) : '—'}</td>
         <td class="num">${fb.views && fb.avg_time_watched_s != null ? fb.avg_time_watched_s.toFixed(1) + 's' + (fp != null ? `<small>${fp}%</small>` : '') : '—'}</td>
-        <td>${retSpark(fb.retention_pct)}</td></tr>`; }).join('')}
+        <td>${retSpark(fb.retention_pct, fb.views)}</td></tr>`; }).join('')}
     </tbody></table></div>
     <p class="note" style="margin-top:10px">Skip rate is Meta's estimate of views that swiped away within the first 3 seconds. Lower is better. Meta doesn't give an Instagram retention curve, so the curve shown is Facebook's, which is based on very few viewers for now.</p>
+  </div>`;
+}
+/* full-size Facebook retention graph: % of viewers still watching through the video (Meta gives 41 points, 0% to 100% of the length) */
+function retChart(r, len) {
+  const W = 320, H = 150, L = 34, R = 10, T = 10, B = 24, w = W - L - R, h = H - T - B;
+  const x = i => L + i / (r.length - 1) * w, y = v => T + (1 - Math.max(0, Math.min(100, v)) / 100) * h;
+  let g = [0, 50, 100].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" style="fill:var(--muted);font-size:10px">${v}%</text>`).join('');
+  [0, .5, 1].forEach(t => { g += `<text x="${L + t * w}" y="${H - 6}" text-anchor="${t === 0 ? 'start' : t === 1 ? 'end' : 'middle'}" style="fill:var(--muted);font-size:10px">${len ? Math.round(t * len) + 's' : Math.round(t * 100) + '%'}</text>`; });
+  const pts = r.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+  g += `<polygon points="${L},${y(0)} ${pts.join(' ')} ${x(r.length - 1)},${y(0)}" fill="color-mix(in srgb,var(--acc,var(--orange)) 18%,transparent)"/>`;
+  g += `<polyline points="${pts.join(' ')}" fill="none" stroke="var(--acc,var(--orange))" stroke-width="2.2" stroke-linejoin="round"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Facebook retention graph">${g}</svg>`;
+}
+function retentionPanel(posts) {
+  const rows = posts.filter(p => p.facebook?.ok).slice(0, 12);
+  if (!rows.length) return '';
+  const ok = rows.filter(p => (p.facebook.views || 0) >= RET_MIN && Array.isArray(p.facebook.retention_pct) && p.facebook.retention_pct.some(v => v));
+  const at = (r, f) => r[Math.round(f * (r.length - 1))];
+  return `<div class="panel span-12">
+    <div class="ph"><h2>Facebook retention</h2><span class="muted" style="font-size:12.5px">% of viewers still watching · shown from ${RET_MIN} Facebook views</span></div>
+    <div class="ret-grid">${rows.map(p => { const fb = p.facebook, url = https(fb.link) || bestLink(p);
+      if (!ok.includes(p)) return `<div class="ret-card off"><b>${esc(p.hook)}</b><p>No retention graph available</p><small>${full(fb.views || 0)} Facebook view${fb.views === 1 ? '' : 's'} · needs ${RET_MIN}</small></div>`;
+      const r = fb.retention_pct;
+      return `<a class="ret-card" ${linkAttrs(url)}><b>${esc(p.hook)}</b>${retChart(r, p.length_s)}
+        <small>${full(fb.views)} views · ${at(r, .25)}% still watching at a quarter · ${at(r, .5)}% at half · ${at(r, 1)}% at the end</small></a>`; }).join('')}</div>
+    <p class="note" style="margin-top:10px">Instagram doesn't share its retention graph outside the Instagram app, so these are Facebook only. A reel needs at least ${RET_MIN} Facebook views before its graph shows, because with fewer viewers the line just shows a handful of people.</p>
   </div>`;
 }
 function audiencePanel(b) {
