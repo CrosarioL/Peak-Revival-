@@ -156,7 +156,11 @@
    }
   },
   "posted_at": "2026-11-30T22:28:07Z",
-  "tiktok_backfill": "2026-11-30T22:28:07Z"
+  "tiktok_backfill": "2026-11-30T22:28:07Z",
+  "tiktok_studio": {
+   "scheduled_for": "2026-12-15T13:50:00Z",
+   "account": "stackscience"
+  }
  },
  {
   "file": "electrolyte_v3.mp4",
