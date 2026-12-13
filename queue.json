@@ -859,7 +859,11 @@
    }
   },
   "posted_at": "2026-12-13T14:06:56Z",
-  "tiktok_backfill": "2026-12-13T14:06:56Z"
+  "tiktok_backfill": "2026-12-13T14:06:56Z",
+  "tiktok_studio": {
+   "scheduled_for": "2026-12-17T13:50:00Z",
+   "account": "stackscience"
+  }
  },
  {
   "file": "weightfat_a_dinner.mp4",
