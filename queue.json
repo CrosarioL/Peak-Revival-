@@ -829,7 +829,11 @@
    }
   },
   "posted_at": "2026-12-13T06:36:49Z",
-  "tiktok_backfill": "2026-12-13T06:36:49Z"
+  "tiktok_backfill": "2026-12-13T06:36:49Z",
+  "tiktok_studio": {
+   "scheduled_for": "2026-12-17T00:50:00Z",
+   "account": "stackscience"
+  }
  },
  {
   "file": "musclebones_b_split.mp4",
