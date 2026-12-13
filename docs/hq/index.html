@@ -38,6 +38,26 @@ nav.pills{margin:0 auto;display:flex;gap:4px;background:var(--panel);border:1px 
 .pill-btn{border:0;background:none;border-radius:99px;padding:9px 18px;cursor:pointer;color:var(--ink);font-size:14.5px;white-space:nowrap;display:flex;align-items:center;gap:6px;text-decoration:none}
 .pill-btn:hover{background:var(--panel2)}
 .pill-btn.on{background:var(--orange);color:#fff}
+.hstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:min(100%,460px);margin-top:14px}
+.hs{display:grid;gap:2px;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--panel2) 85%,transparent);border:1px solid var(--line2);color:inherit;text-decoration:none;min-width:0}
+.hs small{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:6px}
+.hs b{font-size:1.35rem;font-weight:500;font-variant-numeric:tabular-nums}
+.hs .up{color:var(--up)} .hs .down{color:var(--down)}
+.hs em{font-style:normal;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wt-wrap{overflow-x:auto}
+.wt{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+.wt th{text-align:left;font-weight:500;color:var(--muted);font-size:11.5px;letter-spacing:.03em;padding:6px 8px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.wt td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.wt td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wt td small{display:block;color:var(--muted);font-size:11px}
+.wt-reel{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;min-width:200px;max-width:300px}
+.wt-reel img,.wt-reel .thumb{width:30px;height:42px;border-radius:7px;object-fit:cover;flex:none}
+.wt-reel span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:12.5px}
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.aud small{color:var(--muted);font-size:11.5px}
+.aud ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px;font-size:12.5px}
+.aud li{display:flex;justify-content:space-between;gap:6px}
+.aud li b{font-weight:600;font-variant-numeric:tabular-nums}
 .pill-btn svg{width:12px;height:12px;transition:transform .2s}
 .pill-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
 .menu{position:absolute;top:calc(100% + 8px);left:0;min-width:240px;background:var(--panel2);border:1px solid var(--line2);border-radius:20px;padding:8px;z-index:20;box-shadow:0 20px 50px rgba(0,0,0,.55)}
@@ -387,11 +407,23 @@ function gauge(daysLeft, maxDays = 7) {
   return `<svg viewBox="0 0 300 168" role="img" aria-label="Days of posts left">${s}</svg>`;
 }
 
+/* account-wide daily views from stats.py (all content, old posts included); null when not there */
+function laneViews(b, lane, from = 0, to = 7) { const a = b.account_views?.[lane]; if (!Array.isArray(a) || !a.length) return null; return a.slice(-to, from ? -from : undefined).reduce((s, d) => s + (Number(d.views) || 0), 0); }
+function acctViews(b, from = 0, to = 7) { const i = laneViews(b, 'instagram', from, to), f = laneViews(b, 'facebook', from, to); return i == null && f == null ? null : (i || 0) + (f || 0); }
+/* new followers in the last `days` full days (null when not synced yet) */
+function followGain(b, lane, days = 7) {
+  const arrs = (lane ? [lane] : ['instagram', 'facebook']).map(l => b.account_views?.[l + '_follows']).filter(Array.isArray);
+  if (!arrs.length) return null;
+  return arrs.reduce((a, arr) => a + arr.slice(-days).reduce((s, d) => s + (Number(d.follows) || 0), 0), 0);
+}
+function gainLine(n) { return n == null ? '' : `<small style="display:block;color:${n > 0 ? 'var(--up)' : 'var(--muted)'};font-size:11.5px">+${full(n)} this week</small>`; }
+
 /* ---------- views ---------- */
 function viewOverview() {
   const posts = allPosts();
-  const v7 = posts.filter(p => within(p, 7)).reduce((a, p) => a + totalViews(p), 0);
-  const prev = posts.filter(p => within(p, 14) && !within(p, 7)).reduce((a, p) => a + totalViews(p), 0);
+  const acct = BRANDS.length && BRANDS.every(b => acctViews(b) != null);
+  const v7 = acct ? BRANDS.reduce((a, b) => a + acctViews(b, 0, 7), 0) : posts.filter(p => within(p, 7)).reduce((a, p) => a + totalViews(p), 0);
+  const prev = acct ? BRANDS.reduce((a, b) => a + acctViews(b, 7, 14), 0) : posts.filter(p => within(p, 14) && !within(p, 7)).reduce((a, p) => a + totalViews(p), 0);
   const delta = prev ? Math.round((v7 - prev) / prev * 100) : null;
   const ups = BRANDS.flatMap(b => b.queue?.upcoming ? nextPosts(b, 3).map(u => ({...u, b})) : b.queue?.pending ? upcoming(b.slots_utc, 3).map((t, i) => ({t, b, hook: (b.queue.next_up || [])[i]})) : [])
     .filter(u => u.t).sort((a, c) => a.t - c.t).slice(0, 5);
@@ -406,10 +438,12 @@ function viewOverview() {
   return `<div class="grid">
     <div class="panel hero span-8">
       <h2>Views in the last 7 days</h2>
+      ${acct ? '<p class="muted" style="margin:2px 0 0;font-size:12.5px">All views on the accounts, old posts included · Instagram + Facebook · up to yesterday</p>' : ''}
       <div class="big num"><sup>▶</sup>${full(v7)}</div>
-      <div class="chips">
-        ${delta != null ? `<span class="chip"><b class="${delta >= 0 ? 'up' : 'down'}">${delta >= 0 ? '+' : ''}${delta}%</b> vs the week before</span>` : ''}
-        ${BRANDS.map(b => `<span class="chip"><span class="status-dot" style="background:${ACC[b.accent]}"></span>${esc(b.brand)} <b>${fmt((b.posts || []).filter(p => within(p, 7)).reduce((a, p) => a + totalViews(p), 0))}</b></span>`).join('')}
+      <div class="hstats">
+        ${delta != null ? `<div class="hs"><small>vs the week before</small><b class="${delta >= 0 ? 'up' : 'down'}">${delta >= 0 ? '+' : ''}${full(delta)}%</b></div>` : ''}
+        ${BRANDS.some(b => followGain(b) != null) ? `<div class="hs"><small>New followers</small><b class="up">+${full(BRANDS.reduce((a, b) => a + (followGain(b) || 0), 0))}</b></div>` : ''}
+        ${BRANDS.map(b => `<a class="hs" href="#${esc(b.key)}"><small><span class="status-dot" style="background:${ACC[b.accent]}"></span>${esc(b.brand)}</small><b>${fmt(acct ? acctViews(b) : (b.posts || []).filter(p => within(p, 7)).reduce((a, p) => a + totalViews(p), 0))}</b>${acct ? `<em>IG ${fmt(laneViews(b, 'instagram'))} · FB ${fmt(laneViews(b, 'facebook'))}${followGain(b) != null ? ` · +${full(followGain(b))} followers` : ''}</em>` : ''}</a>`).join('')}
       </div>
     </div>
     <div class="panel span-4">
@@ -438,7 +472,7 @@ function viewOverview() {
     <div class="panel span-4">
       <div class="ph"><h2>Brand ranking</h2></div>
       <div class="lb">${brandRank.map((r, i) => `<div class="lb-row" style="--c:${ACC[r.b.accent]}"><span class="rank">${i + 1}</span>
-        <a class="name" href="#${esc(r.b.key)}" style="text-decoration:none"><b>${esc(r.b.brand)}</b><small>${r.n} reels · ${fmt(r.b.followers?.instagram?.followers)} followers</small>
+        <a class="name" href="#${esc(r.b.key)}" style="text-decoration:none"><b>${esc(r.b.brand)}</b><small>${r.n} reels · ${fmt(r.b.followers?.instagram?.followers)} followers${followGain(r.b) != null ? ` · <span style="color:var(--up)">+${full(followGain(r.b))} this week</span>` : ''}</small>
         <div class="meter"><i style="width:${brandRank[0].avg ? r.avg / brandRank[0].avg * 100 : 0}%"></i></div></a>
         <span class="v">${fmt(r.avg)}<br><small class="muted" style="font-size:11.5px;font-family:var(--body)">avg views</small></span></div>`).join('')}</div>
     </div>
@@ -474,7 +508,7 @@ function platformCard(kind, b) {
         <p class="note">Non-followers only. The previous video, altered, a few hours after its main reel.</p></div>`;
     }
     return `<div class="panel span-4 plat"><div class="plat-h"><span class="logo-sq ig">${LOGO.ig}</span><div><h3>Instagram</h3><small class="muted">@${esc(b.followers?.instagram?.username || '')}</small></div><span class="tag ok" style="margin-left:auto">Posting</span></div>
-      <div class="kp"><div><b>${fmt(b.followers?.instagram?.followers)}</b><small>followers</small></div><div><b>${fmt(avg)}</b><small>avg views</small></div><div><b>${fmt(saves)}</b><small>saves</small></div></div>
+      <div class="kp"><div><b>${fmt(b.followers?.instagram?.followers)}</b><small>followers</small>${gainLine(followGain(b, 'instagram'))}</div><div><b>${fmt(avg)}</b><small>avg views</small></div><div><b>${fmt(saves)}</b><small>saves</small></div></div>
       ${last.length > 1 ? `<div class="bars" style="--c:var(--pink)">${last.map((p, i) => `<a ${linkAttrs(bestLink(p))} ${postTip(p)}><i class="${i === last.length - 1 ? 'hi' : ''}" style="height:${Math.max(6, views(p) / mx * 100)}%"></i></a>`).join('')}</div>` : ''}
       <p class="note">${fmt(shares)} shares across ${ps.length} reels.</p>${trial}</div>`;
   }
@@ -482,7 +516,7 @@ function platformCard(kind, b) {
     const ok = posts.filter(p => p.facebook?.ok).length, hasV = posts.some(p => views(p, 'facebook') != null);
     const likes = posts.reduce((a, p) => a + (Number(p.facebook?.likes) || 0), 0);
     return `<div class="panel span-4 plat"><div class="plat-h"><span class="logo-sq fb">${LOGO.fb}</span><div><h3>Facebook</h3><small class="muted">${esc(b.followers?.facebook?.name || '')}</small></div><span class="tag ${b.platforms?.facebook ? 'ok' : 'plain'}" style="margin-left:auto">${b.platforms?.facebook ? 'Posting' : 'Off'}</span></div>
-      <div class="kp"><div><b>${fmt(b.followers?.facebook?.followers)}</b><small>followers</small></div><div><b>${ok}</b><small>reels posted</small></div><div><b>${hasV ? fmt(posts.reduce((a, p) => a + (views(p, 'facebook') || 0), 0)) : fmt(likes)}</b><small>${hasV ? 'views' : 'likes'}</small></div></div>
+      <div class="kp"><div><b>${fmt(b.followers?.facebook?.followers)}</b><small>followers</small>${gainLine(followGain(b, 'facebook'))}</div><div><b>${ok}</b><small>reels posted</small></div><div><b>${hasV ? fmt(posts.reduce((a, p) => a + (views(p, 'facebook') || 0), 0)) : fmt(likes)}</b><small>${hasV ? 'views' : 'likes'}</small></div></div>
       <p class="note">One post per video, product link as the first line.${hasV ? '' : ' View counts need the read_insights permission on the Meta token.'}</p></div>`;
   }
   const mode = b.platforms?.tiktok, tried = posts.filter(p => p.tiktok), ok = tried.filter(p => p.tiktok.ok).length, sched = b.platforms?.tiktok_scheduled || 0;
@@ -563,10 +597,61 @@ function viewBrand(b) {
       <div class="ph"><h2>Recent posts</h2></div>
       ${postGrid(posts.slice(0, 8), false)}
     </div>
+    ${watchPanel(posts)}
+    ${audiencePanel(b)}
     <div class="panel span-12">
       <div class="ph"><h2>Up next</h2><span class="muted" style="font-size:12.5px">${q.pending || 0} queued · click one to watch it</span></div>
       ${upNextGrid(b)}
     </div>
+  </div>`;
+}
+
+/* ---------- reel analytics (stats.py: skip rate, watch time, Facebook retention, audience) ---------- */
+function pctOf(a, b) { return a != null && b ? Math.round(a / b * 100) : null; }
+function skipTag(s) { if (s == null) return '<span class="muted">—</span>'; const c = s < 40 ? 'ok' : s < 60 ? 'warn' : 'bad'; return `<span class="tag ${c}">${s.toFixed(0)}%</span>`; }
+function retSpark(r) {
+  if (!Array.isArray(r) || r.length < 3 || !r.some(v => v)) return '<span class="muted">—</span>';
+  const W = 110, H = 26, pts = r.map((v, i) => `${(i / (r.length - 1) * W).toFixed(1)},${(H - 2 - (Math.max(0, Math.min(100, v)) / 100) * (H - 4)).toFixed(1)}`).join(' ');
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Facebook retention"><polyline points="${pts}" fill="none" stroke="var(--acc,var(--orange))" stroke-width="2" stroke-linejoin="round"/></svg>`;
+}
+function watchPanel(posts) {
+  const rows = posts.filter(p => p.instagram && (p.instagram.reels_skip_rate != null || p.instagram.avg_watch_time_s != null)).slice(0, 12);
+  if (!rows.length) return '';
+  const avg = arr => arr.length ? arr.reduce((a, v) => a + v, 0) / arr.length : null;
+  const skips = rows.map(p => p.instagram.reels_skip_rate).filter(v => v != null);
+  const watchPct = rows.map(p => pctOf(p.instagram.avg_watch_time_s, p.length_s)).filter(v => v != null);
+  const best = rows.filter(p => p.instagram.reels_skip_rate != null).sort((a, c) => a.instagram.reels_skip_rate - c.instagram.reels_skip_rate)[0];
+  return `<div class="panel span-12">
+    <div class="ph"><h2>How long people watch</h2><span class="muted" style="font-size:12.5px">last ${rows.length} reels</span></div>
+    <div class="kp" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px">
+      <div><b>${skips.length ? avg(skips).toFixed(0) + '%' : '—'}</b><small>avg skip rate (swiped in first 3s)</small></div>
+      <div><b>${watchPct.length ? avg(watchPct).toFixed(0) + '%' : '—'}</b><small>avg share of video watched</small></div>
+      <div><b>${best ? best.instagram.reels_skip_rate.toFixed(0) + '%' : '—'}</b><small>lowest skip: ${best ? esc(best.hook.slice(0, 40)) : '—'}</small></div>
+    </div>
+    <div class="wt-wrap"><table class="wt"><thead><tr><th>Reel</th><th>Length</th><th>IG views</th><th>Skip rate</th><th>Avg watch</th><th>Shares</th><th>Saves</th><th>FB views</th><th>FB avg watch</th><th>FB retention</th></tr></thead><tbody>
+    ${rows.map(p => { const ig = p.instagram, fb = p.facebook || {}, url = bestLink(p), wp = pctOf(ig.avg_watch_time_s, p.length_s), fp = pctOf(fb.avg_time_watched_s, p.length_s);
+      return `<tr><td><a class="wt-reel" ${linkAttrs(url)} ${postTip(p)}>${thumb(p)}<span>${esc(p.hook)}</span></a></td>
+        <td class="num">${p.length_s != null ? Math.round(p.length_s) + 's' : '—'}</td>
+        <td class="num">${fmt(ig.views)}</td><td>${skipTag(ig.reels_skip_rate)}</td>
+        <td class="num">${ig.avg_watch_time_s != null ? ig.avg_watch_time_s.toFixed(1) + 's' : '—'}${wp != null ? `<small>${wp}%</small>` : ''}</td>
+        <td class="num">${fmt(ig.shares)}</td><td class="num">${fmt(ig.saved)}</td>
+        <td class="num">${fb.views != null ? fmt(fb.views) : '—'}</td>
+        <td class="num">${fb.views && fb.avg_time_watched_s != null ? fb.avg_time_watched_s.toFixed(1) + 's' + (fp != null ? `<small>${fp}%</small>` : '') : '—'}</td>
+        <td>${retSpark(fb.retention_pct)}</td></tr>`; }).join('')}
+    </tbody></table></div>
+    <p class="note" style="margin-top:10px">Skip rate is Meta's estimate of views that swiped away within the first 3 seconds. Lower is better. Meta doesn't give an Instagram retention curve, so the curve shown is Facebook's, which is based on very few viewers for now.</p>
+  </div>`;
+}
+function audiencePanel(b) {
+  const a = b.audience; if (!a || (!a.reached_audience_demographics && !a.last_7_days)) return '';
+  const ft = (a.last_7_days || {})['views/follow_type'] || {};
+  const tot = Object.values(ft).reduce((s, v) => s + v, 0), nonf = tot ? Math.round((ft.NON_FOLLOWER || 0) / tot * 100) : null;
+  const G = {M: 'Men', F: 'Women', U: 'Unknown'};
+  const share = o => { const t = Object.values(o || {}).reduce((s, v) => s + v, 0) || 1; return Object.entries(o || {}).slice(0, 4).map(([k, v]) => `<li><span>${esc(G[k] || k)}</span><b>${Math.round(v / t * 100)}%</b></li>`).join(''); };
+  const col = (title, d) => !d ? '' : `<div class="subpanel span-4"><h4>${esc(title)}</h4><div class="aud"><div><small>Age</small><ul>${share(d.age)}</ul></div><div><small>Gender</small><ul>${share(d.gender)}</ul></div><div><small>Country</small><ul>${share(d.country)}</ul></div></div></div>`;
+  return `<div class="panel span-12">
+    <div class="ph"><h2>Who's watching</h2><span class="muted" style="font-size:12.5px">Instagram${nonf != null ? ` · ${nonf}% of last week's views came from non-followers` : ''}</span></div>
+    <div class="grid" style="gap:12px">${col('People reached (this month)', a.reached_audience_demographics)}${col('People who engaged (this month)', a.engaged_audience_demographics)}${col('Your followers', a.follower_demographics)}</div>
   </div>`;
 }
 
