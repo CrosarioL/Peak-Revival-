@@ -712,7 +712,11 @@
    }
   },
   "posted_at": "2026-12-09T19:05:46Z",
-  "tiktok_backfill": "2026-12-09T19:05:46Z"
+  "tiktok_backfill": "2026-12-09T19:05:46Z",
+  "tiktok_studio": {
+   "scheduled_for": "2026-12-15T18:50:00Z",
+   "account": "stackscience"
+  }
  },
  {
   "file": "labmeat_retry_a_nonna.mp4",
