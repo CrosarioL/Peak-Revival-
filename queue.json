@@ -742,7 +742,11 @@
    }
   },
   "posted_at": "2026-12-10T01:05:43Z",
-  "tiktok_backfill": "2026-12-10T01:05:43Z"
+  "tiktok_backfill": "2026-12-10T01:05:43Z",
+  "tiktok_studio": {
+   "scheduled_for": "2026-12-16T00:50:00Z",
+   "account": "stackscience"
+  }
  },
  {
   "file": "musclebones_b_sweetcheeks.mp4",
