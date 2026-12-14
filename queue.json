@@ -932,7 +932,7 @@
   "file": "sulek_reaction_a.mp4",
   "caption": "Sam Sulek was asked which two natural supplements he'd take, and he picked Tongkat Ali and Turkesterone. 🌱\n\nNot random picks: Tongkat Ali is a root from Southeast Asia, studied in men for stress. Turkesterone comes from a plant from Central Asia.\n\nThere's a third plant a lot of guys stack with them: Fadogia agrestis, from Africa.\n\nPeak Revival puts all three in two bottles (Turkesterone & Tongkat Ali, plus Fadogia agrestis), third-party tested, with full labels.\nComment STACK and I'll DM you the Muscle Stack 👇\n\n*Not evaluated by the FDA. Not intended to diagnose, treat, cure or prevent any disease.\n\n#samsulek #supplements #mensfitness",
   "comment": "Comment STACK 👇 and I'll send you the Muscle Stack link.",
-  "status": "pending",
+  "status": "posted",
   "priority": 8,
   "sha256": "7f49944011f4983b61a9a91d214304b7b611f88c14c2da6eac05d199092ed202",
   "trial_file": "trial_sulek_reaction_a.mp4",
@@ -940,7 +940,22 @@
   "tiktok_studio": {
    "scheduled_for": "2026-12-14T18:50:00Z",
    "account": "stackscience"
-  }
+  },
+  "results": {
+   "fb": {
+    "id": "1826509575228335",
+    "permalink": "https://www.facebook.com/reel/1826509575228335/",
+    "kind": "reel"
+   },
+   "ig": {
+    "id": "18175249612463009",
+    "permalink": "https://www.instagram.com/reel/Dg8JN5gSVk4/"
+   },
+   "ig_comment": {
+    "id": "18031438265873957"
+   }
+  },
+  "posted_at": "2026-12-14T19:10:09Z"
  },
  {
   "file": "sulek_reaction_b_profile.mp4",
