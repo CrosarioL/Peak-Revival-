@@ -291,7 +291,7 @@ function upcoming(slots, count) {
   return out.sort((a, b) => a - b).slice(0, count);
 }
 const views = (p, lane = 'instagram') => p[lane] && p[lane].views != null ? Number(p[lane].views) : null;
-const totalViews = p => (views(p) || 0) + (views(p, 'trial') || 0) + (views(p, 'facebook') || 0);
+const totalViews = p => (views(p) || 0) + (views(p, 'trial') || 0) + (views(p, 'facebook') || 0) + (views(p, 'tiktok') || 0);
 const within = (p, days) => p.posted_at && (Date.now() - new Date(p.posted_at)) <= days * 864e5;
 function avatar(b, size = '') {
   const src = dataImg(b.followers?.avatar) || STATIC_AVATAR[b.key];
@@ -444,7 +444,7 @@ function viewOverview() {
   return `<div class="grid">
     <div class="panel hero span-8">
       <h2>Views in the last 7 days</h2>
-      ${acct ? '<p class="muted" style="margin:2px 0 0;font-size:12.5px">All views on the accounts, old posts included · Instagram + Facebook · up to yesterday</p>' : ''}
+      <p class="muted" style="margin:2px 0 0;font-size:12.5px">${acct ? 'All views on the accounts, old posts included · Instagram + Facebook · up to yesterday' : 'Views on videos posted in the last 7 days · Instagram, trials, Facebook, TikTok'}</p>
       <div class="big num"><sup>▶</sup>${full(v7)}</div>
       <div class="hstats">
         ${delta != null ? `<div class="hs"><small>vs the week before</small><b class="${delta >= 0 ? 'up' : 'down'}">${delta >= 0 ? '+' : ''}${full(delta)}%</b></div>` : ''}
