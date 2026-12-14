@@ -1,130 +1,134 @@
 {
- "v1_1n-jpMZk.mp4": {
-  "idea": "Wagyu thigh MRI",
-  "format": "Shock comparison"
- },
- "v2_1T3KyOQV.mp4": {
-  "idea": "Wagyu thigh MRI",
-  "format": "Shock comparison"
- },
- "v3_1ZWqTraj.mp4": {
-  "idea": "Wagyu thigh MRI",
-  "format": "Shock comparison"
- },
- "electrolyte_v1.mp4": {
-  "idea": "Electrolytes vs water",
-  "format": "Tip / save for later"
- },
- "electrolyte_v2.mp4": {
-  "idea": "Electrolytes vs water",
-  "format": "Quiz / question"
- },
- "electrolyte_v3.mp4": {
-  "idea": "Electrolytes vs water",
-  "format": "Tip / save for later"
- },
- "muscle_v2_fight.mp4": {
-  "idea": "Muscle as protein reserve",
-  "format": "Visual metaphor"
- },
- "muscle_v3_lightning.mp4": {
-  "idea": "Muscle as protein reserve",
-  "format": "Visual metaphor"
- },
- "muscle_v4_crash_test.mp4": {
-  "idea": "Muscle as protein reserve",
-  "format": "Shock comparison"
- },
- "muscle_v1_grim_reaper.mp4": {
-  "idea": "Muscle as protein reserve",
-  "format": "Visual metaphor"
- },
- "legscan_women30s_magnifier.mp4": {
-  "idea": "Leg scan at 70",
-  "format": "Shock comparison"
- },
- "legscan_women30s_slices.mp4": {
-  "idea": "Leg scan at 70",
-  "format": "Shock comparison"
- },
- "legscan_older_magnifier.mp4": {
-  "idea": "Leg scan at 70",
-  "format": "Shock comparison"
- },
- "legscan_older_slices.mp4": {
-  "idea": "Leg scan at 70",
-  "format": "Shock comparison"
- },
- "legscan_men30s_magnifier.mp4": {
-  "idea": "Leg scan at 70",
-  "format": "Shock comparison"
- },
- "legscan_men30s_slices.mp4": {
-  "idea": "Leg scan at 70",
-  "format": "Shock comparison"
- },
- "legv4_men_a_main.mp4": {
-  "idea": "Leg scan at 70",
-  "format": "Shock comparison"
- },
- "legv4_men_b_fourmen.mp4": {
-  "idea": "Leg scan at 70",
-  "format": "Shock comparison"
- },
- "legv4_men_c_watch.mp4": {
-  "idea": "Leg scan at 70",
-  "format": "Shock comparison"
- },
- "labmeat_v2_main.mp4": {
-  "idea": "Lab-grown meat ban",
-  "format": "Story / POV"
- },
- "labmeat_b_photocopier.mp4": {
-  "idea": "Lab-grown meat ban",
-  "format": "Story / POV"
- },
- "labmeat_c_3dprinter.mp4": {
-  "idea": "Lab-grown meat ban",
-  "format": "Story / POV"
- },
- "musclebones_a_main.mp4": {
-  "idea": "Muscle and bones if you don't lift",
-  "format": "Shock comparison"
- },
- "labmeat_retry_a_nonna.mp4": {
-  "idea": "Lab-grown meat (retry)",
-  "format": "Story / POV"
- },
- "musclebones_b_sweetcheeks.mp4": {
-  "idea": "Muscle and bones if you don't lift",
-  "format": "Shock comparison"
- },
- "labmeat_retry_b_harvest.mp4": {
-  "idea": "Lab-grown meat (retry)",
-  "format": "Story / POV"
- },
- "musclebones_v6.mp4": {
-  "idea": "Muscle and bones if you don't lift",
-  "format": "Shock comparison"
- },
- "musclebones_b_split.mp4": {
-  "idea": "Muscle and bones if you don't lift",
-  "format": "Shock comparison"
- },
- "weightfat_a_dinner.mp4": {
-  "idea": "Weight loss eats your muscle",
-  "format": "Story / POV"
- },
- "weightfat_b_grinder.mp4": {
-  "idea": "Weight loss eats your muscle",
-  "format": "Story / POV"
- },
- "sulek_reaction_a.mp4": {
-  "idea": "Sulek's 2 natural supplements",
-  "format": "Reaction"
- },
- "sulek_reaction_b_profile.mp4": {
-  "idea": "Sulek's 2 natural supplements",
-  "format": "Reaction"
- }
+  "v1_1n-jpMZk.mp4": {
+    "idea": "Wagyu thigh MRI",
+    "format": "Shock comparison"
+  },
+  "v2_1T3KyOQV.mp4": {
+    "idea": "Wagyu thigh MRI",
+    "format": "Shock comparison"
+  },
+  "v3_1ZWqTraj.mp4": {
+    "idea": "Wagyu thigh MRI",
+    "format": "Shock comparison"
+  },
+  "electrolyte_v1.mp4": {
+    "idea": "Electrolytes vs water",
+    "format": "Tip / save for later"
+  },
+  "electrolyte_v2.mp4": {
+    "idea": "Electrolytes vs water",
+    "format": "Quiz / question"
+  },
+  "electrolyte_v3.mp4": {
+    "idea": "Electrolytes vs water",
+    "format": "Tip / save for later"
+  },
+  "muscle_v2_fight.mp4": {
+    "idea": "Muscle as protein reserve",
+    "format": "Visual metaphor"
+  },
+  "muscle_v3_lightning.mp4": {
+    "idea": "Muscle as protein reserve",
+    "format": "Visual metaphor"
+  },
+  "muscle_v4_crash_test.mp4": {
+    "idea": "Muscle as protein reserve",
+    "format": "Shock comparison"
+  },
+  "muscle_v1_grim_reaper.mp4": {
+    "idea": "Muscle as protein reserve",
+    "format": "Visual metaphor"
+  },
+  "legscan_women30s_magnifier.mp4": {
+    "idea": "Leg scan at 70",
+    "format": "Shock comparison"
+  },
+  "legscan_women30s_slices.mp4": {
+    "idea": "Leg scan at 70",
+    "format": "Shock comparison"
+  },
+  "legscan_older_magnifier.mp4": {
+    "idea": "Leg scan at 70",
+    "format": "Shock comparison"
+  },
+  "legscan_older_slices.mp4": {
+    "idea": "Leg scan at 70",
+    "format": "Shock comparison"
+  },
+  "legscan_men30s_magnifier.mp4": {
+    "idea": "Leg scan at 70",
+    "format": "Shock comparison"
+  },
+  "legscan_men30s_slices.mp4": {
+    "idea": "Leg scan at 70",
+    "format": "Shock comparison"
+  },
+  "legv4_men_a_main.mp4": {
+    "idea": "Leg scan at 70",
+    "format": "Shock comparison"
+  },
+  "legv4_men_b_fourmen.mp4": {
+    "idea": "Leg scan at 70",
+    "format": "Shock comparison"
+  },
+  "legv4_men_c_watch.mp4": {
+    "idea": "Leg scan at 70",
+    "format": "Shock comparison"
+  },
+  "labmeat_v2_main.mp4": {
+    "idea": "Lab-grown meat ban",
+    "format": "Story / POV"
+  },
+  "labmeat_b_photocopier.mp4": {
+    "idea": "Lab-grown meat ban",
+    "format": "Story / POV"
+  },
+  "labmeat_c_3dprinter.mp4": {
+    "idea": "Lab-grown meat ban",
+    "format": "Story / POV"
+  },
+  "musclebones_a_main.mp4": {
+    "idea": "Muscle and bones if you don't lift",
+    "format": "Shock comparison"
+  },
+  "labmeat_retry_a_nonna.mp4": {
+    "idea": "Lab-grown meat (retry)",
+    "format": "Story / POV"
+  },
+  "musclebones_b_sweetcheeks.mp4": {
+    "idea": "Muscle and bones if you don't lift",
+    "format": "Shock comparison"
+  },
+  "labmeat_retry_b_harvest.mp4": {
+    "idea": "Lab-grown meat (retry)",
+    "format": "Story / POV"
+  },
+  "musclebones_v6.mp4": {
+    "idea": "Muscle and bones if you don't lift",
+    "format": "Shock comparison"
+  },
+  "musclebones_b_split.mp4": {
+    "idea": "Muscle and bones if you don't lift",
+    "format": "Shock comparison"
+  },
+  "weightfat_a_dinner.mp4": {
+    "idea": "Weight loss eats your muscle",
+    "format": "Story / POV"
+  },
+  "weightfat_b_grinder.mp4": {
+    "idea": "Weight loss eats your muscle",
+    "format": "Story / POV"
+  },
+  "sulek_reaction_a.mp4": {
+    "idea": "Sulek's 2 natural supplements",
+    "format": "Reaction"
+  },
+  "sulek_reaction_b_profile.mp4": {
+    "idea": "Sulek's 2 natural supplements",
+    "format": "Reaction"
+  },
+  "quad72h_pixel.mp4": {
+    "idea": "Leg day soreness (72h repair)",
+    "format": "Pixel explainer"
+  }
 }
