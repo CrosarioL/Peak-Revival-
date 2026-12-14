@@ -1,29 +1,22 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-14T16:06:45Z",
+ "updated": "2026-12-14T19:15:16Z",
  "slots_utc": [
   "00:47",
   "13:47",
   "18:47"
  ],
- "last_slot": "2026-12-14T13:47",
+ "last_slot": "2026-12-14T18:47",
  "queue": {
-  "pending": 4,
-  "posted": 30,
+  "pending": 3,
+  "posted": 31,
   "partial": 0,
   "next_up": [
-   "Sam Sulek was asked which two natural supplements he'd take, and he picked Tongkat Ali and Turkester",
    "Sam Sulek got asked which two natural supplements he'd take, and he picked Tongkat Ali and Turkester",
-   "Two days after leg day and the stairs look like a cliff? It's not lactic acid."
+   "Two days after leg day and the stairs look like a cliff? It's not lactic acid.",
+   "The second your quad starts tearing under the bar, the next 72 hours decide if it grows. And the ach"
   ],
   "upcoming": [
-   {
-    "file": "sulek_reaction_a.mp4",
-    "hook": "Sam Sulek was asked which two natural supplements he'd take, and he picked Tongkat Ali and Turkesterone. 🌱",
-    "idea": "Sulek's 2 natural supplements",
-    "format": "Reaction",
-    "thumb": "data:image/jpeg;base64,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"
-   },
    {
     "file": "sulek_reaction_b_profile.mp4",
     "hook": "Sam Sulek got asked which two natural supplements he'd take, and he picked Tongkat Ali and Turkesterone. 🌱",
@@ -48,7 +41,6 @@
   ],
   "pending_formats": [
    "Reaction",
-   "Reaction",
    "Pixel explainer",
    "Pixel explainer"
   ]
@@ -63,7 +55,7 @@
  "followers": {
   "instagram": {
    "username": "stackscience_",
-   "followers": 147
+   "followers": 149
   },
   "avatar": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCABgAGADASIAAhEBAxEB/8QAHAAAAwADAQEBAAAAAAAAAAAAAAECBQYHAwQI/8QALRAAAQMDAwIGAQUBAQAAAAAAAQACAwQFEQYhQRIxBxMyUWFxFBUiI0LRUoH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAf/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwDi6EJqgTQnhAsJ4TwjCBYRhNPGwONj2PugjCSohJAkimkUDTCQVBAYVJBNAYR2Ca9KZ4ZVQuJxh4OfZB0LS2mqS2WoXG9xRGeUdbWTAHy28DB/sf8AF8lxlZcHPFVC10LvTF28scY9j8rT7lWS1L3GeeSaXq3c9xJXvQXqSHEdVmWPhw9Tf9UE3a1mhxJG/wAyBxwCdnNPsf8AVjMLNXmobPCCD/GB+z5+VhkElIqlJVAFQUhUEDTW0eGdusd01XDTakmZHSGNzmNfJ0Nlk2w0u45+8YXUdV6UpYbbX/jaCoKiBkTzS1Nvq/5AcbOc3AJ9yAT/AOqUcHymyJ88jIomOfI9wa1rRuSewXbtJt0LqHT11ukekYom2uLqlY92TJhhdtg7dl8WjaPTdxqbprQ2V1DZKKBsMFL6iZf7vAHc4IA+0o1uo03b7Tp0MugaZ53CSadozJsD+xh7Bue55wVzwPAJ32zsfhd2vehP1rxFp6SaWRtgmo/ymtjcRkNLWmMHjJc0/RWtXvUfhxE+vtLdHuayASRRVcbul5kbkA9+oDI7kn6UHNZJzLHGzhgx9rzX6BPhjYbjT2CuFJFTUkNKJq1kId11LixpA+vUTjfjlca1hc7XcrxI6xWqK3UEWWRMa0h79/U/PPxwqMEVJVlSVQgqCkKgg2DRmoKTTlzlqa6z090hliMTopj6Qe5GQRnjcLdYvFOy2Whqo9J6ZdQ1FS3BdLPmNh4Ibv2z2GFy6CKSeZkMLS+SRwa1o5JW/CxWy025n5dNDUyhuHF4z1uPt7BQfHovVn6DpbUFA+gkqTc/4RK2VrRG5zHNGQe/fKztH4i1NosNu0/pm3GjmpniCSWZzJPNkPc9sDLsnP0tft9sswq3VFRSSSNEbummbJ0gvx+3c8Z4WvX2Vr6wwshbEGerDcZPx8IOlR+LF0ks9DPNbWyXWnqjEKkSMbHJk7scwbgFuN/cA8Lxuuu9OTU9bcG6Gpv1GYuglmkkYW9bmnJ2GTzvgH5XK8BGEg6dP4u1EcthfbKKWFlvi8mqiklBbUsw0Y2GxHTkHhajre82q/3l1ytNtlt7pt6iNz2ua5//AEMDbPK19CQIqCrKgqgCYUphB9tqqZaStZNA/okaD0uwDjb5WQnvtVPUtNbIZmN7YABHzssGoLnNPwoNtimbMwPieC339vtYi81Iq52yctHQ08lo91j4qgx5LXkB2zgD3CHP8xxPHCBoSyjKoEijKRKAKkplSUCTUp5QVlPupyjKCukeyfZTlGUFZRlTlGUDJSSyhA0illBKD//Z",
   "facebook": {
@@ -127,7 +119,7 @@
    },
    {
     "date": "2026-12-13",
-    "views": 9421
+    "views": 9424
    }
   ],
   "facebook": [
@@ -185,7 +177,7 @@
    },
    {
     "date": "2026-12-13",
-    "views": 497
+    "views": 498
    }
   ],
   "facebook_metric": "page_media_view",
@@ -244,7 +236,7 @@
    },
    {
     "date": "2026-12-13",
-    "follows": 0
+    "follows": 4
    }
   ],
   "facebook_follows": [
@@ -532,24 +524,24 @@
    }
   },
   "last_7_days": {
-   "views": 139020,
+   "views": 140968,
    "views/follow_type": {
-    "NON_FOLLOWER": 138696,
-    "FOLLOWER": 324
+    "FOLLOWER": 341,
+    "NON_FOLLOWER": 140627
    },
    "views/media_product_type": {
-    "REEL": 139020
+    "REEL": 140968
    },
-   "reach": 120567,
+   "reach": 122787,
    "reach/follow_type": {
-    "NON_FOLLOWER": 120567,
-    "FOLLOWER": 70
+    "FOLLOWER": 71,
+    "NON_FOLLOWER": 122787
    },
    "reach/media_product_type": {
-    "REEL": 120567
+    "REEL": 122787
    },
-   "accounts_engaged": 9413,
-   "total_interactions": 11552,
+   "accounts_engaged": 9599,
+   "total_interactions": 11726,
    "profile_links_taps": 0
   },
   "refused": {
@@ -558,7 +550,7 @@
  },
  "metrics_checked": {
   "instagram": {
-   "checked_on": "18482461861185619",
+   "checked_on": "18175249612463009",
    "ok": [
     "views",
     "reach",
@@ -582,7 +574,7 @@
    }
   },
   "facebook": {
-   "checked_on": "1015147507848751",
+   "checked_on": "1826509575228335",
    "ok": [
     "blue_reels_play_count",
     "fb_reels_total_plays",
@@ -605,6 +597,47 @@
  },
  "posts": [
   {
+   "file": "sulek_reaction_a.mp4",
+   "posted_at": "2026-12-14T19:10:09Z",
+   "status": "posted",
+   "hook": "Sam Sulek was asked which two natural supplements he'd take, and he picked Tongkat Ali and Turkesterone. 🌱",
+   "idea": "Sulek's 2 natural supplements",
+   "format": "Reaction",
+   "length_s": 61.2,
+   "thumb": "data:image/jpeg;base64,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",
+   "instagram": {
+    "ok": true,
+    "link": "https://www.instagram.com/reel/Dg8JN5gSVk4/",
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saved": 0,
+    "total_interactions": 1,
+    "reels_skip_rate": 0,
+    "avg_watch_time_s": 0.0,
+    "video_view_total_time_s": 0.0
+   },
+   "facebook": {
+    "ok": true,
+    "link": "https://www.facebook.com/reel/1826509575228335/",
+    "views": 0,
+    "fb_reels_total_plays": 0,
+    "fb_reels_replay_count": 0,
+    "avg_time_watched_s": 0.0,
+    "view_time_s": 0.0,
+    "post_video_followers": 0,
+    "post_video_social_actions": {},
+    "retention_pct": [],
+    "likes": 0
+   },
+   "tiktok": {
+    "ok": true,
+    "scheduled_for": "2026-12-14T18:50:00Z"
+   }
+  },
+  {
    "file": "weightfat_b_grinder.mp4",
    "posted_at": "2026-12-14T14:09:20Z",
    "status": "posted",
@@ -616,16 +649,16 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dg7mv_AR-oC/",
-    "views": 1148,
-    "reach": 1036,
-    "likes": 37,
+    "views": 1422,
+    "reach": 1286,
+    "likes": 39,
     "comments": 1,
-    "shares": 0,
-    "saved": 10,
-    "total_interactions": 48,
-    "reels_skip_rate": 22.6,
-    "avg_watch_time_s": 24.4,
-    "video_view_total_time_s": 24926.7
+    "shares": 11,
+    "saved": 11,
+    "total_interactions": 62,
+    "reels_skip_rate": 22.3,
+    "avg_watch_time_s": 23.6,
+    "video_view_total_time_s": 29886.0
    },
    "facebook": {
     "ok": true,
@@ -657,69 +690,69 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dg6Nc-kP4jD/",
-    "views": 1196,
-    "reach": 1036,
+    "views": 1205,
+    "reach": 1043,
     "likes": 15,
     "comments": 3,
     "shares": 7,
     "saved": 10,
     "total_interactions": 35,
-    "reels_skip_rate": 25.4,
+    "reels_skip_rate": 25.2,
     "avg_watch_time_s": 18.3,
-    "video_view_total_time_s": 19449.0
+    "video_view_total_time_s": 19568.9
    },
    "facebook": {
     "ok": true,
     "link": "https://www.facebook.com/reel/1475128698115736/",
-    "views": 838,
-    "fb_reels_total_plays": 895,
-    "fb_reels_replay_count": 57,
+    "views": 907,
+    "fb_reels_total_plays": 968,
+    "fb_reels_replay_count": 61,
     "avg_time_watched_s": 10.5,
-    "view_time_s": 8677.3,
+    "view_time_s": 9531.7,
     "post_video_followers": 1,
     "post_video_social_actions": {},
     "retention_pct": [
      100,
      100,
      97.6,
-     73.5,
-     52.7,
-     40.0,
-     35.7,
-     33.7,
-     32.6,
-     31.5,
-     29.8,
-     28.4,
-     28.0,
-     26.5,
-     25.8,
+     73.3,
+     51.4,
+     39.2,
+     35.3,
+     32.9,
+     31.9,
+     30.5,
+     28.7,
+     27.5,
+     26.9,
+     25.5,
      24.9,
-     23.0,
-     23.0,
+     24.1,
      22.3,
-     22.1,
-     21.9,
-     20.8,
+     22.3,
+     21.7,
+     21.5,
+     21.3,
      20.3,
-     19.3,
-     18.6,
-     16.9,
-     16.4,
-     15.8,
-     15.1,
-     13.4,
-     10.9,
+     19.9,
+     18.9,
+     18.1,
+     16.3,
+     15.9,
+     15.3,
+     14.7,
+     13.2,
+     11.0,
      9.6,
      9.0,
      7.0,
      5.2,
      4.2,
-     3.7,
-     3.3,
-     2.4,
-     1.5,
-     1.5
+     3.8,
+     3.4,
+     2.6,
+     1.8,
+     1.8
     ],
     "likes": 2
    },
@@ -740,7 +773,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dg5BsX0Tqqh/",
-    "views": 1604,
+    "views": 1606,
     "reach": 1470,
     "likes": 30,
     "comments": 1,
@@ -749,33 +782,33 @@
     "total_interactions": 44,
     "reels_skip_rate": 30.4,
     "avg_watch_time_s": 12.1,
-    "video_view_total_time_s": 17984.2
+    "video_view_total_time_s": 18018.7
    },
    "facebook": {
     "ok": true,
     "link": "https://www.facebook.com/reel/1634823531194746/",
-    "views": 197,
-    "fb_reels_total_plays": 200,
+    "views": 198,
+    "fb_reels_total_plays": 201,
     "fb_reels_replay_count": 3,
     "avg_time_watched_s": 4.6,
-    "view_time_s": 897.3,
+    "view_time_s": 904.6,
     "post_video_followers": 0,
     "post_video_social_actions": {},
     "retention_pct": [
      100,
      100,
-     89.1,
-     62.5,
-     48.4,
-     39.1,
-     25.0,
-     25.0,
-     23.4,
-     20.3,
-     20.3,
-     18.8,
-     15.6,
-     4.7,
+     89.2,
+     63.1,
+     47.7,
+     38.5,
+     24.6,
+     24.6,
+     23.1,
+     20.0,
+     20.0,
+     18.5,
+     15.4,
+     4.6,
      3.1,
      3.1,
      3.1,
@@ -784,11 +817,11 @@
      3.1,
      3.1,
      3.1,
-     1.6,
-     1.6,
-     1.6,
-     1.6,
-     1.6,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
      0,
      0,
      0,
@@ -823,16 +856,16 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dg4OL25oOoz/",
-    "views": 2177,
-    "reach": 1959,
+    "views": 2187,
+    "reach": 1974,
     "likes": 34,
     "comments": 6,
     "shares": 18,
     "saved": 6,
     "total_interactions": 65,
-    "reels_skip_rate": 30.5,
-    "avg_watch_time_s": 29.5,
-    "video_view_total_time_s": 59146.0
+    "reels_skip_rate": 30.4,
+    "avg_watch_time_s": 29.4,
+    "video_view_total_time_s": 59285.9
    },
    "facebook": {
     "ok": true,
@@ -1323,8 +1356,8 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgqHUM6huWE/",
-    "views": 9412,
-    "reach": 8685,
+    "views": 9415,
+    "reach": 8691,
     "likes": 136,
     "comments": 2,
     "shares": 17,
@@ -1332,7 +1365,7 @@
     "total_interactions": 185,
     "reels_skip_rate": 31.5,
     "avg_watch_time_s": 12.6,
-    "video_view_total_time_s": 109456.6
+    "video_view_total_time_s": 109550.9
    },
    "facebook": {
     "ok": true,
@@ -1587,16 +1620,16 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DggmZs7h6QZ/",
-    "views": 82262,
-    "reach": 77374,
-    "likes": 1260,
+    "views": 82342,
+    "reach": 77454,
+    "likes": 1262,
     "comments": 12,
-    "shares": 761,
-    "saved": 204,
-    "total_interactions": 2270,
+    "shares": 763,
+    "saved": 205,
+    "total_interactions": 2275,
     "reels_skip_rate": 36,
     "avg_watch_time_s": 13.7,
-    "video_view_total_time_s": 1047457.5
+    "video_view_total_time_s": 1048462.7
    },
    "facebook": {
     "ok": true,
@@ -1801,16 +1834,16 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgYvkSXP8QD/",
-    "views": 127314,
-    "reach": 113042,
-    "likes": 6802,
+    "views": 128941,
+    "reach": 114694,
+    "likes": 6908,
     "comments": 33,
-    "shares": 1612,
-    "saved": 3749,
-    "total_interactions": 12433,
+    "shares": 1635,
+    "saved": 3806,
+    "total_interactions": 12623,
     "reels_skip_rate": 22.2,
     "avg_watch_time_s": 22.0,
-    "video_view_total_time_s": 2526584.5
+    "video_view_total_time_s": 2558941.1
    },
    "facebook": {
     "ok": true,
