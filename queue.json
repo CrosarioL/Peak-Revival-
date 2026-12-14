@@ -772,7 +772,11 @@
    }
   },
   "posted_at": "2026-12-10T14:06:33Z",
-  "tiktok_backfill": "2026-12-10T14:06:33Z"
+  "tiktok_backfill": "2026-12-10T14:06:33Z",
+  "tiktok_studio": {
+   "scheduled_for": "2026-12-15T16:20:00Z",
+   "account": "stackscience"
+  }
  },
  {
   "file": "labmeat_retry_b_harvest.mp4",
