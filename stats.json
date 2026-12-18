@@ -1,12 +1,12 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-17T23:59:52Z",
+ "updated": "2026-12-18T00:52:48Z",
  "slots_utc": [
   "00:47",
   "13:47",
   "18:47"
  ],
- "last_slot": "2026-12-17T18:47",
+ "last_slot": "2026-12-18T00:47",
  "queue": {
   "pending": 0,
   "posted": 34,
@@ -35,10 +35,6 @@
  },
  "account_views": {
   "instagram": [
-   {
-    "date": "2026-12-03",
-    "views": 4028
-   },
    {
     "date": "2026-12-04",
     "views": 72105
@@ -90,13 +86,13 @@
    {
     "date": "2026-12-16",
     "views": 9981
+   },
+   {
+    "date": "2026-12-17",
+    "views": 4183
    }
   ],
   "facebook": [
-   {
-    "date": "2026-12-03",
-    "views": 0
-   },
    {
     "date": "2026-12-04",
     "views": 0
@@ -148,14 +144,14 @@
    {
     "date": "2026-12-16",
     "views": 4
+   },
+   {
+    "date": "2026-12-17",
+    "views": 2
    }
   ],
   "facebook_metric": "page_media_view",
   "instagram_follows": [
-   {
-    "date": "2026-12-03",
-    "follows": 6
-   },
    {
     "date": "2026-12-04",
     "follows": 12
@@ -207,13 +203,13 @@
    {
     "date": "2026-12-16",
     "follows": 6
+   },
+   {
+    "date": "2026-12-17",
+    "follows": 0
    }
   ],
   "facebook_follows": [
-   {
-    "date": "2026-12-03",
-    "follows": 0
-   },
    {
     "date": "2026-12-04",
     "follows": 0
@@ -264,6 +260,10 @@
    },
    {
     "date": "2026-12-16",
+    "follows": 0
+   },
+   {
+    "date": "2026-12-17",
     "follows": 0
    }
   ],
@@ -499,26 +499,26 @@
    }
   },
   "last_7_days": {
-   "views": 81454,
+   "views": 81523,
    "views/follow_type": {
-    "NON_FOLLOWER": 80814,
+    "NON_FOLLOWER": 80883,
     "FOLLOWER": 640
    },
    "views/media_product_type": {
     "STORY": 360,
-    "REEL": 81094
+    "REEL": 81163
    },
-   "reach": 69006,
+   "reach": 69120,
    "reach/follow_type": {
-    "FOLLOWER": 79,
-    "NON_FOLLOWER": 68954
+    "NON_FOLLOWER": 69068,
+    "FOLLOWER": 79
    },
    "reach/media_product_type": {
     "STORY": 45,
-    "REEL": 69003
+    "REEL": 69117
    },
-   "accounts_engaged": 4275,
-   "total_interactions": 5166,
+   "accounts_engaged": 4283,
+   "total_interactions": 5177,
    "profile_links_taps": 0
   },
   "refused": {
@@ -585,16 +585,16 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dg-tvU_tK25/",
-    "views": 4333,
-    "reach": 3595,
+    "views": 4336,
+    "reach": 3601,
     "likes": 48,
     "comments": 2,
     "shares": 1,
     "saved": 5,
     "total_interactions": 57,
-    "reels_skip_rate": 23.8,
+    "reels_skip_rate": 23.9,
     "avg_watch_time_s": 16.4,
-    "video_view_total_time_s": 58343.8
+    "video_view_total_time_s": 58345.1
    },
    "facebook": {
     "ok": true,
@@ -660,7 +660,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dg-LfRwQYJp/",
-    "views": 24039,
+    "views": 24042,
     "reach": 19240,
     "likes": 289,
     "comments": 2,
@@ -669,7 +669,7 @@
     "total_interactions": 353,
     "reels_skip_rate": 24.5,
     "avg_watch_time_s": 18.8,
-    "video_view_total_time_s": 372238.0
+    "video_view_total_time_s": 372318.5
    },
    "facebook": {
     "ok": true,
@@ -864,7 +864,7 @@
     "ok": true,
     "link": "https://www.instagram.com/reel/Dg7mv_AR-oC/",
     "views": 2310,
-    "reach": 2096,
+    "reach": 2097,
     "likes": 58,
     "comments": 1,
     "shares": 12,
@@ -1621,7 +1621,7 @@
     "total_interactions": 198,
     "reels_skip_rate": 31.6,
     "avg_watch_time_s": 12.6,
-    "video_view_total_time_s": 112080.7
+    "video_view_total_time_s": 112082.8
    },
    "facebook": {
     "ok": true,
@@ -1876,8 +1876,8 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DggmZs7h6QZ/",
-    "views": 83277,
-    "reach": 78334,
+    "views": 83279,
+    "reach": 78339,
     "likes": 1285,
     "comments": 12,
     "shares": 768,
@@ -1885,7 +1885,7 @@
     "total_interactions": 2305,
     "reels_skip_rate": 36,
     "avg_watch_time_s": 13.7,
-    "video_view_total_time_s": 1060738.6
+    "video_view_total_time_s": 1060807.3
    },
    "facebook": {
     "ok": true,
