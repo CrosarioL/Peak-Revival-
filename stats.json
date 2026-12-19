@@ -1,6 +1,6 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-19T11:08:07Z",
+ "updated": "2026-12-19T12:45:28Z",
  "slots_utc": [
   "00:47",
   "13:47",
@@ -499,26 +499,26 @@
    }
   },
   "last_7_days": {
-   "views": 66743,
+   "views": 66943,
    "views/follow_type": {
-    "FOLLOWER": 859,
-    "NON_FOLLOWER": 65884
+    "NON_FOLLOWER": 66084,
+    "FOLLOWER": 859
    },
    "views/media_product_type": {
-    "REEL": 66155,
+    "REEL": 66355,
     "STORY": 588
    },
-   "reach": 55843,
+   "reach": 56045,
    "reach/follow_type": {
-    "NON_FOLLOWER": 55829,
+    "NON_FOLLOWER": 56031,
     "FOLLOWER": 84
    },
    "reach/media_product_type": {
-    "STORY": 52,
-    "REEL": 55837
+    "REEL": 56039,
+    "STORY": 52
    },
-   "accounts_engaged": 3076,
-   "total_interactions": 3679,
+   "accounts_engaged": 3099,
+   "total_interactions": 3694,
    "profile_links_taps": 0
   },
   "refused": {
@@ -660,7 +660,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dg-LfRwQYJp/",
-    "views": 25257,
+    "views": 25264,
     "reach": 20472,
     "likes": 297,
     "comments": 2,
@@ -669,7 +669,7 @@
     "total_interactions": 362,
     "reels_skip_rate": 24.5,
     "avg_watch_time_s": 18.7,
-    "video_view_total_time_s": 389887.1
+    "video_view_total_time_s": 389986.0
    },
    "facebook": {
     "ok": true,
@@ -1154,7 +1154,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dg4OL25oOoz/",
-    "views": 2264,
+    "views": 2265,
     "reach": 2038,
     "likes": 35,
     "comments": 6,
@@ -1163,7 +1163,7 @@
     "total_interactions": 68,
     "reels_skip_rate": 31.1,
     "avg_watch_time_s": 28.7,
-    "video_view_total_time_s": 59903.5
+    "video_view_total_time_s": 59908.3
    },
    "facebook": {
     "ok": true,
@@ -1654,8 +1654,8 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DgqHUM6huWE/",
-    "views": 9709,
-    "reach": 8993,
+    "views": 9711,
+    "reach": 9017,
     "likes": 146,
     "comments": 2,
     "shares": 18,
@@ -1663,7 +1663,7 @@
     "total_interactions": 198,
     "reels_skip_rate": 31.7,
     "avg_watch_time_s": 12.6,
-    "video_view_total_time_s": 112706.8
+    "video_view_total_time_s": 112728.8
    },
    "facebook": {
     "ok": true,
