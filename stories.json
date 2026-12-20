@@ -17,10 +17,19 @@
  },
  {
   "file": "stack_story_camaro.jpg",
-  "status": "pending",
+  "status": "posted",
   "priority": 1,
   "sha": "0f0228492227891f9ceb07be89b150df5fe49f3e6e22489cf40826e96b95e76d",
-  "added_at": "2026-12-20T09:01:08Z"
+  "added_at": "2026-12-20T09:01:08Z",
+  "results": {
+   "ig": {
+    "id": "17931839454444313"
+   },
+   "fb": {
+    "id": "1153609794049723"
+   }
+  },
+  "posted_at": "2026-12-20T18:55:01Z"
  },
  {
   "file": "stack_story_stack.jpg",
