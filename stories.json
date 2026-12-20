@@ -1,1 +1,23 @@
-[]
+[
+ {
+  "file": "stack_story_grip.jpg",
+  "status": "pending",
+  "priority": 1,
+  "sha": "ce7e4d25204dfe0277a9f581aa791bc644bbcb750f2f0ff85c76e374e01d4536",
+  "added_at": "2026-12-20T09:01:08Z"
+ },
+ {
+  "file": "stack_story_camaro.jpg",
+  "status": "pending",
+  "priority": 1,
+  "sha": "0f0228492227891f9ceb07be89b150df5fe49f3e6e22489cf40826e96b95e76d",
+  "added_at": "2026-12-20T09:01:08Z"
+ },
+ {
+  "file": "stack_story_stack.jpg",
+  "status": "pending",
+  "priority": 1,
+  "sha": "69f70976689b92b1deefdae007bf83447314dce1730616a2c4e141f8a3ff9547",
+  "added_at": "2026-12-20T09:01:08Z"
+ }
+]
