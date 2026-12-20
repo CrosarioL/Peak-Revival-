@@ -1,6 +1,6 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-20T12:01:16Z",
+ "updated": "2026-12-20T12:08:38Z",
  "slots_utc": [
   "00:47",
   "13:47",
@@ -545,14 +545,14 @@
    }
   },
   "last_7_days": {
-   "views": 63007,
+   "views": 63011,
    "views/follow_type": {
-    "NON_FOLLOWER": 62082,
-    "FOLLOWER": 925
+    "NON_FOLLOWER": 62085,
+    "FOLLOWER": 926
    },
    "views/media_product_type": {
-    "REEL": 62343,
-    "STORY": 664
+    "STORY": 665,
+    "REEL": 62346
    },
    "reach": 52843,
    "reach/follow_type": {
@@ -560,8 +560,8 @@
     "NON_FOLLOWER": 52830
    },
    "reach/media_product_type": {
-    "STORY": 57,
-    "REEL": 52830
+    "REEL": 52830,
+    "STORY": 58
    },
    "accounts_engaged": 2711,
    "total_interactions": 3338,
@@ -631,7 +631,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DhJ6iFARIMe/",
-    "views": 1517,
+    "views": 1518,
     "reach": 1360,
     "likes": 34,
     "comments": 1,
@@ -639,8 +639,8 @@
     "saved": 23,
     "total_interactions": 58,
     "reels_skip_rate": 27.6,
-    "avg_watch_time_s": 17.0,
-    "video_view_total_time_s": 23426.0
+    "avg_watch_time_s": 17.1,
+    "video_view_total_time_s": 23555.4
    },
    "facebook": {
     "ok": true,
@@ -648,36 +648,36 @@
     "views": 36,
     "fb_reels_total_plays": 40,
     "fb_reels_replay_count": 4,
-    "avg_time_watched_s": 6.3,
-    "view_time_s": 221.0,
+    "avg_time_watched_s": 6.7,
+    "view_time_s": 240.1,
     "post_video_followers": 0,
     "post_video_social_actions": {},
     "retention_pct": [
-     100,
-     100,
-     100,
-     75.0,
-     68.8,
-     62.5,
-     56.2,
-     37.5,
-     31.2,
-     25.0,
-     18.8,
-     18.8,
-     18.8,
-     12.5,
-     12.5,
-     12.5,
-     12.5,
-     12.5,
-     12.5,
-     6.2,
-     6.2,
-     6.2,
-     6.2,
-     6.2,
-     6.2,
+     94.1,
+     94.1,
+     94.1,
+     70.6,
+     64.7,
+     58.8,
+     52.9,
+     35.3,
+     29.4,
+     23.5,
+     17.6,
+     17.6,
+     17.6,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     5.9,
+     5.9,
+     5.9,
+     5.9,
+     5.9,
+     5.9,
      0,
      0,
      0,
