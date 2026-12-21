@@ -834,9 +834,10 @@
   },
   "posted_at": "2026-12-13T06:36:49Z",
   "tiktok_backfill": "2026-12-13T06:36:49Z",
-  "tiktok_studio": {
+  "tiktok_failed": {
    "scheduled_for": "2026-12-17T00:50:00Z",
-   "account": "stackscience"
+   "account": "stackscience",
+   "note": "marked scheduled but never appeared on TikTok (checked 21 Dec)"
   }
  },
  {
@@ -864,9 +865,10 @@
   },
   "posted_at": "2026-12-13T14:06:56Z",
   "tiktok_backfill": "2026-12-13T14:06:56Z",
-  "tiktok_studio": {
+  "tiktok_failed": {
    "scheduled_for": "2026-12-17T13:50:00Z",
-   "account": "stackscience"
+   "account": "stackscience",
+   "note": "marked scheduled but never appeared on TikTok (checked 21 Dec)"
   }
  },
  {
@@ -1069,10 +1071,12 @@
     "id": "18216956689364447"
    }
   },
-  "tiktok_studio": {
+  "tiktok_failed": {
    "scheduled_for": "2026-12-20T03:50:00Z",
-   "account": "stackscience"
-  }
+   "account": "stackscience",
+   "note": "marked scheduled but never appeared on TikTok (checked 21 Dec)"
+  },
+  "tiktok_backfill": "2026-12-20T03:31:28Z"
  },
  {
   "file": "stack_grip_strength.mp4",
@@ -1084,9 +1088,10 @@
   "trial_file": "trial_stack_grip_strength.mp4",
   "fb_caption": "Your dad at your age had a stronger grip than you. Scientists actually measured it ✊\n\nMen aged 20 to 24 in 1985 vs the same test, same age, in 2016: the new guys came out weaker.\nA study of 140,000 people in 17 countries tracked grip as a window into your overall muscle.\nTest yours: dead hang and time it.\n\nStrength you don't train quietly slips away, and grip is where you notice it first. Peak Revival's Muscle Stack is what lifters use alongside training: tap the link above 👆",
   "tiktok_caption": "Your dad at your age had a stronger grip than you. Scientists actually measured it ✊\n\nMen aged 20 to 24 in 1985 vs the same test, same age, in 2016: the new guys came out weaker.\nA study of 140,000 people in 17 countries tracked grip as a window into your overall muscle.\nTest yours: dead hang and time it.\n\nStrength you don't train quietly slips away, and grip is where you notice it first. Search \"Peak Revival Muscle Stack\" and start building it today.\n\n#gripstrength #strengthtraining #menshealth #deadhang",
-  "tiktok_studio": {
+  "tiktok_failed": {
    "scheduled_for": "2026-12-20T13:50:00Z",
-   "account": "stackscience"
+   "account": "stackscience",
+   "note": "marked scheduled but never appeared on TikTok (checked 21 Dec)"
   }
  },
  {
@@ -1099,9 +1104,10 @@
   "trial_file": "trial_stack_hidden_strength.mp4",
   "fb_caption": "This man lifted a Camaro and shattered 8 of his own teeth doing it 🚗\n\nYour muscles are stronger than your brain lets you use. Real fear takes the brake off.\nIn the gym, a shout can do a tiny bit of the same.\nThe rest you build, one month of training at a time.\n\nThe strength you don't build now is strength you won't have later. Peak Revival's Muscle Stack is what lifters use alongside training: tap the link above 👆",
   "tiktok_caption": "This man lifted a Camaro and shattered 8 of his own teeth doing it 🚗\n\nYour muscles are stronger than your brain lets you use. Real fear takes the brake off.\nIn the gym, a shout can do a tiny bit of the same.\nThe rest you build, one month of training at a time.\n\nThe strength you don't build now is strength you won't have later. Search \"Peak Revival Muscle Stack\" and start building it today.\n\n#strength #strengthtraining #gymmotivation #musclegrowth",
-  "tiktok_studio": {
+  "tiktok_failed": {
    "scheduled_for": "2026-12-20T18:50:00Z",
-   "account": "stackscience"
+   "account": "stackscience",
+   "note": "marked scheduled but never appeared on TikTok (checked 21 Dec)"
   }
  },
  {
@@ -1114,10 +1120,6 @@
   "trial_file": "trial_stack_tired_after_sleep_b.mp4",
   "fb_caption": "Waking up like a truck hit you isn't you being lazy 🚚\n\nWhile you're out cold, a stressed brain can keep your body on guard all night, so you wake up like you ran a marathon.\n\nTonight, try this:\n1. Write tomorrow's to-do list on paper before bed.\n2. Turn the room down to about 65°F / 18°C.\n3. Breathe in for 4, out for 6, five times.\n\nTrain hard, sleep badly, and you're leaving progress on the table. Peak Revival's Muscle Stack is what lifters use alongside training and rest: tap the link above 👆",
   "tiktok_caption": "Waking up like a truck hit you isn't you being lazy 🚚\n\nWhile you're out cold, a stressed brain can keep your body on guard all night, so you wake up like you ran a marathon.\n\nTonight, try this:\n1. Write tomorrow's to-do list on paper before bed.\n2. Turn the room down to about 65°F / 18°C.\n3. Breathe in for 4, out for 6, five times.\n\nTrain hard, sleep badly, and you're leaving progress on the table. Search \"Peak Revival Muscle Stack\" and pair it with your training.\n\n#sleep #recovery #strengthtraining #menshealth",
-  "tiktok_studio": {
-   "scheduled_for": "2026-12-20T16:20:00Z",
-   "account": "stackscience"
-  },
   "results": {
    "fb": {
     "id": "1155934750578852",
@@ -1132,7 +1134,13 @@
     "id": "18147715234625817"
    }
   },
-  "posted_at": "2026-12-20T18:54:42Z"
+  "posted_at": "2026-12-20T18:54:42Z",
+  "tiktok_failed": {
+   "scheduled_for": "2026-12-20T16:20:00Z",
+   "account": "stackscience",
+   "note": "marked scheduled but never appeared on TikTok (checked 21 Dec)"
+  },
+  "tiktok_backfill": "2026-12-20T18:54:42Z"
  },
  {
   "file": "stack_tired_after_sleep_a.mp4",
@@ -1144,10 +1152,6 @@
   "trial_file": "trial_stack_tired_after_sleep_a.mp4",
   "fb_caption": "8 hours of sleep and you still wake up at 70%? 🔋\n\nWhen your day never switches off, you can skip the deep sleep where you actually recharge.\n\nTonight, try this:\n1. Write tomorrow's to-do list on paper before bed.\n2. Turn the room down to about 65°F / 18°C.\n3. Breathe in for 4, out for 6, five times.\n\nEvery night you don't recharge is a gym session you don't fully recover from. Peak Revival's Muscle Stack is what lifters use alongside training and rest: tap the link above 👆",
   "tiktok_caption": "8 hours of sleep and you still wake up at 70%? 🔋\n\nWhen your day never switches off, you can skip the deep sleep where you actually recharge.\n\nTonight, try this:\n1. Write tomorrow's to-do list on paper before bed.\n2. Turn the room down to about 65°F / 18°C.\n3. Breathe in for 4, out for 6, five times.\n\nEvery night you don't recharge is a gym session you don't fully recover from. Search \"Peak Revival Muscle Stack\" and pair it with your training.\n\n#sleep #recovery #strengthtraining #menshealth",
-  "tiktok_studio": {
-   "scheduled_for": "2026-12-20T21:20:00Z",
-   "account": "stackscience"
-  },
   "posted_at": "2026-12-21T00:53:25Z",
   "results": {
    "fb": {
@@ -1162,7 +1166,13 @@
    "ig_comment": {
     "id": "17988355424901975"
    }
-  }
+  },
+  "tiktok_failed": {
+   "scheduled_for": "2026-12-20T21:20:00Z",
+   "account": "stackscience",
+   "note": "marked scheduled but never appeared on TikTok (checked 21 Dec)"
+  },
+  "tiktok_backfill": "2026-12-21T00:53:25Z"
  },
  {
   "file": "stack_afternoon_nap.mp4",
@@ -1174,10 +1184,6 @@
   "trial_file": "trial_stack_afternoon_nap.mp4",
   "fb_caption": "POV: your \"quick\" afternoon nap turned into 3 hours and now you're up at 3 AM 😵\n\nTry the coffee nap:\n1. Drink a coffee.\n2. Lie down for about 20 minutes, no longer. Past half an hour you can slide into deep sleep and wake up groggy.\n3. Wake up as the caffeine kicks in.\n4. Be done by 3 PM so tonight's sleep stays safe.\nIn a driving study, coffee plus a short nap meant fewer sleepy mistakes than coffee alone.\n\nMost guys fight the afternoon crash with more coffee and wonder why the gym feels flat. Peak Revival's Muscle Stack is what lifters use alongside training and rest: tap the link above 👆",
   "tiktok_caption": "POV: your \"quick\" afternoon nap turned into 3 hours and now you're up at 3 AM 😵\n\nTry the coffee nap:\n1. Drink a coffee.\n2. Lie down for about 20 minutes, no longer. Past half an hour you can slide into deep sleep and wake up groggy.\n3. Wake up as the caffeine kicks in.\n4. Be done by 3 PM so tonight's sleep stays safe.\nIn a driving study, coffee plus a short nap meant fewer sleepy mistakes than coffee alone.\n\nMost guys fight the afternoon crash with more coffee and wonder why the gym feels flat. Search \"Peak Revival Muscle Stack\" and pair it with your training.\n\n#coffeenap #powernap #energy #strengthtraining",
-  "tiktok_studio": {
-   "scheduled_for": "2026-12-20T23:50:00Z",
-   "account": "stackscience"
-  },
   "results": {
    "fb": {
     "id": "2070928187108582",
@@ -1192,6 +1198,12 @@
     "id": "17868970851694682"
    }
   },
-  "posted_at": "2026-12-20T13:53:56Z"
+  "posted_at": "2026-12-20T13:53:56Z",
+  "tiktok_failed": {
+   "scheduled_for": "2026-12-20T23:50:00Z",
+   "account": "stackscience",
+   "note": "marked scheduled but never appeared on TikTok (checked 21 Dec)"
+  },
+  "tiktok_backfill": "2026-12-20T13:53:56Z"
  }
 ]
