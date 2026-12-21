@@ -1156,7 +1156,11 @@
    "account": "stackscience",
    "note": "marked scheduled but never appeared on TikTok (checked 21 Dec)"
   },
-  "tiktok_backfill": "2026-12-20T18:54:42Z"
+  "tiktok_backfill": "2026-12-20T18:54:42Z",
+  "tiktok_studio": {
+   "scheduled_for": "2026-12-23T00:50:00Z",
+   "account": "stackscience"
+  }
  },
  {
   "file": "stack_tired_after_sleep_a.mp4",
