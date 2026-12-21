@@ -271,8 +271,8 @@ const LOGO = {
 };
 const PCOL = {instagram: 'var(--pink)', trial: 'var(--violet)', facebook: 'var(--sky)', tiktok: 'var(--mint)'};
 const FCOL = ['var(--orange)', 'var(--yellow)', 'var(--mint)', 'var(--violet)', 'var(--sky)', 'var(--pink)', '#ff8a5c', '#9be15d'];
-const ACC = {gold: 'var(--yellow)', green: 'var(--mint)', blue: 'var(--sky)'};
-const STATIC_AVATAR = {hayattime: 'hayat.jpg'};
+const ACC = {gold: 'var(--yellow)', green: 'var(--mint)', blue: 'var(--sky)', red: '#e5484d', teal: '#12a594', violet: '#8e4ec6'};
+const STATIC_AVATAR = {hayattime: 'hayat.jpg', 'hayattime-id': 'hayat.jpg', 'hayattime-arb': 'hayat.jpg', 'hayattime-fr': 'hayat.jpg'};
 let BRANDS = [], route = 'overview', brandKey = null;
 
 const localTime = d => d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
@@ -886,6 +886,9 @@ buildMenu(); render();
   const ACCOUNTS = [
     {key: 'hayattime', repo: 'CrosarioL/Meta-Scheduling-', accent: 'gold', order: 1},
     {key: 'stackscience', repo: 'CrosarioL/Peak-Revival-', accent: 'green', order: 2},
+    {key: 'hayattime-id', repo: 'CrosarioL/HayatTime-ID', accent: 'red', order: 3},
+    {key: 'hayattime-arb', repo: 'CrosarioL/HayatTime-ARB', accent: 'teal', order: 4},
+    {key: 'hayattime-fr', repo: 'CrosarioL/HayatTime-FR', accent: 'violet', order: 5},
   ];
   const load = async a => {
     let tok = ''; try { tok = localStorage.getItem('ghActionsToken') || ''; } catch (e) {}
@@ -898,7 +901,8 @@ buildMenu(); render();
   let fresh = false;
   const refresh = async () => {
     try {
-      BRANDS = (await Promise.all(ACCOUNTS.map(load))).sort((a, b) => a.order - b.order);
+      BRANDS = (await Promise.allSettled(ACCOUNTS.map(load))).filter(r => r.status === 'fulfilled').map(r => r.value).sort((a, b) => a.order - b.order);
+      if (!BRANDS.length) throw new Error('none');
       const newest = BRANDS.map(b => b.updated).filter(Boolean).sort().pop();
       const stale = newest && Date.now() - new Date(newest) > 12 * 36e5;
       setSync(stale ? 'warn' : 'ok', newest ? `Numbers updated ${ago(newest)}` : 'No data yet');
@@ -922,8 +926,11 @@ buildMenu(); render();
     try {
       const start = new Date(Date.now() - 5000).toISOString();
       try { localStorage.setItem('hqRefreshStart', start); } catch (e) {}
+      RAN = [];
       for (const a of ACCOUNTS) {
         const r = await gh(a.repo + '/actions/workflows/stats.yml/dispatches', {method: 'POST', body: JSON.stringify({ref: 'main'})});
+        if (r.ok) { RAN.push(a); continue; }
+        if (a.order > 2) continue;   // language accounts: skip if this token doesn't cover their repo; they still update on their own schedule
         if (r.status === 401 || r.status === 403 || r.status === 404) {
           try { localStorage.removeItem('ghActionsToken'); } catch (e) {}
           throw new Error('token was refused (' + r.status + '); click Refresh to enter a new one');
@@ -935,20 +942,22 @@ buildMenu(); render();
     setTimeout(() => { btn.textContent = '↻ Refresh'; btn.disabled = false; }, 3000);
   });
 
+  let RAN = [];
   async function watch(start) {
       const label = t => { btn.textContent = t; };
       btn.disabled = true;
       label('Collecting…');
       const done = new Set();
-      for (let i = 0; i < 40 && done.size < ACCOUNTS.length; i++) {
+      const list = RAN.length ? RAN : ACCOUNTS;
+      for (let i = 0; i < 40 && done.size < list.length; i++) {
         await new Promise(r => setTimeout(r, 8000));
-        for (const a of ACCOUNTS) {
+        for (const a of list) {
           if (done.has(a.key)) continue;
           const j = await (await gh(a.repo + '/actions/workflows/stats.yml/runs?per_page=1')).json();
           const run = (j.workflow_runs || [])[0];
           if (run && run.created_at >= start && run.status === 'completed') done.add(a.key);
         }
-        label(`Collecting… ${done.size}/${ACCOUNTS.length}`);
+        label(`Collecting… ${done.size}/${list.length}`);
       }
       label('Loading…');
       await new Promise(r => setTimeout(r, 4000));
