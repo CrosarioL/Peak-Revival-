@@ -416,6 +416,9 @@ function gauge(daysLeft, maxDays = 7) {
 /* account-wide daily views from stats.py (all content, old posts included); null when not there */
 function laneViews(b, lane, from = 0, to = 7) { const a = b.account_views?.[lane]; if (!Array.isArray(a) || !a.length) return null; return a.slice(-to, from ? -from : undefined).reduce((s, d) => s + (Number(d.views) || 0), 0); }
 function acctViews(b, from = 0, to = 7) { const i = laneViews(b, 'instagram', from, to), f = laneViews(b, 'facebook', from, to); return i == null && f == null ? null : (i || 0) + (f || 0); }
+function postViews7(b, lane) { return (b.posts || []).filter(p => within(p, 7)).reduce((a, p) => a + (lane ? (views(p, lane) || 0) : totalViews(p)), 0); }
+function brandViews7(b) { const a = acctViews(b); return Math.max(a || 0, postViews7(b)); }
+function brandLane7(b, lane) { return Math.max(laneViews(b, lane) || 0, postViews7(b, lane)); }
 /* new followers in the last `days` full days (null when not synced yet) */
 function followGain(b, lane, days = 7) {
   const arrs = (lane ? [lane] : ['instagram', 'facebook']).map(l => b.account_views?.[l + '_follows']).filter(Array.isArray);
@@ -428,7 +431,7 @@ function gainLine(n) { return n == null ? '' : `<small style="display:block;colo
 function viewOverview() {
   const posts = allPosts();
   const acct = BRANDS.length && BRANDS.every(b => acctViews(b) != null);
-  const v7 = acct ? BRANDS.reduce((a, b) => a + acctViews(b, 0, 7), 0) : posts.filter(p => within(p, 7)).reduce((a, p) => a + totalViews(p), 0);
+  const v7 = acct ? BRANDS.reduce((a, b) => a + brandViews7(b), 0) : posts.filter(p => within(p, 7)).reduce((a, p) => a + totalViews(p), 0);
   const prev = acct ? BRANDS.reduce((a, b) => a + acctViews(b, 7, 14), 0) : posts.filter(p => within(p, 14) && !within(p, 7)).reduce((a, p) => a + totalViews(p), 0);
   const delta = prev ? Math.round((v7 - prev) / prev * 100) : null;
   const ups = BRANDS.flatMap(b => b.queue?.upcoming ? nextPosts(b, 3).map(u => ({...u, b})) : b.queue?.pending ? upcoming(b.slots_utc, 3).map((t, i) => ({t, b, hook: (b.queue.next_up || [])[i]})) : [])
@@ -449,7 +452,7 @@ function viewOverview() {
       <div class="hstats">
         ${delta != null ? `<div class="hs"><small>vs the week before</small><b class="${delta >= 0 ? 'up' : 'down'}">${delta >= 0 ? '+' : ''}${full(delta)}%</b></div>` : ''}
         ${BRANDS.some(b => followGain(b) != null) ? `<div class="hs"><small>New followers</small><b class="up">+${full(BRANDS.reduce((a, b) => a + (followGain(b) || 0), 0))}</b></div>` : ''}
-        ${BRANDS.map(b => `<a class="hs" href="#${esc(b.key)}"><small><span class="status-dot" style="background:${ACC[b.accent]}"></span>${esc(b.brand)}</small><b>${fmt(acct ? acctViews(b) : (b.posts || []).filter(p => within(p, 7)).reduce((a, p) => a + totalViews(p), 0))}</b>${acct ? `<em>IG ${fmt(laneViews(b, 'instagram'))} · FB ${fmt(laneViews(b, 'facebook'))}${followGain(b) != null ? ` · +${full(followGain(b))} followers` : ''}</em>` : ''}</a>`).join('')}
+        ${BRANDS.map(b => `<a class="hs" href="#${esc(b.key)}"><small><span class="status-dot" style="background:${ACC[b.accent]}"></span>${esc(b.brand)}</small><b>${fmt(brandViews7(b))}</b><em>IG ${fmt(brandLane7(b, 'instagram'))}${b.platforms?.facebook === false ? '' : ` · FB ${fmt(brandLane7(b, 'facebook'))}`} · ${fmt(b.followers?.instagram?.followers)} followers${followGain(b) ? ` (+${full(followGain(b))})` : ''}</em></a>`).join('')}
       </div>
     </div>
     <div class="panel span-4">
