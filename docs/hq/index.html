@@ -70,6 +70,18 @@ nav.pills{margin:0 auto;display:flex;gap:4px;background:var(--panel);border:1px 
 .menu a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:13px;text-decoration:none}
 .menu a:hover,.menu a:focus-visible{background:var(--line)}
 .menu .sep{height:1px;background:var(--line2);margin:6px 4px}
+.mfold summary{cursor:pointer;list-style:none;padding:4px 10px 6px 56px;font-size:12px;color:var(--muted)}
+.mfold summary::after{content:' ▾'} .mfold[open] summary::after{content:' ▴'}
+.menu a.sub{padding-left:30px}
+.hs.fold{grid-column:1/-1;cursor:pointer}
+.hs.fold summary{list-style:none;display:grid;gap:2px} .hs.fold summary::-webkit-details-marker,.mfold summary::-webkit-details-marker{display:none}
+.hs.fold[open] em{display:none}
+.fold-list{display:grid;gap:6px;margin-top:8px}
+.fold-list a{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:12px;background:var(--line);color:inherit;text-decoration:none;font-size:14px}
+.fold-list small{display:block;color:var(--muted);font-size:11.5px} .fold-list .r{text-align:right}
+.fam{display:flex;gap:8px;flex-wrap:wrap}
+.fam a{padding:7px 14px;border-radius:999px;border:1px solid var(--line2);color:inherit;text-decoration:none;font-size:13px}
+.fam a.on{background:var(--acc);color:#0b0b0b;border-color:transparent}
 .menu small{display:block;color:var(--muted);font-size:12px}
 .tools{display:flex;gap:10px;align-items:center}
 .round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#111;border:0;text-decoration:none}
@@ -419,8 +431,15 @@ function acctViews(b, from = 0, to = 7) { const i = laneViews(b, 'instagram', fr
 function postViews7(b, lane) { return (b.posts || []).filter(p => within(p, 7)).reduce((a, p) => a + (lane ? (views(p, lane) || 0) : totalViews(p)), 0); }
 function brandViews7(b) { const a = acctViews(b); return Math.max(a || 0, postViews7(b)); }
 function brandLane7(b, lane) { return Math.max(laneViews(b, lane) || 0, postViews7(b, lane)); }
+const TOPB = () => BRANDS.filter(b => !b.parent);
+const kidsOf = b => BRANDS.filter(c => c.parent === b.key);
+const parentOf = b => BRANDS.find(c => c.key === b.parent);
 /* new followers in the last `days` full days (null when not synced yet) */
 function followGain(b, lane, days = 7) {
+  // an account whose first post is under `days` old got every follower this week (the daily insight lags and undercounts)
+  const first = (b.posts || []).map(p => p.posted_at).filter(Boolean).sort()[0];
+  if (first && Date.now() - new Date(first) <= days * 864e5 && (!lane || lane === 'instagram') && b.followers?.instagram?.followers != null)
+    return Number(b.followers.instagram.followers) + (lane ? 0 : Number(b.followers?.facebook?.followers || 0));
   const arrs = (lane ? [lane] : ['instagram', 'facebook']).map(l => b.account_views?.[l + '_follows']).filter(Array.isArray);
   if (!arrs.length) return null;
   return arrs.reduce((a, arr) => a + arr.slice(-days).reduce((s, d) => s + (Number(d.follows) || 0), 0), 0);
@@ -437,12 +456,12 @@ function viewOverview() {
   const ups = BRANDS.flatMap(b => b.queue?.upcoming ? nextPosts(b, 3).map(u => ({...u, b})) : b.queue?.pending ? upcoming(b.slots_utc, 3).map((t, i) => ({t, b, hook: (b.queue.next_up || [])[i]})) : [])
     .filter(u => u.t).sort((a, c) => a.t - c.t).slice(0, 5);
   const byDay = new Map(); ups.forEach(u => { const k = dayLabel(u.t); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(u); });
-  const series = BRANDS.map(b => ({name: b.brand, color: ACC[b.accent] || 'var(--orange)',
+  const series = TOPB().map(b => ({name: b.brand, color: ACC[b.accent] || 'var(--orange)',
     points: (b.posts || []).filter(p => views(p) != null && within(p, 21)).map(p => ({x: new Date(p.posted_at), y: views(p), label: p.hook, post: {...p, _brand: b.brand}}))}));
   const formats = groupBy(posts, 'format').map((f, i) => ({name: f.name, v: f.avg, c: FCOL[i % FCOL.length]}));
   const top = posts.filter(p => views(p) != null).sort((a, b) => views(b) - views(a)).slice(0, 6);
-  const brandRank = BRANDS.map(b => { const ps = (b.posts || []).filter(p => views(p) != null); return {b, avg: ps.length ? ps.reduce((a, p) => a + views(p), 0) / ps.length : 0, n: ps.length}; }).sort((a, c) => c.avg - a.avg);
-  const days = BRANDS.reduce((a, b) => a + (b.queue?.pending || 0) / Math.max(1, (b.slots_utc || []).length), 0) / Math.max(1, BRANDS.length);
+  const brandRank = TOPB().map(b => { const ps = (b.posts || []).filter(p => views(p) != null); return {b, avg: ps.length ? ps.reduce((a, p) => a + views(p), 0) / ps.length : 0, n: ps.length}; }).sort((a, c) => c.avg - a.avg);
+  const days = TOPB().reduce((a, b) => a + (b.queue?.pending || 0) / Math.max(1, (b.slots_utc || []).length), 0) / Math.max(1, TOPB().length);
   const lowest = BRANDS.slice().sort((a, b) => (a.queue?.pending || 0) - (b.queue?.pending || 0))[0];
   return `<div class="grid">
     <div class="panel hero span-8">
@@ -452,7 +471,9 @@ function viewOverview() {
       <div class="hstats">
         ${delta != null ? `<div class="hs"><small>vs the week before</small><b class="${delta >= 0 ? 'up' : 'down'}">${delta >= 0 ? '+' : ''}${full(delta)}%</b></div>` : ''}
         ${BRANDS.some(b => followGain(b) != null) ? `<div class="hs"><small>New followers</small><b class="up">+${full(BRANDS.reduce((a, b) => a + (followGain(b) || 0), 0))}</b></div>` : ''}
-        ${BRANDS.map(b => `<a class="hs" href="#${esc(b.key)}"><small><span class="status-dot" style="background:${ACC[b.accent]}"></span>${esc(b.brand)}</small><b>${fmt(brandViews7(b))}</b><em>IG ${fmt(brandLane7(b, 'instagram'))}${b.platforms?.facebook === false ? '' : ` · FB ${fmt(brandLane7(b, 'facebook'))}`} · ${fmt(b.followers?.instagram?.followers)} followers${followGain(b) ? ` (+${full(followGain(b))})` : ''}</em></a>`).join('')}
+        ${TOPB().map(b => `<a class="hs" href="#${esc(b.key)}"><small><span class="status-dot" style="background:${ACC[b.accent]}"></span>${esc(b.brand)}</small><b>${fmt(brandViews7(b))}</b><em>IG ${fmt(brandLane7(b, 'instagram'))}${b.platforms?.facebook === false ? '' : ` · FB ${fmt(brandLane7(b, 'facebook'))}`} · ${fmt(b.followers?.instagram?.followers)} followers${followGain(b) ? ` (+${full(followGain(b))})` : ''}</em></a>`
+          + (kidsOf(b).length ? `<details class="hs fold"><summary><small><span class="status-dot" style="background:${ACC[b.accent]}"></span>${esc(b.brand)} language accounts (${kidsOf(b).length})</small><b>${fmt(kidsOf(b).reduce((a, c) => a + brandViews7(c), 0))}</b><em>${fmt(kidsOf(b).reduce((a, c) => a + Number(c.followers?.instagram?.followers || 0), 0))} followers · tap to open</em></summary>
+            <div class="fold-list">${kidsOf(b).map(c => `<a href="#${esc(c.key)}"><span>${esc(c.lang || c.brand)}<small>@${esc(c.followers?.instagram?.username || '')}</small></span><span class="r">${fmt(brandViews7(c))} views<small>${fmt(c.followers?.instagram?.followers)} followers${followGain(c) ? ` (+${full(followGain(c))})` : ''}</small></span></a>`).join('')}</div></details>` : '')).join('')}
       </div>
     </div>
     <div class="panel span-4">
@@ -572,7 +593,9 @@ function viewBrand(b) {
     ...(b.platforms?.trials ? [{name: 'Trial reels', color: 'var(--violet)', points: posts.filter(p => views(p, 'trial') != null).map(p => ({x: new Date(p.posted_at), y: views(p, 'trial'), label: p.hook, post: p}))}] : [])];
   const repo = /^[\w.-]+\/[\w.-]+$/.test(b.repo || '') ? b.repo : null;
   const qp = {}; (q.pending_formats || []).forEach(f => qp[f] = (qp[f] || 0) + 1);
-  return `<div class="grid" style="--acc:${ACC[b.accent] || 'var(--orange)'}">
+  const fam = b.parent ? parentOf(b) : b, famKids = fam ? kidsOf(fam) : [];
+  const famBar = famKids.length ? `<div class="fam span-12">${[fam, ...famKids].map(c => `<a href="#${esc(c.key)}" class="${c.key === b.key ? 'on' : ''}">${esc(c.parent ? c.lang : 'Main')}</a>`).join('')}</div>` : '';
+  return `<div class="grid" style="--acc:${ACC[b.accent] || 'var(--orange)'}">${famBar}
     <div class="panel span-8">
       <div class="bhead">${avatar(b)}
         <div style="min-width:0"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h1 style="font-size:2rem">${esc(b.brand)}</h1><span class="tag ${status[0]}">${esc(status[1])}</span></div>
@@ -824,14 +847,15 @@ COMMENT: ...</pre>
 
 /* ---------- routing + menu ---------- */
 function buildMenu() {
-  $('#brandsMenu').innerHTML = BRANDS.map(b => `<a href="#${esc(b.key)}" role="menuitem">${avatar(b, 'style="width:34px;height:34px;border-radius:11px"')}<span><b style="font-weight:600">${esc(b.brand)}</b><small>${b.queue?.pending || 0} queued · ${fmt(b.followers?.instagram?.followers)} followers</small></span></a>`).join('')
+  const item = (b, sub) => `<a href="#${esc(b.key)}" role="menuitem"${sub ? ' class="sub"' : ''}>${avatar(b, `style="width:${sub ? 28 : 34}px;height:${sub ? 28 : 34}px;border-radius:${sub ? 9 : 11}px"`)}<span><b style="font-weight:600">${esc(sub ? b.lang || b.brand : b.brand)}</b><small>${b.queue?.pending || 0} queued · ${fmt(b.followers?.instagram?.followers)} followers</small></span></a>`;
+  $('#brandsMenu').innerHTML = TOPB().map(b => item(b) + (kidsOf(b).length ? `<details class="mfold"><summary>Language accounts (${kidsOf(b).length})</summary>${kidsOf(b).map(c => item(c, true)).join('')}</details>` : '')).join('')
     + `<div class="sep"></div><a href="#new-brand" role="menuitem"><span class="ini" style="width:34px;height:34px;border-radius:11px;background:var(--panel);color:var(--orange);border:1px dashed var(--line2)">+</span><span><b style="font-weight:600">Create a brand</b><small>Add a new account</small></span></a>`;
 }
 function setMenu(open) { $('#brandsMenu').hidden = !open; $('#brandsBtn').setAttribute('aria-expanded', open); }
 $('#brandsBtn').addEventListener('click', e => { e.stopPropagation(); setMenu($('#brandsMenu').hidden); });
 document.addEventListener('click', e => { if (!e.target.closest('#brandsMenu')) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-$('#brandsMenu').addEventListener('click', () => setMenu(false));
+$('#brandsMenu').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 
 function render() {
   const h = (location.hash || '#overview').slice(1);
@@ -889,9 +913,9 @@ buildMenu(); render();
   const ACCOUNTS = [
     {key: 'hayattime', repo: 'CrosarioL/Meta-Scheduling-', accent: 'gold', order: 1},
     {key: 'stackscience', repo: 'CrosarioL/Peak-Revival-', accent: 'green', order: 2},
-    {key: 'hayattime-id', repo: 'CrosarioL/HayatTime-ID', accent: 'red', order: 3},
-    {key: 'hayattime-arb', repo: 'CrosarioL/HayatTime-ARB', accent: 'teal', order: 4},
-    {key: 'hayattime-fr', repo: 'CrosarioL/HayatTime-FR', accent: 'violet', order: 5},
+    {key: 'hayattime-id', repo: 'CrosarioL/HayatTime-ID', accent: 'red', order: 3, parent: 'hayattime', lang: 'Indonesian'},
+    {key: 'hayattime-arb', repo: 'CrosarioL/HayatTime-ARB', accent: 'teal', order: 4, parent: 'hayattime', lang: 'Arabic'},
+    {key: 'hayattime-fr', repo: 'CrosarioL/HayatTime-FR', accent: 'violet', order: 5, parent: 'hayattime', lang: 'French'},
   ];
   const load = async a => {
     let tok = ''; try { tok = localStorage.getItem('ghActionsToken') || ''; } catch (e) {}
@@ -899,7 +923,7 @@ buildMenu(); render();
       ? await fetch(`https://api.github.com/repos/${a.repo}/contents/stats.json`, {cache: 'no-store', headers: {'Accept': 'application/vnd.github.raw+json', 'Authorization': 'Bearer ' + tok}})
       : await fetch(`https://raw.githubusercontent.com/${a.repo}/main/stats.json?t=${Date.now()}`, {cache: 'no-store'});
     if (!r.ok) throw new Error(a.key + ' ' + r.status);
-    return {...(await r.json()), key: a.key, repo: a.repo, accent: a.accent, order: a.order};
+    return {...(await r.json()), key: a.key, repo: a.repo, accent: a.accent, order: a.order, parent: a.parent, lang: a.lang};
   };
   let fresh = false;
   const refresh = async () => {
