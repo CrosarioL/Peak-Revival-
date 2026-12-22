@@ -158,5 +158,17 @@
   "stack_afternoon_nap.mp4": {
     "idea": "Afternoon nap",
     "format": "Story / POV"
+  },
+  "stack_jumper_cables.mp4": {
+    "idea": "Afternoon crash: coffee as jumper cables",
+    "format": "Visual metaphor"
+  },
+  "stack_weaker_at_20.mp4": {
+    "idea": "You at 20 vs you now",
+    "format": "Shock comparison"
+  },
+  "stack_pickle_juice.mp4": {
+    "idea": "Pickle juice for night cramps",
+    "format": "Tip / save for later"
   }
 }
