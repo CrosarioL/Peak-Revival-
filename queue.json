@@ -1293,7 +1293,11 @@
     "id": "18128719735946414"
    }
   },
-  "tiktok_backfill": "2026-12-22T08:32:45Z"
+  "tiktok_backfill": "2026-12-22T08:32:45Z",
+  "tiktok_studio": {
+   "scheduled_for": "2026-12-22T09:00:00Z",
+   "account": "stackscience"
+  }
  },
  {
   "file": "stack_weaker_at_20.mp4",
