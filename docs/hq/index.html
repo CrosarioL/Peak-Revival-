@@ -331,7 +331,7 @@ const watchUrl = (b, f) => /^[\w.-]+\/[\w.-]+$/.test(b.repo || '') && /^[\w.-]+\
 function nextPosts(b, count = 6) {
   const list = (b.queue?.upcoming || []).slice(0, count);
   const times = upcoming(b.slots_utc, list.length);
-  return list.map((u, i) => ({...u, t: times[i], watch: watchUrl(b, u.file)}));
+  return list.map((u, i) => ({...u, t: u.at ? new Date(u.at) : times[i], watch: watchUrl(b, u.file)}));
 }
 function upTip(u, brand) {
   return tip({img: u.thumb, title: u.hook, lines: [u.t ? `Posts ${fmtWhen(u.t)} (${until(u.t)})` : 'Queued', brand ? brand : '', u.format && u.format !== 'Untagged' ? u.format : ''].filter(Boolean), go: u.watch ? 'Click to watch ↗' : ''});
