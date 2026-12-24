@@ -1,6 +1,6 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-24T14:26:28Z",
+ "updated": "2026-12-24T17:47:08Z",
  "slots_utc": [
   "00:47",
   "13:47",
@@ -25,7 +25,7 @@
  "followers": {
   "instagram": {
    "username": "stackscience_",
-   "followers": 192
+   "followers": 193
   },
   "avatar": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCABgAGADASIAAhEBAxEB/8QAHAAAAwADAQEBAAAAAAAAAAAAAAECBQYHAwQI/8QALRAAAQMDAwIGAQUBAQAAAAAAAQACAwQFEQYhQRIxBxMyUWFxFBUiI0LRUoH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAf/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwDi6EJqgTQnhAsJ4TwjCBYRhNPGwONj2PugjCSohJAkimkUDTCQVBAYVJBNAYR2Ca9KZ4ZVQuJxh4OfZB0LS2mqS2WoXG9xRGeUdbWTAHy28DB/sf8AF8lxlZcHPFVC10LvTF28scY9j8rT7lWS1L3GeeSaXq3c9xJXvQXqSHEdVmWPhw9Tf9UE3a1mhxJG/wAyBxwCdnNPsf8AVjMLNXmobPCCD/GB+z5+VhkElIqlJVAFQUhUEDTW0eGdusd01XDTakmZHSGNzmNfJ0Nlk2w0u45+8YXUdV6UpYbbX/jaCoKiBkTzS1Nvq/5AcbOc3AJ9yAT/AOqUcHymyJ88jIomOfI9wa1rRuSewXbtJt0LqHT11ukekYom2uLqlY92TJhhdtg7dl8WjaPTdxqbprQ2V1DZKKBsMFL6iZf7vAHc4IA+0o1uo03b7Tp0MugaZ53CSadozJsD+xh7Bue55wVzwPAJ32zsfhd2vehP1rxFp6SaWRtgmo/ymtjcRkNLWmMHjJc0/RWtXvUfhxE+vtLdHuayASRRVcbul5kbkA9+oDI7kn6UHNZJzLHGzhgx9rzX6BPhjYbjT2CuFJFTUkNKJq1kId11LixpA+vUTjfjlca1hc7XcrxI6xWqK3UEWWRMa0h79/U/PPxwqMEVJVlSVQgqCkKgg2DRmoKTTlzlqa6z090hliMTopj6Qe5GQRnjcLdYvFOy2Whqo9J6ZdQ1FS3BdLPmNh4Ibv2z2GFy6CKSeZkMLS+SRwa1o5JW/CxWy025n5dNDUyhuHF4z1uPt7BQfHovVn6DpbUFA+gkqTc/4RK2VrRG5zHNGQe/fKztH4i1NosNu0/pm3GjmpniCSWZzJPNkPc9sDLsnP0tft9sswq3VFRSSSNEbummbJ0gvx+3c8Z4WvX2Vr6wwshbEGerDcZPx8IOlR+LF0ks9DPNbWyXWnqjEKkSMbHJk7scwbgFuN/cA8Lxuuu9OTU9bcG6Gpv1GYuglmkkYW9bmnJ2GTzvgH5XK8BGEg6dP4u1EcthfbKKWFlvi8mqiklBbUsw0Y2GxHTkHhajre82q/3l1ytNtlt7pt6iNz2ua5//AEMDbPK19CQIqCrKgqgCYUphB9tqqZaStZNA/okaD0uwDjb5WQnvtVPUtNbIZmN7YABHzssGoLnNPwoNtimbMwPieC339vtYi81Iq52yctHQ08lo91j4qgx5LXkB2zgD3CHP8xxPHCBoSyjKoEijKRKAKkplSUCTUp5QVlPupyjKCukeyfZTlGUFZRlTlGUDJSSyhA0illBKD//Z",
   "facebook": {
@@ -85,7 +85,7 @@
    },
    {
     "date": "2026-12-22",
-    "views": 31696
+    "views": 31697
    },
    {
     "date": "2026-12-23",
@@ -206,7 +206,7 @@
    },
    {
     "date": "2026-12-23",
-    "follows": 0
+    "follows": 1
    }
   ],
   "facebook_follows": [
@@ -501,26 +501,26 @@
    }
   },
   "last_7_days": {
-   "views": 63440,
+   "views": 63782,
    "views/follow_type": {
-    "FOLLOWER": 672,
-    "NON_FOLLOWER": 62768
+    "FOLLOWER": 673,
+    "NON_FOLLOWER": 63109
    },
    "views/media_product_type": {
     "STORY": 429,
-    "REEL": 63011
+    "REEL": 63353
    },
-   "reach": 54771,
+   "reach": 55125,
    "reach/follow_type": {
     "FOLLOWER": 86,
-    "NON_FOLLOWER": 54619
+    "NON_FOLLOWER": 54970
    },
    "reach/media_product_type": {
     "STORY": 51,
-    "REEL": 54734
+    "REEL": 55087
    },
-   "accounts_engaged": 2373,
-   "total_interactions": 2785,
+   "accounts_engaged": 2385,
+   "total_interactions": 2822,
    "profile_links_taps": 0
   },
   "refused": {
@@ -587,8 +587,8 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DhQVAuaPjpS/",
-    "views": 27798,
-    "reach": 26051,
+    "views": 27821,
+    "reach": 26093,
     "likes": 275,
     "comments": 3,
     "shares": 66,
@@ -596,7 +596,7 @@
     "total_interactions": 427,
     "reels_skip_rate": 25.9,
     "avg_watch_time_s": 20.4,
-    "video_view_total_time_s": 529113.0
+    "video_view_total_time_s": 529491.4
    },
    "facebook": {
     "ok": true,
@@ -673,16 +673,16 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DhQNLPZusq4/",
-    "views": 1319,
-    "reach": 1217,
+    "views": 1321,
+    "reach": 1218,
     "likes": 24,
     "comments": 1,
     "shares": 4,
     "saved": 4,
     "total_interactions": 33,
-    "reels_skip_rate": 23.8,
-    "avg_watch_time_s": 17.6,
-    "video_view_total_time_s": 21249.9
+    "reels_skip_rate": 23.7,
+    "avg_watch_time_s": 17.7,
+    "video_view_total_time_s": 21306.5
    },
    "facebook": {
     "ok": true,
@@ -717,7 +717,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DhPrIh9BMr-/",
-    "views": 1157,
+    "views": 1158,
     "reach": 1079,
     "likes": 14,
     "comments": 1,
@@ -726,7 +726,7 @@
     "total_interactions": 21,
     "reels_skip_rate": 44.2,
     "avg_watch_time_s": 12.2,
-    "video_view_total_time_s": 13117.7
+    "video_view_total_time_s": 13125.5
    },
    "facebook": {
     "ok": true,
@@ -889,14 +889,14 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DhOKllGARkg/",
-    "views": 1325,
+    "views": 1327,
     "reach": 1189,
     "likes": 39,
     "comments": 2,
     "shares": 3,
     "saved": 5,
     "total_interactions": 49,
-    "reels_skip_rate": 26.4,
+    "reels_skip_rate": 26.3,
     "avg_watch_time_s": 19.9,
     "video_view_total_time_s": 23677.5
    },
@@ -1319,16 +1319,16 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DhJ6iFARIMe/",
-    "views": 1975,
-    "reach": 1765,
+    "views": 1979,
+    "reach": 1768,
     "likes": 53,
     "comments": 1,
     "shares": 0,
     "saved": 40,
     "total_interactions": 95,
-    "reels_skip_rate": 31.5,
+    "reels_skip_rate": 31.6,
     "avg_watch_time_s": 17.7,
-    "video_view_total_time_s": 31659.6
+    "video_view_total_time_s": 31662.6
    },
    "facebook": {
     "ok": true,
@@ -1405,7 +1405,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dg-tvU_tK25/",
-    "views": 4745,
+    "views": 4749,
     "reach": 3927,
     "likes": 54,
     "comments": 2,
@@ -1414,7 +1414,7 @@
     "total_interactions": 65,
     "reels_skip_rate": 24.4,
     "avg_watch_time_s": 16.1,
-    "video_view_total_time_s": 62612.6
+    "video_view_total_time_s": 62636.6
    },
    "facebook": {
     "ok": true,
@@ -1483,7 +1483,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dg-LfRwQYJp/",
-    "views": 25516,
+    "views": 25519,
     "reach": 20778,
     "likes": 298,
     "comments": 2,
@@ -1492,7 +1492,7 @@
     "total_interactions": 363,
     "reels_skip_rate": 24.6,
     "avg_watch_time_s": 18.7,
-    "video_view_total_time_s": 393421.4
+    "video_view_total_time_s": 393428.6
    },
    "facebook": {
     "ok": true,
