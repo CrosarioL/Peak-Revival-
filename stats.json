@@ -1,6 +1,6 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-28T07:27:29Z",
+ "updated": "2026-12-28T08:06:10Z",
  "slots_utc": [
   "00:47",
   "13:47",
@@ -89,7 +89,7 @@
    },
    {
     "date": "2026-12-27",
-    "views": 2480
+    "views": 2545
    }
   ],
   "facebook": [
@@ -501,26 +501,24 @@
    }
   },
   "last_7_days": {
-   "views": 52708,
+   "views": 45690,
    "views/follow_type": {
-    "NON_FOLLOWER": 52494,
-    "FOLLOWER": 214
+    "FOLLOWER": 139,
+    "NON_FOLLOWER": 45551
    },
    "views/media_product_type": {
-    "STORY": 53,
-    "REEL": 52655
+    "REEL": 45690
    },
-   "reach": 47041,
+   "reach": 41485,
    "reach/follow_type": {
-    "FOLLOWER": 64,
-    "NON_FOLLOWER": 46951
+    "FOLLOWER": 52,
+    "NON_FOLLOWER": 41454
    },
    "reach/media_product_type": {
-    "STORY": 16,
-    "REEL": 46991
+    "REEL": 41485
    },
-   "accounts_engaged": 1943,
-   "total_interactions": 2294,
+   "accounts_engaged": 1610,
+   "total_interactions": 1877,
    "profile_links_taps": 0
   },
   "refused": {
