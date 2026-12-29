@@ -1,12 +1,12 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-29T09:57:25Z",
+ "updated": "2026-12-29T14:00:15Z",
  "slots_utc": [
   "00:47",
   "13:47",
   "18:47"
  ],
- "last_slot": "2026-12-29T00:47",
+ "last_slot": "2026-12-29T13:47",
  "queue": {
   "pending": 0,
   "posted": 44,
@@ -501,24 +501,24 @@
    }
   },
   "last_7_days": {
-   "views": 16892,
+   "views": 17244,
    "views/follow_type": {
     "FOLLOWER": 62,
-    "NON_FOLLOWER": 16830
+    "NON_FOLLOWER": 17182
    },
    "views/media_product_type": {
-    "REEL": 16892
+    "REEL": 17244
    },
-   "reach": 15388,
+   "reach": 15754,
    "reach/follow_type": {
     "FOLLOWER": 37,
-    "NON_FOLLOWER": 15361
+    "NON_FOLLOWER": 15725
    },
    "reach/media_product_type": {
-    "REEL": 15388
+    "REEL": 15754
    },
-   "accounts_engaged": 1171,
-   "total_interactions": 1436,
+   "accounts_engaged": 1196,
+   "total_interactions": 1470,
    "profile_links_taps": 0
   },
   "refused": {
@@ -585,16 +585,16 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DhQVAuaPjpS/",
-    "views": 28380,
+    "views": 28387,
     "reach": 26505,
-    "likes": 281,
+    "likes": 282,
     "comments": 3,
     "shares": 67,
     "saved": 82,
-    "total_interactions": 436,
+    "total_interactions": 437,
     "reels_skip_rate": 26.1,
     "avg_watch_time_s": 21.6,
-    "video_view_total_time_s": 570792.1
+    "video_view_total_time_s": 570826.1
    },
    "facebook": {
     "ok": true,
@@ -1403,8 +1403,8 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dg-tvU_tK25/",
-    "views": 4800,
-    "reach": 3982,
+    "views": 4802,
+    "reach": 3989,
     "likes": 55,
     "comments": 2,
     "shares": 2,
@@ -1412,7 +1412,7 @@
     "total_interactions": 66,
     "reels_skip_rate": 24.6,
     "avg_watch_time_s": 16.0,
-    "video_view_total_time_s": 63038.9
+    "video_view_total_time_s": 63041.5
    },
    "facebook": {
     "ok": true,
