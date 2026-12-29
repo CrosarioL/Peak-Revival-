@@ -1,6 +1,6 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-29T07:43:53Z",
+ "updated": "2026-12-29T09:57:25Z",
  "slots_utc": [
   "00:47",
   "13:47",
@@ -89,7 +89,7 @@
    },
    {
     "date": "2026-12-28",
-    "views": 2668
+    "views": 2725
    }
   ],
   "facebook": [
@@ -501,24 +501,24 @@
    }
   },
   "last_7_days": {
-   "views": 48385,
+   "views": 16892,
    "views/follow_type": {
-    "FOLLOWER": 145,
-    "NON_FOLLOWER": 48240
+    "FOLLOWER": 62,
+    "NON_FOLLOWER": 16830
    },
    "views/media_product_type": {
-    "REEL": 48385
+    "REEL": 16892
    },
-   "reach": 44070,
+   "reach": 15388,
    "reach/follow_type": {
-    "FOLLOWER": 55,
-    "NON_FOLLOWER": 44034
+    "FOLLOWER": 37,
+    "NON_FOLLOWER": 15361
    },
    "reach/media_product_type": {
-    "REEL": 44070
+    "REEL": 15388
    },
-   "accounts_engaged": 1799,
-   "total_interactions": 2132,
+   "accounts_engaged": 1171,
+   "total_interactions": 1436,
    "profile_links_taps": 0
   },
   "refused": {
@@ -585,8 +585,8 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DhQVAuaPjpS/",
-    "views": 28379,
-    "reach": 26461,
+    "views": 28380,
+    "reach": 26505,
     "likes": 281,
     "comments": 3,
     "shares": 67,
@@ -594,7 +594,7 @@
     "total_interactions": 436,
     "reels_skip_rate": 26.1,
     "avg_watch_time_s": 21.6,
-    "video_view_total_time_s": 570783.6
+    "video_view_total_time_s": 570792.1
    },
    "facebook": {
     "ok": true,
@@ -1317,7 +1317,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DhJ6iFARIMe/",
-    "views": 1986,
+    "views": 1987,
     "reach": 1768,
     "likes": 53,
     "comments": 1,
@@ -1326,7 +1326,7 @@
     "total_interactions": 95,
     "reels_skip_rate": 31.8,
     "avg_watch_time_s": 17.6,
-    "video_view_total_time_s": 31675.6
+    "video_view_total_time_s": 31677.5
    },
    "facebook": {
     "ok": true,
@@ -1403,16 +1403,16 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/Dg-tvU_tK25/",
-    "views": 4799,
+    "views": 4800,
     "reach": 3982,
     "likes": 55,
     "comments": 2,
     "shares": 2,
     "saved": 6,
     "total_interactions": 66,
-    "reels_skip_rate": 24.5,
+    "reels_skip_rate": 24.6,
     "avg_watch_time_s": 16.0,
-    "video_view_total_time_s": 63035.3
+    "video_view_total_time_s": 63038.9
    },
    "facebook": {
     "ok": true,
