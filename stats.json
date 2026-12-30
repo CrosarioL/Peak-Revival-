@@ -1,12 +1,12 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-30T18:42:02Z",
+ "updated": "2026-12-30T18:52:56Z",
  "slots_utc": [
   "00:47",
   "13:47",
   "18:47"
  ],
- "last_slot": "2026-12-30T13:47",
+ "last_slot": "2026-12-30T18:47",
  "queue": {
   "pending": 0,
   "posted": 44,
@@ -501,18 +501,18 @@
    }
   },
   "last_7_days": {
-   "views": 15617,
+   "views": 15637,
    "views/follow_type": {
-    "FOLLOWER": 55,
-    "NON_FOLLOWER": 15562
+    "NON_FOLLOWER": 15582,
+    "FOLLOWER": 55
    },
    "views/media_product_type": {
-    "REEL": 15617
+    "REEL": 15637
    },
    "reach": 13655,
    "reach/follow_type": {
-    "NON_FOLLOWER": 13650,
-    "FOLLOWER": 33
+    "FOLLOWER": 33,
+    "NON_FOLLOWER": 13650
    },
    "reach/media_product_type": {
     "REEL": 13655
@@ -585,7 +585,7 @@
    "instagram": {
     "ok": true,
     "link": "https://www.instagram.com/reel/DhQVAuaPjpS/",
-    "views": 28473,
+    "views": 28474,
     "reach": 26579,
     "likes": 283,
     "comments": 3,
