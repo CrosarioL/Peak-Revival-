@@ -1,12 +1,12 @@
 {
  "brand": "Stack Science",
- "updated": "2026-12-31T15:17:10Z",
+ "updated": "2026-12-31T18:51:10Z",
  "slots_utc": [
   "00:47",
   "13:47",
   "18:47"
  ],
- "last_slot": "2026-12-31T13:47",
+ "last_slot": "2026-12-31T18:47",
  "queue": {
   "pending": 0,
   "posted": 44,
